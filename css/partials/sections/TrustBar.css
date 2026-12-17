@@ -1,0 +1,106 @@
+.TrustBar {
+
+	padding: var(--space-5);
+
+	background-color: var(--color-mist);
+	color: var(--color-ink);
+
+	.TrustBar__proofs {
+
+		display: flex;
+		flex-direction: row;
+		gap: var(--space-4);
+		justify-content: space-between;
+
+		list-style-type: none;
+		margin: 0;
+		padding: 0;
+	}
+
+	.TrustBar__proof {
+
+		align-items: flex-start;
+		display: flex;
+		flex: 1 1 0;
+		flex-direction: row;
+		gap: var(--space-3);
+		min-width: 0;
+
+		overflow-wrap: anywhere;
+	}
+
+	.TrustBar__icon {
+
+		align-items: center;
+		display: flex;
+		flex-shrink: 0;
+
+		svg {
+
+			/* Each proof supplies its own inline icon. */
+			height: 42px;
+			width: 42px;
+
+			fill: none;
+			stroke: var(--color-orange);
+			stroke-width: 1.75;
+		}
+	}
+
+	.TrustBar__icon-surround {
+
+		align-items: center;
+		display: flex;
+		justify-content: center;
+	}
+
+	.TrustBar__content {
+
+		display: flex;
+		flex: 1;
+		flex-direction: column;
+		gap: var(--space-1);
+	}
+
+	.TrustBar__proof-heading {
+
+		color: var(--color-ink);
+		font-size: var(--type-2);
+		font-weight: 700;
+	}
+
+	.TrustBar__proof-subheading {
+
+		color: var(--color-slate);
+		font-size: var(--type-0);
+		line-height: 1.5;
+	}
+
+	@media(--lowres), (--tablet) {
+
+		.TrustBar__proof-heading {
+			font-size: var(--type-1);
+		}
+	}
+
+	@media(--tablet) {
+
+		.TrustBar__proof {
+
+			align-items: center;
+			flex-direction: column;
+			text-align: center;
+		}
+	}
+
+	@media(--mobile) {
+
+		.TrustBar__proofs {
+			flex-direction: column;
+		}
+
+		.TrustBar__proof {
+			flex: none;
+		}
+	}
+}

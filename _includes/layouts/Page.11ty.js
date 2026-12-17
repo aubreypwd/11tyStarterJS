@@ -31,6 +31,7 @@ export default class Page {
 				showCallsToAction: data.sections?.Hero?.showCallsToAction ?? false,
 				variation: data.sections?.Hero?.variation ?? 'default',
 			} ) }
+			${ false === data.sections?.Hero?.render ? '' : data.partials.TrustBar.render( data, data.sections?.TrustBar ?? {} ) }
 
 			${ false === data.sections?.PageContent?.render ? '' : data.partials.Section.render( data, {
 				sectionName: data.sections?.PageContent?.sectionName ?? 'Page__content',

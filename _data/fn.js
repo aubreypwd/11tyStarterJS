@@ -22,8 +22,6 @@ const markdownLibrary = markdownIt( {
 const projectDirectory = fileURLToPath( new URL( '../', import.meta.url ) );
 const templateDocument = new JSDOM().window.document;
 
-let discoveredTemplateFiles = [];
-
 export default {
 
 	dateToFormat( date, format ) {
@@ -63,19 +61,13 @@ export default {
 
 	async getTemplateFiles() {
 
-		if ( 0 < discoveredTemplateFiles.length ) {
-			return discoveredTemplateFiles;
-		}
-
 		const foundTemplateFiles = [];
 
 		for ( const directory of [ 'content', '_includes' ] ) {
 			foundTemplateFiles.push( ...await this.findTemplateFiles( join( projectDirectory, directory ) ) );
 		}
 
-		discoveredTemplateFiles = foundTemplateFiles;
-
-		return discoveredTemplateFiles;
+		return foundTemplateFiles;
 	},
 
 	async importTemplate( templatePath ) {

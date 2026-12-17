@@ -15,7 +15,7 @@ export default class Header {
 		}
 
 		options = {
-			showBookNow: true,
+			showPrimaryCTA: true,
 			...options,
 		};
 
@@ -69,7 +69,7 @@ export default class Header {
 							className: 'Header__button-call',
 						} ) }
 
-						${ options.showBookNow ? data.partials.PrimaryCTA.render( data, {
+						${ options.showPrimaryCTA ? data.partials.PrimaryCTA.render( data, {
 							analyticsLocation: analyticsLocation,
 							className: 'Header__button-schedule',
 							label: 'Book Now',

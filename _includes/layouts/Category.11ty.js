@@ -38,6 +38,7 @@ export default class Category {
 					...data.sections?.Hero,
 					heading: data.sections?.Hero?.heading || data.Category?.name || 'Unknown Category',
 				} ) }
+				${ false === data.sections?.Hero?.render ? '' : data.partials.TrustBar.render( data, data.sections?.TrustBar ?? {} ) }
 
 				${ data.partials.About.render( data, data.sections?.About ?? {} ) }
 				${ data.partials.Testimonials.render( data, data.sections?.Testimonials ?? {} ) }
@@ -55,6 +56,7 @@ export default class Category {
 				...data.sections?.Hero,
 				heading: data.sections?.Hero?.heading || data.Category?.name || 'Unknown Category',
 			} ) }
+			${ false === data.sections?.Hero?.render ? '' : data.partials.TrustBar.render( data, data.sections?.TrustBar ?? {} ) }
 
 			${ this.renderServicesSection( data, data.sections?.Services ?? {} ) }
 

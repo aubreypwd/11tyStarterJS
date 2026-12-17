@@ -12,7 +12,7 @@ export default class ThankYouContact {
 			sections: {
 
 				Header: {
-					showBookNow: false,
+					showPrimaryCTA: false,
 				},
 
 				Hero: {
