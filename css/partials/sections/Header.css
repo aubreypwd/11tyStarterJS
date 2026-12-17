@@ -1,8 +1,234 @@
 .Header {
 
-	&:not(.Header--navigation-ready) {
+	position: sticky;
+	top: 0;
+	z-index: 10;
 
-		@media(--mobile) {
+	background: var(--color-ice);
+
+	border-bottom: 1px solid var(--color-sky);
+	padding: var(--space-4);
+
+	a:focus-visible,
+	button:focus-visible {
+		outline: 2px solid var(--color-navy);
+		outline-offset: 2px;
+	}
+
+	.Section__content {
+
+		align-items: center;
+		display: flex;
+		flex-direction: row;
+		gap: var(--space-4);
+		justify-content: space-between;
+
+		width: 100%;
+	}
+
+	.Header__logo-menu {
+
+		align-items: flex-end;
+		display: flex;
+		flex-direction: row;
+		gap: var(--space-3);
+	}
+
+	.Header__mobile-trigger {
+		display: none;
+	}
+
+	.Header__menu {
+
+		align-items: stretch;
+		align-self: auto;
+		box-sizing: border-box;
+		flex: 0 1 100%;
+		flex-direction: column;
+		justify-content: flex-start;
+		min-width: 0;
+		width: auto;
+	}
+
+	.Header__navigation-list {
+
+		align-items: center;
+		box-sizing: border-box;
+		display: flex;
+		flex: 0 1 100%;
+		flex-direction: row;
+		flex-wrap: wrap;
+		gap: var(--space-3);
+		min-width: 0;
+
+		list-style: none;
+		margin: 0;
+		padding: 0;
+
+		text-align: center;
+	}
+
+	.Header__item {
+		font-size: var(--type--1);
+	}
+
+	.Header__link {
+
+		text-decoration: none;
+		text-transform: uppercase;
+
+		&:hover {
+			border-bottom: 1.5px solid var(--color-orange);
+		}
+	}
+
+	.Header__buttons {
+
+		display: flex;
+		flex-direction: row;
+		gap: var(--space-2);
+	}
+
+	/* Responsive behavior is grouped below the base navigation and element rules. */
+	@media(--highres) {
+
+		.Header__navigation-list {
+			justify-content: flex-end;
+		}
+
+		.Header__item {
+			font-weight: 500;
+		}
+
+		.Header__link {
+			color: var(--color-ink);
+		}
+	}
+
+	@media(--lowres) {
+
+		.Header__buttons {
+			position: absolute;
+			right: var(--space-4);
+			top: 50%;
+			transform: translateY(-50%);
+		}
+	}
+
+	@media(--tablet) {
+
+		.Header__navigation-list {
+			flex-wrap: wrap;
+		}
+
+		.Header__item {
+			font-weight: bold;
+		}
+
+		.Header__link {
+			color: var(--color-orange);
+		}
+
+		.Header__buttons > a.Header__button-call:not(:only-of-type) {
+			display: none;
+		}
+	}
+
+	@media(--below-highres) {
+
+		.Section__content {
+			flex-wrap: wrap;
+		}
+
+		.Header__menu {
+			flex: 0 0 100%;
+		}
+
+		.Header__navigation-list {
+			justify-content: flex-start;
+		}
+
+		.Header__item {
+			font-weight: bold;
+		}
+
+		.Header__link {
+			color: var(--color-orange);
+		}
+
+		.Header__buttons {
+			position: absolute;
+			right: var(--space-4);
+			top: 50%;
+			transform: translateY(-50%);
+		}
+	}
+
+	@media(min-width: 1024px) and (max-width: 1313px) {
+		.Header__item {
+			font-size: calc(var(--type--2) * 1.1);
+		}
+	}
+
+	@media(min-width: 520px) and (max-width: 1266px) {
+		.Header__item:first-child {
+			display: none;
+		}
+	}
+
+	@media(--mobile) {
+
+		.Section__content {
+			height: 100%;
+			margin: 0;
+		}
+
+		.Header__logo-menu {
+			justify-content: space-between;
+			width: 100%;
+		}
+
+		.Header__mobile-trigger {
+			display: flex;
+		}
+
+		.Header__menu {
+			display: none;
+		}
+
+		.Header__navigation-list {
+			flex-wrap: nowrap;
+			gap: var(--space-5);
+			padding: var(--space-5);
+		}
+
+		.Header__item {
+			font-size: var(--type-0);
+		}
+
+		.Header__item:first-child {
+			display: flex;
+		}
+
+		.Header__buttons {
+			display: none;
+			justify-content: center;
+			width: 100%;
+		}
+
+		.Header__button-schedule {
+			display: block;
+		}
+
+		.Header__logo-menu .LogoMark {
+			min-width: 0;
+
+			.LogoMark__image {
+				width: min(180px, 45vw);
+			}
+		}
+
+		&:not(.Header--navigation-ready) {
 
 			position: static;
 
@@ -20,66 +246,23 @@
 			}
 
 			.Header__buttons {
-
+				flex-wrap: wrap;
 				position: static;
 				transform: none;
-				flex-wrap: wrap;
 			}
 		}
-	}
 
-	a:focus-visible,
-	button:focus-visible {
-		outline: 2px solid var(--color-navy);
-		outline-offset: 2px;
-	}
-
-	position: sticky;
-	top: 0;
-	z-index: 10;
-
-	background: var(--color-ice);
-
-
-	border-bottom: 1px solid var(--color-sky);
-
-	padding: var(--space-m) var(--space-l);
-
-	.Container__content {
-
-		align-items: center;
-		display: flex;
-		flex-direction: row;
-		gap: var(--space-m);
-		justify-content: space-between;
-
-		width: 100%;
-
-		@media(--mobile) {
-			margin: 0;
-			height: 100%;
-		}
-
-		@media(--below-highres) {
-			flex-wrap: wrap;
-		}
-	}
-
-	&.Header__mobile-active {
-
-		@media(--mobile) {
+		&.Header--mobile-active {
 
 			height: 100vh;
 			height: 100dvh;
 			max-height: 100dvh;
 			overflow-y: auto;
 
-			.Container__content {
-
-				min-height: 100%;
-				align-items: center;
+			.Section__content {
 				align-content: space-between;
 				justify-content: space-between;
+				min-height: 100%;
 			}
 
 			.Header__menu,
@@ -88,32 +271,26 @@
 			}
 
 			.Header__logo-menu {
-
 				border-bottom: 2px solid var(--color-slate);
-				padding-bottom: var(--space-s);
+				padding-bottom: var(--space-3);
 			}
 
-			.Header__menu {
+			.Header__navigation-list {
+				flex-direction: column;
+			}
 
-				.Header__navigation-list {
-
-					flex-direction: column;
-
-					.Header__item {
-
-						font-size: var(--type-4);
-						font-weight: 300;
-					}
-				}
+			.Header__item {
+				font-size: var(--type-4);
+				font-weight: 300;
 			}
 
 			.Header__buttons {
 
+				flex-direction: column;
 				position: relative;
 				right: 0;
 				top: 0;
 				transform: none;
-				flex-direction: column;
 
 				.Button {
 					justify-content: center;
@@ -123,184 +300,13 @@
 		}
 	}
 
-	.Header__logo-menu {
-
-		display: flex;
-		flex-direction: row;
-		gap: var(--space-s);
-		align-items: flex-end;
-
-		@media(--mobile) {
-			width: 100%;
-			justify-content: space-between;
-		}
-
-		.Header__mobile-trigger {
-
-			display: none;
-
-			@media(--mobile) {
-				display: flex;
-			}
-		}
-
-		.LogoMark {
-
-			@media(max-width: 375px) {
-				min-width: 0;
-
-				.LogoMark__image {
-					min-width: 0;
-				}
-			}
-		}
- 	}
-
-	.Header__menu {
-
-		align-items: stretch;
-		align-self: auto;
-		box-sizing: border-box;
-		flex: 0 1 100%;
-		flex-direction: column;
-		justify-content: flex-start;
-		min-width: 0;
-		width: auto;
-
-		@media(--below-highres) {
-			flex: 0 0 100%;
-		}
-
-		@media(--mobile) {
-			display: none;
-		}
-
-		.Header__navigation-list {
-
-			align-items: center;
-			box-sizing: border-box;
-			display: flex;
-			flex: 0 1 100%;
-			flex-direction: row;
-			flex-wrap: wrap;
-			gap: var(--space-s);
+	@media(max-width: 375px) {
+		.Header__logo-menu .LogoMark {
 			min-width: 0;
 
-			list-style: none;
-			margin: 0;
-			padding: 0;
-
-			text-align: center;
-
-			@media(--highres) {
-				justify-content: flex-end;
+			.LogoMark__image {
+				min-width: 0;
 			}
-
-			@media(--tablet), (--lowres) {
-
-				flex-wrap: wrap;
-			}
-
-			@media(--below-highres) {
-
-				justify-content: flex-start;
-			}
-
-			@media(--mobile) {
-
-				flex-wrap: nowrap;
-				padding: var(--space-xl);
-			}
-
-			.Header__item {
-
-				font-size: var(--type--1);
-
-				@media(min-width:768px) and (max-width:1266px) {
-					&:first-child {
-						display: none;
-					}
-				}
-
-				@media(min-width:992px) and (max-width:1313px) {
-					font-size: calc(var(--type--2)*1.1);
-				}
-
-				@media(--highres) {
-					font-weight: 500;
-				}
-
-				@media(--below-highres) {
-					font-weight: bold;
-				}
-
-				@media(--mobile) {
-					font-size: var(--type-0);
-
-					&:first-child {
-						display: flex;
-					}
-				}
-
-				.Header__link {
-
-					text-decoration: none;
-					text-transform: uppercase;
-
-					@media(--highres) {
-						color: var(--color-ink);
-					}
-
-					&:hover {
-						border-bottom: 1.5px solid var(--color-orange);
-					}
-
-					@media(--below-highres) {
-						color: var(--color-orange);
-					}
-				}
-			}
-		}
-	}
-
-	.Header__buttons {
-
-		display: flex;
-		flex-direction: row;
-		gap: var(--space-xs);
-
-		@media(--below-highres) {
-
-			position: absolute;
-			right: var(--space-l);
-			top: 50%;
-			transform: translateY(-50%);
-		}
-
-		@media(--mobile) {
-
-			justify-content: center;
-			width: 100%;
-			display: none;
-		}
-
-		.Header__button-call {
-
-			@media(--tablet) {
-				display: none;
-			}
-		}
-	}
-}
-
-.Header .LogoMark {
-
-	@media(--mobile) {
-
-		min-width: 0;
-
-		.LogoMark__image {
-			width: min(180px, 45vw);
 		}
 	}
 }

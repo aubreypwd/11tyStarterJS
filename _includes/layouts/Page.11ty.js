@@ -34,7 +34,6 @@ export default class Page {
 
 			${ false === data.sections?.PageContent?.render ? '' : data.partials.Section.render( data, {
 				sectionName: data.sections?.PageContent?.sectionName ?? 'Page__content',
-				containerVariation: data.sections?.PageContent?.containerVariation ?? 'page',
 				content: data.partials.Content.render( data, {
 					contentVariation: data.sections?.PageContent?.contentVariation ?? 'default',
 					renderMarkdown: data.sections?.PageContent?.renderMarkdown ?? true,

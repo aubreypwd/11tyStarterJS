@@ -1,0 +1,20 @@
+.Section {
+
+	display: flex;
+	flex-direction: column;
+
+	background-repeat: no-repeat;
+
+	width: 100%;
+
+	.Section__content {
+
+		display: flex;
+		flex-direction: column;
+
+		max-width: 1800px;
+		width: 100%;
+
+		margin: auto;
+	}
+}

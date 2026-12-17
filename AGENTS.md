@@ -29,9 +29,10 @@
 ## Plain CSS layout
 
 - Write layout behavior in the stylesheet that owns the component. Keep semantic BEM component classes in markup and do not add Flex, Visibility, grid, spacing, or other layout helper classes.
+- Use fixed type and spacing tokens from `css/layouts/Base/responsive.css`; the token values change only at the exclusive ranges in `css/layouts/Base/breakpoints.css`.
 - Keep the Font helper classes and `css/layouts/Base/fonts.css`. Typography helpers are intentional and are not part of the layout-helper removal.
 - Use ordinary CSS properties for display, direction, alignment, wrapping, sizing, ordering, visibility, gaps, and responsive changes.
-- Use the exclusive viewport ranges documented in `css/layouts/Base/breakpoints.css`: `--mobile` (below `768px`), `--tablet` (`768px` to below `992px`), `--lowres` (`992px` to below `1200px`), and `--highres` (`1200px` and wider). Desktop means the lowres and highres ranges together.
+- Use the exclusive viewport ranges documented in `css/layouts/Base/breakpoints.css`: `--mobile` (below `520px`), `--tablet` (`520px` to below `1024px`), `--lowres` (`1024px` to below `1400px`), and `--highres` (`1400px` and wider). Desktop means the lowres and highres ranges together.
 - Unqueried base declarations apply at all viewport widths. Keep them for values shared across every range; do not treat base styles as desktop styles. Put range-specific values inside the relevant media query.
 - For values shared by only some ranges, use a comma-separated list of the exact ranges that should match. Commas mean OR. Use `--below-highres` for styles shared by mobile, tablet, and lowres; add another composite custom-media alias when a different range combination is reused. Do not add an `--all` alias because base styles already apply to all ranges.
 - Desktop-first authoring is supported: work from highres to lowres, tablet, then mobile when that order fits the design process. Keep each responsive override with the selector it changes; exclusive ranges do not require later ranges to undo earlier range styles.
@@ -49,7 +50,7 @@
 - Preserve context fallbacks and existing defaults followed by caller options. Header and Footer default to rendering; Base passes their page-level options.
 - Section receives rendered HTML as its fourth argument. Content receives child content as its fourth argument and renders Markdown unless `markdownIfy` is false.
 - Section requires a non-empty name. Supply meaningful names/content when calling SectionHeader, while preserving its current reference-derived defaults and validation. Use descriptive variation names with `default`, never numbered variations.
-- Use the Section wrapper for shared Container shells. Keep its section, container, and content variations independent.
+- Use the Section wrapper for shared full-width sections and their centered, capped content shell. Put spacing in the owning section or component stylesheet; Section has no generic container or spacing variation API. Keep section variations and Content variations independent.
 - Put template-owned Markdown under root `md/`, read it in the owning page through `data.fn.printFile()`, and pass layout children through `data.content`. Blog posts remain Markdown in `content/blog/`.
 - Keep FAQ arrays shared between visible questions/answers and Base's computed FAQ schema.
 - Store every image source under `content/img/`. Images used in HTML are transformed by Eleventy's image plugin. Put CSS background images under `content/img/css/` and pass that subtree through to `/img/css/`; do not passthrough-copy HTML image sources. Pass the social image from `content/img/social.webp` through to `/img/social.webp`. Put favicon and manifest icon files under `content/img/favicons/` and copy them to the site root.
@@ -171,4 +172,4 @@
 - Business schema retains logo/portrait placeholders and owner/founder relationships. Keep optional geographic configuration available for a real business location rather than copying the reference client's coordinates.
 - Keep the HTML comment in Base for pasting an Umami script. There is no separate analytics loader or website-ID setting. Retain optional event attributes on shared links/buttons, and use `eleventy:ignore` on a future external analytics script.
 - Keep the sample blog posts, Tags, partial showcase, PageTemplate, Post layout, feed configuration/XSL, Toast assets, and generic scaffolds available without publishing them by default. Check their routes, collections, and asset registrations together if explicitly re-enabling them.
-- `public/` currently contains the manifest; generated output belongs in `_site/`. Do not edit `_site/` as a substitute for changing source.
+- `static/` currently contains the manifest; generated output belongs in `_site/`. Do not edit `_site/` as a substitute for changing source.

@@ -17,7 +17,7 @@ export default class Content {
 
 		return /* html */ `
 
-			<div class="Container Content Content--variation-${ options.contentVariation } SansSerif SansSerif--regular ${ 'string' === typeof options.aside ? `Content--has-aside` : `` }">
+			<div class="Content Content--variation-${ options.contentVariation } SansSerif SansSerif--regular ${ 'string' === typeof options.aside ? `Content--has-aside` : `` }">
 				<article class="Content__container-content">
 
 					<div class="Content__apply">

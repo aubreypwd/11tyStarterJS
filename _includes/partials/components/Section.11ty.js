@@ -1,5 +1,9 @@
 export default class Section {
 
+	static styles = {
+		1: 'css/partials/components/Section.css',
+	};
+
 	render( data, options = {} ) {
 
 		options = {
@@ -21,15 +25,12 @@ export default class Section {
 				class="
 					Section
 					Section__${ options.sectionName }
-					Container
-					Container--variation-${ options.containerVariation ?? 'default' }
 					${ options.sectionName }
 					${ options.sectionName }--variation-${ options.sectionVariation ?? 'default' }
 					${ options.className ?? '' }
 				">
 					<${ options.contentElement?.tag ?? 'div' } class="
-						Container__content
-						Container__content--variation-${ options.contentVariation ?? 'default' }
+						Section__content
 						${ options.contentElement?.className ?? '' }
 					">
 						${ options.content }

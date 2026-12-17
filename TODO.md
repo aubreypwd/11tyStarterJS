@@ -24,7 +24,9 @@ Aubrey will provide these files. The expected links are retained; add the image 
 
 ## Verification still available
 
-Clean builds and a local serving check have passed. These broader checks have not been completed:
+These checks remain to be run after source changes, subject to the repository's build permissions:
+
+- [ ] Run a clean build and a local serving check.
 
 - [ ] Check rendered responsive layouts and interactions, including navigation, in a browser after explicit approval for that use.
 - [ ] Exercise rebuild/reload behavior through Portless for each watched source folder.

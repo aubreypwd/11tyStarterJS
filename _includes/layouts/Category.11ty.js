@@ -73,7 +73,6 @@ export default class Category {
 
 		return data.partials.Section.render( data, {
 			sectionName: options.sectionName ?? 'Category__section',
-			containerVariation: options.containerVariation ?? 'none',
 			content: data.partials.Content.render( data, {
 				contentVariation: options.contentVariation ?? 'category',
 				renderMarkdown: options.renderMarkdown ?? false,
@@ -120,7 +119,7 @@ export default class Category {
 
 				// No photo.
 				markup += data.fn.markdown( `
-					### ${ service.heading }
+					## ${ service.heading }
 
 					${ service.content }
 					${ cta }
@@ -133,7 +132,7 @@ export default class Category {
 					alt: service.alt,
 					reverse: service.reverse,
 					content: `
-						### ${ service.heading }
+						## ${ service.heading }
 
 						${ service.content }
 

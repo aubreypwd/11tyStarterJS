@@ -30,6 +30,6 @@
 
 	font-size: var(--type--1);
 	letter-spacing: 1px;
-	line-height: var(--type-0);
+	line-height: 1.2;
 	margin: 0;
 }

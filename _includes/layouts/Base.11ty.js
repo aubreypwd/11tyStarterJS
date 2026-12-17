@@ -24,7 +24,7 @@ export default class Base {
 									name: faq.question,
 									acceptedAnswer: {
 										'@type': 'Answer',
-										text: data.fn.markdown( faq.answer ),
+										text: data.fn.unmarkdown( data.fn.escHtml( faq.answer ) ),
 									},
 								} ) ),
 							} ),
@@ -98,16 +98,15 @@ export default class Base {
 
 					<!-- Styles -->
 					${ data.fn.renderStyle( 'css/layouts/Base/Colors.css', data ) }
-					${ data.fn.renderStyle( 'css/layouts/Base/Utopia.css', data ) }
+					${ data.fn.renderStyle( 'css/layouts/Base/breakpoints.css', data ) }
+					${ data.fn.renderStyle( 'css/layouts/Base/responsive.css', data ) }
 					${ data.fn.renderStyle( 'css/layouts/Base/fonts.css', data ) }
 					${ data.fn.renderStyle( 'css/layouts/Base/images.css', data ) }
-					${ data.fn.renderStyle( 'css/layouts/Base/breakpoints.css', data ) }
 					${ data.fn.renderStyle( 'css/layouts/Base.css', data ) }
 					${ data.fn.renderStyle( 'css/layouts/Base/Forms.css', data ) }
 					${ data.fn.renderStyle( 'css/layouts/Base/SmoothScrolling.css', data ) }
 					${ /* data.fn.renderStyle( 'css/layouts/Base/Posts.css', data ) */ '' }
 					${ data.fn.renderStyle( 'css/layouts/Base/A11y.css', data ) }
-					${ data.fn.renderStyle( 'css/layouts/Base/Containers.css', data ) }
 					${ data.fn.renderStyle( 'css/layouts/Base/Button.css', data ) }
 					${ await data.fn.renderStyles( data ) }
 					<style>${ this.getBundle( 'css' ) }</style>

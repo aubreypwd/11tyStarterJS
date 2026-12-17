@@ -7,13 +7,13 @@ document.addEventListener( 'DOMContentLoaded', function () {
 		return;
 	}
 
-	const mobile = window.matchMedia( '(width < 768px)' );
+	const mobile = window.matchMedia( '(width < 520px)' );
 	let isOpen = false;
 
 	const setNavigation = function ( open ) {
 
 		isOpen = open;
-		header.classList.toggle( 'Header__mobile-active', open );
+		header.classList.toggle( 'Header--mobile-active', open );
 		trigger.setAttribute( 'aria-expanded', String( open ) );
 	};
 

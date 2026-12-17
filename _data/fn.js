@@ -223,6 +223,26 @@ export default {
 		} );
 	},
 
+	unmarkdown( content ) {
+
+		const env = {};
+
+		return markdownLibrary.parse(
+			String( content || '' )
+				.trim()
+				.replace( /^\t+/gm, '' ),
+			env
+		)
+			.filter( token => 'inline' === token.type )
+			.map( token => markdownLibrary.renderer.renderInlineAsText(
+				token.children,
+				markdownLibrary.options,
+				env
+			) )
+			.join( '\n' )
+			.trim();
+	},
+
 	markdown( content, options = {} ) {
 		options = Object.assign(
 			{
@@ -336,11 +356,25 @@ export default {
 		// Add umami tracking to the el.
 		if ( options.hasOwnProperty( 'umami' ) ) {
 
-			for ( const [ name, value ] of Object.entries( options.umami ?? {} ) ) {
-				el.setAttribute( `data-umami-${ name }`, value );
+			if (
+				'string' !== typeof options.umami?.event ||
+				'' === options.umami.event ||
+				'string' !== typeof options.umami?.location ||
+				'' === options.umami.location
+			) {
+				throw new TypeError( 'options.umami.event and options.umami.location must be set.' );
 			}
 
-			el.setAttribute( 'data-umami-event', options.umami?.event || 'Unknown' );
+			el.setAttribute( 'data-umami-event', options.umami.event );
+
+			for ( const [ name, value ] of Object.entries( options.umami ?? {} ) ) {
+
+				if ( 'event' === name ) {
+					continue;
+				}
+
+				el.setAttribute( `data-umami-event-${ name }`, value );
+			}
 		}
 
 		el.innerHTML = content;

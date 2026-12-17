@@ -33,7 +33,7 @@ The normal build runs output cleanup through npm's prebuild lifecycle. The alter
 
 The homepage and category pages share `layouts/Category.11ty.js`: each renders Hero, a category content section with photo-and-text rows, About, Testimonials, Contact, and ServiceAreas, with shared Header and Footer. The homepage rows link to the three category pages; category-page rows show individual services. There is one contact form and one contact confirmation page. The confirmation and 404 pages retain robots directives; the sitemap includes pages with a permalink unless their robots metadata contains `noindex`.
 
-The last clean build produced nine files through Eleventy, plus the JavaScript bundle and passthrough manifest. Build and local serving checks have passed. Rendered browser appearance and live reload across every watch target have not been exhaustively checked.
+The published routes and passthrough assets are listed above. Rendered browser appearance and live reload across every watch target have not been exhaustively checked.
 
 ## Source organization
 
@@ -49,7 +49,7 @@ The last clean build produced nine files through Eleventy, plus the JavaScript b
 | `css/partials/` and `js/partials/` | Assets grouped by the section or component that owns them. |
 | `md/` | Markdown read by its owning page template. |
 | `content/img/` | All image source files. HTML images are optimized; CSS images in `content/img/css/` pass through to `/img/css/`, the social image passes through to `/img/social.webp`, and favicon files from `content/img/favicons/` pass through to the site root. |
-| `public/` | Files copied to the output root; currently the web manifest. |
+| `static/` | Files copied to the output root; currently the web manifest. |
 | `_site/` | Generated output, recreated by the normal full build. |
 
 The partial registry discovers nested class templates and exposes unique filename-based keys through `data.partials`.
@@ -86,7 +86,7 @@ Layouts receive child output through `data.content`. Shared file, Markdown, esca
 - Contact is titled “Contact Us,” uses a generic Message textarea without placeholder text, and puts Address and Hours in separate responsive columns. It has no building-directions section or phone icons.
 - The borderless Google Maps embed shows Central Park, New York, explicitly as a sample location rather than the fictional business address.
 
-Components own their layout in plain CSS. The named media queries are exclusive ranges: mobile below 768px, tablet from 768px to below 992px, lowres from 992px to below 1200px, and highres from 1200px upward. `--below-highres` combines the first three. Definitions live in [breakpoints.css](css/layouts/Base/breakpoints.css); intentional component-specific and preference queries remain literal.
+Components own their layout in plain CSS. The named media queries are exclusive ranges: mobile below 520px, tablet from 520px to below 1024px, lowres from 1024px to below 1400px, and highres from 1400px upward. `--below-highres` combines the first three. Definitions live in [breakpoints.css](css/layouts/Base/breakpoints.css); intentional component-specific and preference queries remain literal. [responsive.css](css/layouts/Base/responsive.css) assigns fixed type and spacing tokens within those ranges.
 
 ## Bundles, metadata, and forms
 
@@ -98,9 +98,9 @@ Open Graph and Twitter text metadata are active. Image metadata is retained as c
 
 Favicon and manifest icon references are active, but the icon files are intentionally absent. Their expected filenames are listed in [TODO.md](TODO.md). The fictional business schema uses the same placeholder logo and portrait URLs as the site; geographic coordinates and a business-map URL remain commented until a real location is supplied.
 
-Keep every image source under `content/img/`. Local images used in HTML are processed by Eleventy's image transform. Put CSS background images under `content/img/css/`; that folder passes through to `/img/css/` without copying the images used by the optimizer. The social image passes through from `content/img/social.webp` to `/img/social.webp`. Put favicon and manifest icon files under `content/img/favicons/`; they pass through to the site root. The non-image web manifest remains in `public/`.
+Keep every image source under `content/img/`. Local images used in HTML are processed by Eleventy's image transform. Put CSS background images under `content/img/css/`; that folder passes through to `/img/css/` without copying the images used by the optimizer. The social image passes through from `content/img/social.webp` to `/img/social.webp`. Put favicon and manifest icon files under `content/img/favicons/`; they pass through to the site root. The non-image web manifest remains in `static/`.
 
-The contact form retains Netlify-compatible markup and its local thank-you action. Call, text, and email links use the fictional telephone and email values in the business schema. Testimonial destinations without official URLs use `#`. Facebook and Instagram use invented `northlineandco.demo` profile URLs. Working internal routes and section anchors remain intact.
+The contact form retains Netlify-compatible markup and its local thank-you action. Call, text, and email links use the fictional telephone and email values in the business schema. Testimonial destinations without official URLs use `#`. Facebook and Instagram use invented `northlineandco.demo` profile URLs. Working internal routes and section anchors remain intact. Links stay in the current tab.
 
 No analytics script or client identifier is included. Paste your Umami script into the HTML comment placeholder in Base and add `eleventy:ignore` to its script tag. Optional event attributes remain supported by shared Link and Button rendering.
 

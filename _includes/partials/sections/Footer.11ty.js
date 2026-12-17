@@ -16,7 +16,6 @@ export default class Footer {
 					${ data.partials.Section.render( data,
 						{
 							sectionName: 'Footer',
-							containerVariation: 'small',
 							sectionElement: {
 								tag: 'div',
 							},

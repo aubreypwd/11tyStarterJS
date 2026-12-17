@@ -21,7 +21,6 @@ export default class ServiceAreas {
 			{
 				sectionName: 'ServiceAreas',
 				sectionVariation: options.variation,
-				containerVariation: 'medium',
 				content: /* html */ `
 
 					<div class="ServiceAreas__google-map">
@@ -52,7 +51,7 @@ export default class ServiceAreas {
 						</ul>
 					</div>
 			`,
-		},
+			},
 		);
 	}
 

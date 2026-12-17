@@ -25,7 +25,6 @@ export default class Header {
 			{
 				sectionName: 'Header',
 				sectionVariation: options.variation ?? 'default',
-				containerVariation: 'default',
 				sectionElement: {
 					tag: 'header',
 				},
@@ -77,7 +76,7 @@ export default class Header {
 						} ) : '' }
 					</div>
 			`,
-		},
+			},
 		);
 	}
 }

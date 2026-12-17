@@ -20,7 +20,6 @@ export default class Contact {
 		return data.partials.Section.render( data, {
 			sectionName: 'Contact',
 			sectionVariation: options.variation,
-			containerVariation: 'medium',
 			content: /* html */ `
 
 					<div class="Contact__left">
@@ -107,8 +106,7 @@ export default class Contact {
 						</div>
 					</div>
 			`,
-		},
-		);
+		} );
 	}
 
 	renderContactForm( data, options ) {

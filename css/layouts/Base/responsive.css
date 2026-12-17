@@ -1,0 +1,85 @@
+:root {
+	--type--2: 0.60rem;
+	--type--1: 0.71rem;
+	--type-0: 0.83rem;
+	--type-1: 0.85rem;
+	--type-2: 1.24rem;
+	--type-3: 1.56rem;
+	--type-4: 2.13rem;
+	--type-5: var(--type-4);
+	--type-6: var(--type-4);
+
+	--space-0: 0.15rem;
+	--space-1: 0.29rem;
+	--space-2: 0.44rem;
+	--space-3: 0.58rem;
+	--space-4: 0.76rem;
+	--space-5: 1.30rem;
+	--space-6: 2.16rem;
+}
+
+@media(--tablet) {
+	:root {
+		--type--2: 0.60rem;
+		--type--1: 0.75rem;
+		--type-0: 0.90rem;
+		--type-1: 1.00rem;
+		--type-2: 1.35rem;
+		--type-3: 1.76rem;
+		--type-4: 2.51rem;
+		--type-5: var(--type-4);
+		--type-6: var(--type-4);
+
+		--space-0: 0.22rem;
+		--space-1: 0.41rem;
+		--space-2: 0.63rem;
+		--space-3: 0.82rem;
+		--space-4: 1.17rem;
+		--space-5: 2.22rem;
+		--space-6: 4.19rem;
+	}
+}
+
+@media(--lowres) {
+	:root {
+		--type--2: 0.60rem;
+		--type--1: 0.80rem;
+		--type-0: 0.99rem;
+		--type-1: 1.19rem;
+		--type-2: 1.49rem;
+		--type-3: 1.99rem;
+		--type-4: 2.97rem;
+		--type-5: var(--type-4);
+		--type-6: var(--type-4);
+
+		--space-0: 0.31rem;
+		--space-1: 0.55rem;
+		--space-2: 0.86rem;
+		--space-3: 1.11rem;
+		--space-4: 1.66rem;
+		--space-5: 3.31rem;
+		--space-6: 6.60rem;
+	}
+}
+
+@media(--highres) {
+	:root {
+		--type--2: 0.60rem;
+		--type--1: 0.80rem;
+		--type-0: 1.00rem;
+		--type-1: 1.20rem;
+		--type-2: 1.50rem;
+		--type-3: 2.00rem;
+		--type-4: 3.00rem;
+		--type-5: var(--type-4);
+		--type-6: var(--type-4);
+
+		--space-0: 0.31rem;
+		--space-1: 0.56rem;
+		--space-2: 0.88rem;
+		--space-3: 1.13rem;
+		--space-4: 1.69rem;
+		--space-5: 3.38rem;
+		--space-6: 6.75rem;
+	}
+}

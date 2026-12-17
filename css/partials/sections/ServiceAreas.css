@@ -1,27 +1,17 @@
 .ServiceAreas {
 
 	background-repeat: repeat;
+	padding: var(--space-6);
 
-	.Container__content {
+	.Section__content {
 
 		flex-direction: row;
-		gap: var(--space-3xl);
-
-		@media(--lowres),(--tablet),(--mobile) {
-
-			flex-direction: column-reverse;
-			gap: var(--space-l);
-		}
+		gap: var(--space-6);
 	}
 
 	.ServiceAreas__google-map,
 	.ServiceAreas__content {
-
-		width: calc(50% - var(--space-2xl));
-
-		@media(--lowres),(--tablet),(--mobile) {
-			width: 100%;
-		}
+		width: calc(50% - var(--space-5));
 	}
 
 	.ServiceAreas__google-map {
@@ -30,123 +20,128 @@
 		border-radius: 0;
 		overflow: hidden;
 
-
 		.ServiceAreas__map {
 
 			height: 100%;
 			width: 100%;
-			/*filter: grayscale(100%) sepia(45%) hue-rotate(23deg) contrast(90%) brightness(103%);*/
 
 			transition: filter 0.15s ease-in-out;
-
-			@media(prefers-reduced-motion: reduce) {
-				transition: none;
-			}
 		}
 
-		@media(--lowres),(--highres) {
-
-			&:hover .ServiceAreas__map,
-			&:focus-within .ServiceAreas__map {
-				filter: none;
-			}
-		}
-
-		@media(--tablet),(--mobile) {
-
-			.ServiceAreas__map {
-				filter: none;
-				transition: none;
-			}
-		}
 	}
 
 	.ServiceAreas__content {
+		gap: var(--space-4);
+	}
 
-		gap: var(--space-m);
+	.ServiceAreas__header {
+		gap: var(--space-4);
+		text-align: left;
+	}
 
-		.ServiceAreas__header {
+	.ServiceAreas__eyebrow {
+		color: var(--color-orange);
+	}
 
-			gap: var(--space-m);
-			text-align: left;
-		}
+	.ServiceAreas__content-heading {
+		font-size: var(--type-3);
+	}
 
-		.ServiceAreas__eyebrow {
-			color: var(--color-orange);
-		}
+	.ServiceAreas__content-info {
+		font-size: var(--type-0);
+		line-height: 1.2;
+	}
 
-		.ServiceAreas__content-heading {
-			font-size: var(--type-3);
-		}
+	.ServiceAreas__areas {
 
-		.ServiceAreas__content-info {
+		align-items: flex-start;
+		flex-direction: row;
+		flex-wrap: wrap;
+		justify-content: space-between;
 
-			font-size: var(--type-0);
-			line-height: var(--type-1);
-		}
+		list-style-type: none;
+		margin: 0;
+		padding: 0;
+	}
 
-		.ServiceAreas__areas {
+	.ServiceAreas__areas-area {
 
-			list-style-type: none;
-			margin: 0;
-			padding: 0;
+		display: flex;
+		flex-direction: row;
+		gap: var(--space-1);
+		align-items: flex-start;
 
-			flex-direction: row;
-			flex-wrap: wrap;
+		max-width: 329px;
+		width: 50%;
+		padding: var(--space-1) var(--space-1) var(--space-1) 0;
 
-			justify-content: space-between;
+		font-size: calc(var(--type--1) * 1.1);
+		text-transform: uppercase;
 
-			.ServiceAreas__areas-area {
+		color: var(--color-navy);
+	}
 
-				width: 50%;
-				padding: var(--space-2xs) var(--space-2xs) var(--space-2xs) 0;
+	.ServiceAreas__areas-area-icon {
 
-				font-size: calc(var(--type--1)*1.1);
-				text-transform: uppercase;
-
-				color: var(--color-navy);
-
-				display: flex;
-				flex-direction: row;
-				gap: var(--space-2xs);
-
-				align-items: flex-start;
-
-				max-width: 329px;
-
-				@media(max-width: 584px) {
-
-					font-size: var(--type-0);
-					font-family: var(--font-SansSerif);
-					min-width: 0;
-					max-width: 100%;
-					width: 100%;
-				}
-
-				.ServiceAreas__areas-area-icon {
-
-					img {
-
-						height: 24px;
-						width: 24px;
-
-						min-width: 24px;
-						min-height: 24px;
-
-						filter: var(--filter-orange);
-
-						position: relative;
-						top: 1px;
-					}
-				}
-			}
+		img {
+			height: 24px;
+			width: 24px;
+			min-width: 24px;
+			min-height: 24px;
+			filter: var(--filter-orange);
+			position: relative;
+			top: 1px;
 		}
 	}
-}
 
-.ServiceAreas__map {
+	.ServiceAreas__map {
 
-	border: 0;
-	display: block;
-	min-height: 24rem;
+		border: 0;
+		display: block;
+		min-height: 24rem;
+	}
+
+	/* Responsive rules keep the map and list usable as the section narrows. */
+	@media(--below-highres) {
+
+		.Section__content {
+			flex-direction: column-reverse;
+			gap: var(--space-4);
+		}
+
+		.ServiceAreas__google-map,
+		.ServiceAreas__content {
+			width: 100%;
+		}
+	}
+
+	@media(--tablet), (--mobile) {
+		.ServiceAreas__google-map .ServiceAreas__map {
+			filter: none;
+			transition: none;
+		}
+	}
+
+	@media(--lowres), (--highres) {
+		.ServiceAreas__google-map:hover .ServiceAreas__map,
+		.ServiceAreas__google-map:focus-within .ServiceAreas__map {
+			filter: none;
+		}
+	}
+
+	@media(max-width: 584px) {
+		.ServiceAreas__areas-area {
+			font-family: var(--font-SansSerif);
+			font-size: var(--type-0);
+			max-width: 100%;
+			min-width: 0;
+			width: 100%;
+		}
+	}
+
+	@media(prefers-reduced-motion: reduce) {
+		.ServiceAreas__google-map .ServiceAreas__map {
+			transition: none;
+		}
+	}
 }

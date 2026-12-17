@@ -20,7 +20,6 @@ export default class About {
 		return data.partials.Section.render( data, {
 			sectionName: 'About',
 			sectionVariation: options.variation,
-			containerVariation: 'default',
 			content: /* html */ `
 				<div class="About__photo">
 					<div class="About__photo-container">

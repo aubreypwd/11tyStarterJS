@@ -30,7 +30,7 @@ export default function ( eleventyConfig ) {
 		}
 	} );
 
-	eleventyConfig.addPassthroughCopy( { './public/': '/', } );
+	eleventyConfig.addPassthroughCopy( { './static/': '/', } );
 	eleventyConfig.addPassthroughCopy( { './content/img/css/': '/img/css/' } );
 	eleventyConfig.addPassthroughCopy( { './content/img/social.webp': '/img/social.webp' } );
 	eleventyConfig.addPassthroughCopy( { './content/img/favicons/favicon-96x96.png': '/favicon-96x96.png' } );
@@ -156,7 +156,7 @@ export default function ( eleventyConfig ) {
 				variables: false,
 				safelist: {
 					// Keep pseudo-state and runtime selectors missing from page markup.
-					standard: [ /^:/, 'Header__mobile-active' ],
+					standard: [ /^:/, 'Header--mobile-active' ],
 				},
 			} );
 

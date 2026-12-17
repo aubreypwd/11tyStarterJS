@@ -33,7 +33,6 @@ export default class Hero {
 		return data.partials.Section.render( data, {
 			sectionName: 'Hero',
 			sectionVariation: options.variation ?? 'default',
-			containerVariation: 'default',
 			content: /* html */ `
 				<div class="Hero__content Hero__content--${ options.headingLayout }">
 

@@ -23,7 +23,6 @@ export default class Testimonials {
 			{
 				sectionName: 'Testimonials',
 				sectionVariation: options.variation,
-				containerVariation: 'large',
 				content: /* html */ `
 
 					${ data.partials.SectionHeader.render( data, {
@@ -52,7 +51,7 @@ export default class Testimonials {
 						} ) }
 					</div>
 			`,
-		},
+			},
 		);
 	}
 

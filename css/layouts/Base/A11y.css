@@ -13,7 +13,7 @@
 	text-decoration: none;
 	color: var(--color-ink);
 	font-size: var(--type--2);
-	padding: var(--space-2xs);
+	padding: var(--space-1);
 }
 
 /* Prevent visually-hidden skip link from pushing content around when focused */
