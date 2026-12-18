@@ -1,4 +1,4 @@
-export default class Index extends mdContent {
+export default class Index {
 
 	data() {
 		return {

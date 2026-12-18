@@ -1,4 +1,4 @@
-export default class PrimaryBusinessCategory extends mdContent {
+export default class PrimaryBusinessCategory {
 
 	data() {
 		return {

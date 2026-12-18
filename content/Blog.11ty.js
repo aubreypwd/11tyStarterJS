@@ -1,4 +1,4 @@
-export default class Blog extends mdContent {
+export default class Blog {
 
 	data() {
 		return {
