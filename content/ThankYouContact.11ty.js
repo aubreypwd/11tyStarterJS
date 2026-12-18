@@ -1,4 +1,4 @@
-export default class ThankYouContact {
+export default class ThankYouContact extends mdContent {
 
 	data() {
 		return {
@@ -6,6 +6,7 @@ export default class ThankYouContact {
 			layout: 'layouts/Page.11ty.js',
 			title: 'Thank You',
 			permalink: '/thank-you-for-contacting-us/',
+			mdContent: 'md/ThankYouContact.md',
 			description: 'Thanks for contacting Northline & Co. Alex will be in touch shortly to hear what you’d like to discuss and answer your questions.',
 			robots: 'noindex, nofollow',
 
@@ -31,26 +32,5 @@ export default class ThankYouContact {
 				contentVariation: 'thank-you',
 			},
 		};
-	}
-
-	render( data ) {
-
-		return /* html */ `
-
-			<h2>Your message to Alex was sent!</h2>
-
-			<p>Alex will review your message and follow up to talk through your project priorities and answer your questions.</p>
-			<p>You can review our service categories while you wait.</p>
-
-			<p>
-				${ data.partials.Link.render( data, {
-					content: 'Okay',
-					attributes: {
-						class: 'Button',
-						href: '/',
-					},
-				} ) }
-			</p>
-		`;
 	}
 }

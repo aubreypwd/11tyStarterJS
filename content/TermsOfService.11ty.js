@@ -1,4 +1,4 @@
-export default class TermsOfService {
+export default class TermsOfService extends mdContent {
 
 	data() {
 
@@ -9,6 +9,7 @@ export default class TermsOfService {
 			layout: 'layouts/Page.11ty.js',
 			title: 'Terms of Service',
 			permalink: '/terms-of-service/',
+			mdContent: 'md/TermsOfService.md',
 			description,
 
 			Hero: {
@@ -17,9 +18,5 @@ export default class TermsOfService {
 				showCallsToAction: false,
 			},
 		};
-	}
-
-	render( data ) {
-		return data.functions.printFile( 'md/TermsOfService.md' );
 	}
 }

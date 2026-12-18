@@ -35,8 +35,8 @@ export default class Post {
 								name: data.author?.name ?? data.metadata.author.name ?? '',
 								url: data.author?.url ?? data.metadata.author.url ?? '',
 							},
-							datePublished: data.date ?? data.page?.date ?? '',
-							dateModified: data.date ?? data.page?.date ?? '',
+							datePublished: data.page.date,
+							dateModified: data.page.date,
 						} ),
 					};
 				},

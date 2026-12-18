@@ -15,26 +15,11 @@ export default class Page {
 				? ''
 				: data.partials.TrustBar.render( data, data.TrustBar ) }
 
-			${ this.renderPageContent( data, data.PageContent ) }
+			${ data.partials.PageContent.render( data, data.PageContent ) }
 
 			${ data.partials.About.render( data, data.About ) }
 			${ data.partials.Testimonials.render( data, data.Testimonials ) }
 			${ data.partials.Contact.render( data, data.Contact ) }
 		`;
-	}
-
-	renderPageContent( data, options = {} ) {
-
-		if ( false === options.render ) {
-			return '';
-		}
-
-		return data.partials.Section.render( data, {
-			sectionName: options.sectionName ?? 'Page__content',
-			content: data.partials.Content.render( data, {
-					...options,
-				content: data.content,
-			} ),
-		} );
 	}
 }

@@ -1,4 +1,4 @@
-export default class PrivacyPolicy {
+export default class PrivacyPolicy extends mdContent {
 
 	data() {
 
@@ -9,6 +9,7 @@ export default class PrivacyPolicy {
 			layout: 'layouts/Page.11ty.js',
 			title: 'Privacy Policy',
 			permalink: '/privacy-policy/',
+			mdContent: 'md/PrivacyPolicy.md',
 			description,
 
 			Hero: {
@@ -17,9 +18,5 @@ export default class PrivacyPolicy {
 				showCallsToAction: false,
 			},
 		};
-	}
-
-	render( data ) {
-		return data.functions.printFile( 'md/PrivacyPolicy.md' );
 	}
 }

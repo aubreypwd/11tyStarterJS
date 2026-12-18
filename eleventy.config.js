@@ -1,6 +1,9 @@
+import { globSync, statSync } from 'node:fs';
+import { pathToFileURL } from 'node:url';
 import {
 	HtmlBasePlugin,
 	IdAttributePlugin,
+	RenderPlugin,
 	InputPathToUrlTransformPlugin,
 } from '@11ty/eleventy';
 import { feedPlugin } from '@11ty/eleventy-plugin-rss';
@@ -13,13 +16,44 @@ import { PurgeCSS } from 'purgecss';
 import metadata from './_data/metadata.js';
 import schema from './_data/schema.js';
 import { getPartials } from './_includes/utils/partials.js';
+import registerShortcodes from './shortcodes.js';
 
-export default function ( eleventyConfig ) {
+export default async function ( eleventyConfig ) {
 
 	const business = schema.localBusiness;
 
+	// Register classes before Eleventy imports pages that extend them.
+	eleventyConfig.addWatchTarget( '_includes/global/', { resetConfig: true } );
+
+	for ( const path of globSync( '_includes/global/**/*.js' ).sort() ) {
+
+		const url = pathToFileURL( path );
+		url.searchParams.set( 'mtime', statSync( path ).mtimeMs );
+
+		const { default: Global } = await import( url );
+
+		if ( 'function' !== typeof Global || ! Global.name || 'default' === Global.name ) {
+			throw new TypeError( `${ path } must export a named class as its default.` );
+		}
+
+		if ( Global.name in globalThis ) {
+			throw new Error( `${ path } conflicts with the existing global ${ Global.name }.` );
+		}
+
+		globalThis[ Global.name ] = Global;
+
+		// Release the name before Eleventy reloads the configuration.
+		eleventyConfig.on( 'eleventy.reset', () => {
+			delete globalThis[ Global.name ];
+		} );
+	}
+
 	// Load partials once so enqueue.js can reuse their style and script registrations.
 	eleventyConfig.addGlobalData( 'partials', getPartials );
+
+	eleventyConfig.addPlugin( RenderPlugin );
+	registerShortcodes( eleventyConfig );
+
 	eleventyConfig.addWatchTarget( '_includes/partials/' );
 
 	// Validate drafts before filtering them. Even the string "false" is truthy.
@@ -58,6 +92,15 @@ export default function ( eleventyConfig ) {
 		toFileDirectory: 'dist',
 		bundleHtmlContentFromSelector: 'script',
 		transforms: [ minifyScript ],
+	} );
+
+	// Keep Markdown headings focusable when following a link to their ID.
+	eleventyConfig.amendLibrary( 'md', markdown => {
+		markdown.renderer.rules.heading_open = ( tokens, index, options, env, renderer ) => {
+			tokens[ index ].attrSet( 'tabindex', '-1' );
+
+			return renderer.renderToken( tokens, index, options );
+		};
 	} );
 
 	eleventyConfig.addPlugin( pluginSyntaxHighlight, { preAttributes: { tabindex: 0 } } );

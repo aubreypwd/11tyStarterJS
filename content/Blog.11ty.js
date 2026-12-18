@@ -1,8 +1,9 @@
-export default class Blog {
+export default class Blog extends mdContent {
 
 	data() {
 		return {
 			layout: 'layouts/Blog.11ty.js',
+			title: 'Blog',
 			pagination: {
 				data: 'collections.posts',
 				size: 1,
@@ -16,35 +17,6 @@ export default class Blog {
 				return data.archive.url;
 			},
 		};
-	}
-
-	render( data ) {
-
-		if ( 0 === data.archive.posts.length ) {
-			return /* html */ `<p>No posts yet.</p>`;
-		}
-
-		let markup = '';
-
-		for ( const post of data.archive.posts ) {
-			markup += /* html */ `
-				<article class="Blog__post">
-					<h2>
-						<a href="${ post.url }">${ data.functions.escHtml( post.data.Hero.heading ) }</a>
-					</h2>
-
-					${ data.partials.PostDate.render( data, { date: post.date } ) }
-
-					${ post.content }
-				</article>
-			`;
-		}
-
-		return markup + data.partials.PostNavigation.render( data, {
-			previous: data.archive.previous,
-			next: data.archive.next,
-			label: 'page',
-		} );
 	}
 }
 

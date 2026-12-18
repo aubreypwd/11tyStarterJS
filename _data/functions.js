@@ -1,5 +1,3 @@
-import { readFileSync } from 'node:fs';
-
 import { DateTime } from 'luxon';
 import markdownIt from 'markdown-it';
 import markdownItAnchor from 'markdown-it-anchor';
@@ -131,10 +129,6 @@ export default {
 
 		// Ignore the tabs used to indent Markdown inside template literals.
 		return markdownLibrary.render( String( content ?? '' ).trim().replace( /^\t+/gm, '' ) );
-	},
-
-	printFile( path ) {
-		return readFileSync( path, 'utf8' );
 	},
 
 	createElement( element, content, attributes = {}, options = {} ) {

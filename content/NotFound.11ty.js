@@ -1,4 +1,4 @@
-export default class NotFound {
+export default class NotFound extends mdContent {
 
 	data() {
 
@@ -9,6 +9,7 @@ export default class NotFound {
 			layout: 'layouts/Page.11ty.js',
 			title: 'Page not found',
 			permalink: '404.html',
+			mdContent: 'md/NotFound.md',
 			eleventyExcludeFromCollections: true,
 
 			description,
@@ -20,13 +21,5 @@ export default class NotFound {
 				showCallsToAction: false,
 			},
 		};
-	}
-
-	render() {
-
-		return /* html */ `
-			<h2>Content not found.</h2>
-			<p>That page is not here. Go <a href="/">home</a>.</p>
-		`;
 	}
 }

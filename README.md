@@ -22,15 +22,15 @@ The normal build runs output cleanup through npm's prebuild lifecycle. The alter
 | Route | Source |
 | --- | --- |
 | `/` | [Index.11ty.js](content/Index.11ty.js) |
-| `/blog/` | [Blog.11ty.js](content/Blog.11ty.js) and [Markdown posts](content/blog/) |
+| `/blog/` | [Blog.11ty.js](content/Blog.11ty.js) and [posts](content/blog/) |
 | `/blog/handoff/` | Example category archive, linked from posts |
 | `/feed/feed.xml` | Atom feed with the ten most recent posts |
 | `/primary-business-category/` | [PrimaryBusinessCategory.11ty.js](content/PrimaryBusinessCategory.11ty.js), four sample services |
 | `/secondary-category-a/` | [SecondaryCategoryA.11ty.js](content/SecondaryCategoryA.11ty.js), five sample services |
 | `/secondary-category-b/` | [SecondaryCategoryB.11ty.js](content/SecondaryCategoryB.11ty.js), five text-led sample services |
 | `/thank-you-for-contacting-us/` | [ThankYouContact.11ty.js](content/ThankYouContact.11ty.js) |
-| `/privacy-policy/` | [PrivacyPolicy.11ty.js](content/PrivacyPolicy.11ty.js) and [Markdown](md/PrivacyPolicy.md) |
-| `/terms-of-service/` | [TermsOfService.11ty.js](content/TermsOfService.11ty.js) and [Markdown](md/TermsOfService.md) |
+| `/privacy-policy/` | [PrivacyPolicy.11ty.js](content/PrivacyPolicy.11ty.js) |
+| `/terms-of-service/` | [TermsOfService.11ty.js](content/TermsOfService.11ty.js) |
 | `/404.html` | [NotFound.11ty.js](content/NotFound.11ty.js) |
 | `/sitemap.xml` | [Sitemap.xml.11ty.js](content/Sitemap.xml.11ty.js) |
 
@@ -43,14 +43,14 @@ The published routes and passthrough assets are listed above. Rendered browser a
 | Location | Responsibility |
 | --- | --- |
 | `content/` | Pages, sitemap, and blog posts. |
+| `md/` | Markdown bodies for pages and blog posts. |
 | `_includes/layouts/` | Base document, Home and Category compositions, Page content, Blog and Post layouts. |
-| `_includes/partials/sections/` | Header, Footer, Hero, Services, TrustBar, About, Testimonials, Contact, and ServiceAreas. |
+| `_includes/partials/sections/` | Header, Footer, Hero, PageContent, Services, TrustBar, About, Testimonials, Contact, and ServiceAreas. |
 | `_includes/partials/components/` | Section wrappers, content rendering, links, buttons, branding placeholders, navigation, address, hours, schema, eyebrows, and post lists. |
 | `_includes/utils/UnheadSchema.11ty.js` | JSON-LD graph rendering. |
 | `_data/` | Business data, metadata, settings, testimonials, events, helpers, and the style and script queue. |
 | `css/layouts/` | Layout styles; Base's supporting styles are grouped under `css/layouts/Base/`. |
 | `css/partials/` and `js/partials/` | Assets grouped by the section or component that owns them. |
-| `md/` | Markdown read by its owning page. |
 | `static/` | Files copied to the output root, including images and the web manifest. |
 | `_site/` | Generated output, recreated by the normal full build. |
 
@@ -64,17 +64,25 @@ Edit shared navigation in [NavigationLinks.11ty.js](_includes/partials/component
 
 Set `title` in page data. Base’s `eleventyComputed.title` adds the configured separator and business name. Post Heroes and listing links use the original post heading. A missing or blank title becomes “Unknown title”. Set `Hero.heading` independently for the visible H1.
 
-Place options at the top level of page data under the partial’s class name. For example, a Page can use these settings.
+### Writing pages
 
-```js
-title: 'Privacy Policy',
-Hero: {
-	heading: 'How we use your information',
-},
-Contact: {
-	render: false,
-},
+Pages and posts in `content/` extend [mdContent](_includes/global/mdContent.js). Set `mdContent` in `data()` to a Markdown file under `md/`, without front matter. For example, [ThankYouContact.11ty.js](content/ThankYouContact.11ty.js) sets `mdContent: 'md/ThankYouContact.md'`. Omit it for a page built entirely from sections.
+
+`mdContent` passes the file and page data to Eleventy’s RenderPlugin. Override `render( data )` for custom output. In an async override, use `await super.render( data )` to include the Markdown body.
+
+Eleventy registers each named default class exported by a JavaScript file under `_includes/global/` on `globalThis` before loading pages. Use a unique class name matching the filename. Pages can extend the class without an import.
+
+Eleventy passes that output to the layout as `data.content`. Leave `content` out of the page’s `data()` so it cannot overwrite the rendered HTML. Rendering in the page also makes the same body available to post listings and the feed.
+
+Markdown files can use Nunjucks expressions, conditionals, and [shortcodes](shortcodes.js). For example, [ThankYouContact.md](md/ThankYouContact.md) renders a Link partial. Use the partial’s exact class name and put block partials on their own lines with blank lines around them.
+
+```njk
+Call {{ functions.formatPhone( schema.localBusiness.telephone ) }}.
+
+{% partial "Link", { content: "Okay", attributes: { class: "Button", href: "/" } } %}
 ```
+
+Home, Category, and Page display the optional body after TrustBar. Blog displays it above the posts on each archive page.
 
 Home and Page use the `default` Hero with a large H1. Category selects `lab` (Local Area Blueprint), which displays the H1 as an eyebrow and `Hero.headline` as a prominent paragraph. A page can set `Hero.variation` explicitly. Direct calls to Hero accept the same options.
 
@@ -84,7 +92,7 @@ Home and Category pass `Services` to the shared [Services partial](_includes/par
 
 Partials use a consistent `render( data, options )` call when they need caller options; partials without options use `render( data )`. Put rendered child HTML in the named `content` option. The Section wrapper uses it for its child markup, while Content uses its own `content`, `renderMarkdown`, `contentVariation`, and optional `aside` settings.
 
-Layouts receive child output through `data.content`. Shared file, Markdown, escaping, date, and element helpers live in [_data/functions.js](_data/functions.js). The title separator lives in [_data/settings.js](_data/settings.js).
+Layouts receive child output through `data.content`. Shared Markdown, escaping, date, and element helpers live in [_data/functions.js](_data/functions.js). The title separator lives in [_data/settings.js](_data/settings.js).
 
 ## Current visual direction
 
@@ -117,7 +125,7 @@ No analytics script or client identifier is included. Paste your Umami script in
 
 ## Blog
 
-Add Markdown files under `content/blog/` with a title, date, description and optional tags. Use `draft: true` for local previews. The Post layout uses the `blog` Hero to display the post heading, date, description and category links. The categories come from the Markdown tags.
+Add a class in `content/blog/` and put its prose in `md/blog/`. See [FirstPost.11ty.js](content/blog/FirstPost.11ty.js) and [FirstPost.md](md/blog/FirstPost.md). Set the permalink, Markdown path, title, date, description, and optional tags in `data()`. The [folder data](content/blog/blog.11tydata.js) supplies the Post layout and posts collection. Use `draft: true` for local previews.
 
 [Blog.11ty.js](content/Blog.11ty.js) displays five full posts per page, newest first. Eleventy calls `pagination.before` to prepare the main blog and each category. Each item it returns represents one page with its own previous and next links. Categories and posts share `/blog/`, so choose distinct slugs. The Atom feed includes every published post and is discoverable through the alternate link in Base.
 

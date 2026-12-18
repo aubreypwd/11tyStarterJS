@@ -1,4 +1,4 @@
-export default class SecondaryCategoryA {
+export default class SecondaryCategoryA extends mdContent {
 
 	data() {
 		return {

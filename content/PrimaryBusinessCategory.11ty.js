@@ -1,4 +1,4 @@
-export default class PrimaryBusinessCategory {
+export default class PrimaryBusinessCategory extends mdContent {
 
 	data() {
 		return {
@@ -56,8 +56,9 @@ export default class PrimaryBusinessCategory {
 						content: `
 							Once the scope is agreed, your work is organized around a short sequence of milestones. You can see what is underway and what comes after it.
 
-						A change in priorities is recorded with its effect on timing and cost before the next stage begins.`
-					,},
+							A change in priorities is recorded with its effect on timing and cost before the next stage begins.
+						`,
+					},
 					{
 						image: 'https://placehold.co/800x600/c4d9f1/102b49?text=Service+Image',
 						alt: '',

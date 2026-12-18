@@ -22,6 +22,8 @@ export default class Category {
 				? ''
 				: data.partials.TrustBar.render( data, data.TrustBar ) }
 
+			${ data.partials.PageContent.render( data, data.PageContent ) }
+
 			${ data.partials.Services.render( data, data.Services ) }
 			${ data.partials.About.render( data, data.About ) }
 			${ data.partials.Testimonials.render( data, data.Testimonials ) }

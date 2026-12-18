@@ -52,13 +52,14 @@
 - Section receives HTML through options.content. Content renders options.content as Markdown unless renderMarkdown is false.
 - Section requires a non-empty name. Supply meaningful names/content when calling SectionHeader, while preserving its current reference-derived defaults and validation. Use descriptive variation names with `default`, never numbered variations.
 - Use the Section wrapper for shared full-width sections and their centered, capped content shell. Put spacing in the owning section or component stylesheet; Section has no generic container or spacing variation API. Only add modifiers for actual variations.
-- Put template-owned Markdown under root `md/`, read it in the owning page through `data.functions.printFile()`, and pass layout children through `data.content`. Blog posts remain Markdown in `content/blog/`.
+- Pages and posts in `content/` extend `mdContent`. Set `mdContent` to the optional Markdown path under `md/`. Override render only for custom output. Preserve Nunjucks expressions and partials. Leave `data.content` for Eleventy’s rendered HTML.
+- Put shared global classes under `_includes/global/` as named default exports matching their filenames. Eleventy registers them by class name before loading pages.
 - Keep FAQ arrays shared between visible questions/answers and Base's computed FAQ schema.
 - Put local images under `static/img/` and icons directly under `static/`. Serve these files unchanged.
 
 ## Template Style
 
-- Prefer `*.11ty.js` files for new or modified Eleventy templates, layouts, and includes.
+- Prefer `*.11ty.js` for pages, posts, layouts, includes, and generated documents such as the XML sitemap.
 - Use PascalCase filenames for class-based `*.11ty.js` files so the filename matches the exported class name. Keep any output extension such as `.xml` in the filename when the template needs it.
 - Keep templates readable and template-first: when possible, have `render()` directly return the HTML template literal.
 - Use `data()` in `*.11ty.js` files for template data such as `layout`, `permalink`, and section settings.
@@ -71,8 +72,7 @@
 - When a requested conversion makes support code obsolete, remove that support code within the conversion's scope. Do not prune intentionally retained examples, helpers, or asset-dependent scaffolding merely because they are currently disabled.
 - When converting a Nunjucks file to `*.11ty.js`, remove the old file and any support code that becomes unused.
 - Use `*.11tydata.js` for shared folder-level post metadata such as tags and layout when several posts share it.
-- Blog posts under `content/blog` should stay as plain markdown files with simple YAML front matter.
-- When converting other markdown content to `*.11ty.js`, keep the prose in `render()` and pass it through `data.functions.markdown`.
+- Put post classes in `content/blog/` and their Markdown bodies in `md/blog/` without front matter. The folder data supplies the Post layout and posts collection.
 - When `data.functions.markdown` renders fenced code blocks, wire markdown-it to the syntaxhighlight plugin’s Markdown highlighter so ` ```lang ` fences become Prism HTML automatically.
 - In `*.11ty.js` layouts, add CSS and JS with literal `<style>` and `<script>` blocks in the returned HTML so the bundle plugin can collect them, and emit the collected output with `this.getBundle()` or `this.getBundleFileUrl()`.
 - Use the existing `Schema.11ty.js` component and `UnheadSchema.11ty.js` utility for JSON-LD output.

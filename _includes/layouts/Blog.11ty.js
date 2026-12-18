@@ -7,7 +7,6 @@ export default class Blog {
 	data() {
 		return {
 			layout: 'layouts/Base.11ty.js',
-			title: 'Blog',
 		};
 	}
 
@@ -26,12 +25,41 @@ export default class Blog {
 				sectionName: 'Blog',
 				content: data.partials.Content.render( data, {
 					renderMarkdown: false,
-					content: data.content,
+					content: data.content + this.renderPosts( data ),
 				} ),
 			} ) }
 
 			${ data.partials.About.render( data ) }
 			${ data.partials.Contact.render( data ) }
 		`;
+	}
+
+	renderPosts( data ) {
+
+		if ( 0 === data.archive.posts.length ) {
+			return /* html */ `<p>No posts yet.</p>`;
+		}
+
+		let markup = '';
+
+		for ( const post of data.archive.posts ) {
+			markup += /* html */ `
+				<article class="Blog__post">
+					<h2>
+						<a href="${ post.url }">${ data.functions.escHtml( post.data.Hero.heading ) }</a>
+					</h2>
+
+					${ data.partials.PostDate.render( data, { date: post.date } ) }
+
+					${ post.content }
+				</article>
+			`;
+		}
+
+		return markup + data.partials.PostNavigation.render( data, {
+			previous: data.archive.previous,
+			next: data.archive.next,
+			label: 'page',
+		} );
 	}
 }
