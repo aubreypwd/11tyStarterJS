@@ -25,7 +25,18 @@ export default async function ( eleventyConfig ) {
 	// Register classes before Eleventy imports pages that extend them.
 	eleventyConfig.addWatchTarget( '_includes/global/', { resetConfig: true } );
 
+	// Load MarkdownContent first so BlogMarkdownContent can extend it.
+	const markdownContentPath = '_includes/global/MarkdownContent.js';
+	const globalPaths = [ markdownContentPath ];
+
 	for ( const path of globSync( '_includes/global/**/*.js' ).sort() ) {
+
+		if ( markdownContentPath !== path ) {
+			globalPaths.push( path );
+		}
+	}
+
+	for ( const path of globalPaths ) {
 
 		const url = pathToFileURL( path );
 		url.searchParams.set( 'mtime', statSync( path ).mtimeMs );

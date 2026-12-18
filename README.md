@@ -66,13 +66,13 @@ Set `title` in page data. Base’s `eleventyComputed.title` adds the configured 
 
 ### Writing pages
 
-Pages with external Markdown extend [mdContent](_includes/global/mdContent.js). Pass the Markdown path as `mdContent` to `super.data( data )` so the class can read the file. We usually put configuration in JavaScript and editable copy in Markdown, including the permalink. Other page fields can come from either file. Pages composed entirely of sections can use a plain class.
+Pages with external Markdown extend [MarkdownContent](_includes/global/MarkdownContent.js). It loads the same-named Markdown file from `md/` and creates an empty one if it is missing. Blog posts extend [BlogMarkdownContent](_includes/global/BlogMarkdownContent.js), which extends MarkdownContent and loads same-named files from `md/blog/`. Set `mdContent` in `super.data( data )` to use a different file. We usually put configuration in JavaScript and editable copy in Markdown, including the permalink. Other page fields can come from either file. Pages composed entirely of sections can use a plain class.
 
 [ThankYouContact.md](md/ThankYouContact.md) holds the title, description, Hero copy and body. [ThankYouContact.11ty.js](content/ThankYouContact.11ty.js) controls the URL, indexing and which sections appear. Indent YAML with spaces. Eleventy’s merge combines nested fields such as `Hero.heading` and `Hero.showCallsToAction`. JavaScript wins for overlapping text and boolean settings. Arrays combine, so keep each list in one file.
 
-`mdContent` passes the body without front matter and the merged page data to Eleventy’s RenderPlugin. Override `render( data )` for custom output. In an async override, use `await super.render( data )` to include the Markdown body.
+`MarkdownContent` passes the body without front matter and the merged page data to Eleventy’s RenderPlugin. Override `render( data )` for custom output. In an async override, use `await super.render( data )` to include the Markdown body.
 
-Eleventy registers each named default class exported by a JavaScript file under `_includes/global/` on `globalThis` before loading pages. Use a unique class name matching the filename. Pages can extend the class without an import.
+Eleventy registers each named default class exported by a JavaScript file under `_includes/global/` on `globalThis` before loading templates. Use a unique class name matching the filename. Templates can extend these classes without imports.
 
 Eleventy passes that output to the layout as `data.content`. Leave `content` out of the page’s `data()` so it cannot overwrite the rendered HTML. Rendering in the page also makes the same body available to post listings and the feed.
 
@@ -127,7 +127,7 @@ No analytics script or client identifier is included. Paste your Umami script in
 
 ## Blog
 
-Add a class in `content/blog/` and put its prose in `md/blog/`. See [FirstPost.11ty.js](content/blog/FirstPost.11ty.js) and [FirstPost.md](md/blog/FirstPost.md). Keep the title, description, permalink, date, and optional tags in Markdown front matter. Keep the Markdown path, layout, and any code-based settings in JavaScript. The [folder data](content/blog/blog.11tydata.js) supplies the Post layout and posts collection. Use `draft: true` for local previews.
+Add a class extending `BlogMarkdownContent` in `content/blog/` and put its prose in `md/blog/` using the same filename. See [FirstPost.11ty.js](content/blog/FirstPost.11ty.js) and [FirstPost.md](md/blog/FirstPost.md). If its Markdown file is missing, `MarkdownContent` creates a blank one in `md/blog/`. Keep the title, description, permalink, date, optional tags, and draft status in Markdown front matter. Keep the layout and any code-based settings in JavaScript. The [folder data](content/blog/blog.11tydata.js) supplies the Post layout and posts collection. Set `draft: true` in the front matter for local previews.
 
 [Blog.11ty.js](content/Blog.11ty.js) displays five full posts per page, newest first. Eleventy calls `pagination.before` to prepare the main blog and each category. Each item it returns represents one page with its own previous and next links. Categories and posts share `/blog/`, so choose distinct slugs. The Atom feed includes every published post and is discoverable through the alternate link in Base.
 

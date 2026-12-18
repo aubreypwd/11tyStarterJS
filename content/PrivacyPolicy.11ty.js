@@ -1,11 +1,10 @@
-export default class PrivacyPolicy extends mdContent {
+export default class PrivacyPolicy extends MarkdownContent {
 
 	data() {
 
 		return super.data( {
 
 			layout: 'layouts/Page.11ty.js',
-			mdContent: 'md/PrivacyPolicy.md',
 
 			Hero: {
 				showCallsToAction: false,

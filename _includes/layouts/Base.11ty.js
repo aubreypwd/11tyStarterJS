@@ -42,7 +42,7 @@ export default class Base {
 				},
 
 				description( data ) {
-					return data.description || data.schema.localBusiness.description;
+					return data.description || '';
 				},
 
 				pageSchema( data ) {

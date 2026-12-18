@@ -1,10 +1,9 @@
-export default class ThankYouContact extends mdContent {
+export default class ThankYouContact extends MarkdownContent {
 
 	data() {
 		return super.data( {
 
 			layout: 'layouts/Page.11ty.js',
-			mdContent: 'md/ThankYouContact.md',
 			robots: 'noindex, nofollow',
 
 			Header: {
