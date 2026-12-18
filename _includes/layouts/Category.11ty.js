@@ -2,9 +2,7 @@ export default class Category {
 
 	data() {
 		return {
-
 			layout: 'layouts/Base.11ty.js',
-
 			eleventyComputed: {
 
 				title( data ) {
@@ -30,38 +28,27 @@ export default class Category {
 
 	render( data ) {
 
-		if ( 'home' === data.Category?.layoutVariation ) {
-
-			return /* html */ `
-
-				${ data.partials.Hero.render( data, {
-					...data.sections?.Hero,
-					heading: data.sections?.Hero?.heading || data.Category?.name || 'Unknown Category',
-				} ) }
-				${ false === data.sections?.Hero?.render ? '' : data.partials.TrustBar.render( data, data.sections?.TrustBar ?? {} ) }
-
-				${ data.partials.About.render( data, data.sections?.About ?? {} ) }
-				${ data.partials.Testimonials.render( data, data.sections?.Testimonials ?? {} ) }
-
-				${ this.renderServicesSection( data, data.sections?.Services ?? {} ) }
-
-				${ data.partials.Contact.render( data, data.sections?.Contact ?? {} ) }
-				${ data.partials.ServiceAreas.render( data, data.sections?.ServiceAreas ?? {} ) }
-			`;
-		}
+		// The homepage introduces Alex before services. Category pages lead with services.
+		const home = 'home' === data.Category?.layoutVariation;
+		const services = this.renderServicesSection( data, data.sections?.Services ?? {} );
 
 		return /* html */ `
-
 			${ data.partials.Hero.render( data, {
 				...data.sections?.Hero,
 				heading: data.sections?.Hero?.heading || data.Category?.name || 'Unknown Category',
 			} ) }
-			${ false === data.sections?.Hero?.render ? '' : data.partials.TrustBar.render( data, data.sections?.TrustBar ?? {} ) }
 
-			${ this.renderServicesSection( data, data.sections?.Services ?? {} ) }
+			${ false === data.sections?.Hero?.render
+				? ''
+				: data.partials.TrustBar.render( data, data.sections?.TrustBar ?? {} ) }
+
+			${ home ? '' : services }
 
 			${ data.partials.About.render( data, data.sections?.About ?? {} ) }
 			${ data.partials.Testimonials.render( data, data.sections?.Testimonials ?? {} ) }
+
+			${ home ? services : '' }
+
 			${ data.partials.Contact.render( data, data.sections?.Contact ?? {} ) }
 			${ data.partials.ServiceAreas.render( data, data.sections?.ServiceAreas ?? {} ) }
 		`;
@@ -117,31 +104,26 @@ export default class Category {
 				},
 			} );
 
+			const content = `
+				## ${ service.heading }
+
+				${ service.content }
+
+				${ cta }
+			`;
+
+			// Text-only services use the same Markdown without a photo wrapper.
 			if ( 'undefined' === typeof service.image ) {
-
-				// No photo.
-				markup += data.fn.markdown( `
-					## ${ service.heading }
-
-					${ service.content }
-					${ cta }
-			` );
-			} else {
-
-				// Photo.
-				markup += data.partials.ContentPhoto.render( data, {
-					image: service.image,
-					alt: service.alt,
-					reverse: service.reverse,
-					content: `
-						## ${ service.heading }
-
-						${ service.content }
-
-						${ cta }
-					`,
-				} );
+				markup += data.functions.markdown( content );
+				continue;
 			}
+
+			markup += data.partials.ContentPhoto.render( data, {
+				image: service.image,
+				alt: service.alt,
+				reverse: service.reverse,
+				content,
+			} );
 		}
 
 		if ( data.Category?.textOnlyServices ) {

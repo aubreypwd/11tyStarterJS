@@ -1,21 +1,11 @@
-## About This Demonstration
+## Contact information
 
-Northline & Co. is a fictional business. This page is example website content, not a privacy policy for an operating company.
+When you send an inquiry, the form asks for your name, email address, phone number, and message. Northline & Co. uses those details to respond to your questions. Please leave payment information out of your message.
 
-### Information in the Forms
+### Third-party services
 
-The contact form demonstrates name, email, phone, and project-detail fields. Use fictional details when testing this site. A deployed version may store submissions through its hosting provider when form handling is enabled.
+Our hosting provider may process form submissions. The map and images on this site also load from external services that receive requests from your browser.
 
-The contact form does not request payment-card information, collect payments, or open accounts.
+### Questions
 
-### Analytics
-
-The starter includes optional analytics support. No tracking script is loaded until a site owner pastes one into the base layout. No client analytics identifier is included in this demo.
-
-### Example Contact Details
-
-The address, phone number, email address, social links, and service areas are placeholders. The reserved northline.example domain does not represent an operating business.
-
-### Before Using This Template
-
-Replace this page with a policy describing the actual operator, data collected, hosting and analytics providers, retention practices, and applicable contact process before launching a real business website.
+Use the contact details below to ask about your information or request a correction.

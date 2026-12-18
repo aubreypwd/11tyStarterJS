@@ -8,7 +8,7 @@ export default class SecondaryCTA {
 			...options,
 		};
 
-		const phoneFormatted = data.fn.formatPhone( data.schema.localBusiness.telephone );
+		const phoneFormatted = data.functions.formatPhone( data.schema.localBusiness.telephone );
 
 		return /* html */ `
 			${ data.partials.Link.render(

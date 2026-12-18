@@ -1,55 +1,27 @@
-import { readdir, stat } from 'node:fs/promises';
-import { basename, join } from 'node:path';
-import { fileURLToPath, pathToFileURL } from 'node:url';
+import { basename } from 'node:path';
+import functions from './functions.js';
 
-const partialsDirectory = fileURLToPath( new URL( '../_includes/partials/', import.meta.url ) );
-
+// Eleventy calls this global data file and exposes each instance as data.partials.ClassName.
 export default async function getPartials() {
 
-	async function getPartialFiles( directory ) {
+	const partials = {};
 
-		const entries = await readdir( directory, { withFileTypes: true } );
-		const nestedPaths = await Promise.all( entries.map( async ( entry ) => {
+	// Both discovery and module loading read from disk. Finish each import before registering it.
+	for ( const path of await functions.findTemplateFiles( '_includes/partials' ) ) {
 
-			const entryPath = join( directory, entry.name );
+		const name = basename( path, '.11ty.js' );
+		const Partial = await functions.importTemplate( path );
 
-			if ( entry.isDirectory() ) {
-				return getPartialFiles( entryPath );
-			}
+		if ( Object.hasOwn( partials, name ) ) {
+			throw new Error( `Duplicate partial name in ${ path }.` );
+		}
 
-			if ( false === entry.isFile() || false === entry.name.endsWith( '.11ty.js' ) ) {
-				return [];
-			}
+		if ( 'function' !== typeof Partial.prototype?.render ) {
+			throw new TypeError( `Partial ${ path } must have a render() method.` );
+		}
 
-			return [ entryPath ];
-		} ) );
-
-		return nestedPaths.flat();
+		partials[ name ] = new Partial();
 	}
 
-	const partialFiles = ( await getPartialFiles( partialsDirectory ) )
-		.sort( ( first, second ) => basename( first ).localeCompare( basename( second ) ) );
-
-	return Object.fromEntries( await Promise.all( partialFiles.map( loadPartial ) ) );
-}
-
-async function loadPartial( partialPath ) {
-
-	if ( 'string' !== typeof partialPath ) {
-		throw new TypeError( `Partial file paths must be strings.` );
-	}
-
-	const partialStats = await stat( partialPath ); // await
-
-	// Use the file modification time to refresh edited partial modules.
-	const partialModule = await import(
-		`${ pathToFileURL( partialPath ).href }?mtime=${ partialStats.mtimeMs }` );
-
-	const Partial = partialModule.default;
-
-	if ( 'function' !== typeof Partial || 'function' !== typeof Partial.prototype?.render ) {
-		throw new TypeError( `Partial ${ partialPath } must export a class with a render() method.` );
-	}
-
-	return [ basename( partialPath, '.11ty.js' ), new Partial() ];
+	return partials;
 }

@@ -30,7 +30,7 @@
 
 - Write layout behavior in the stylesheet that owns the component. Keep semantic BEM component classes in markup and do not add Flex, Visibility, grid, spacing, or other layout helper classes.
 - Use fixed type and spacing tokens from `css/layouts/Base/responsive.css`; the token values change only at the exclusive ranges in `css/layouts/Base/breakpoints.css`.
-- Keep the Font helper classes and `css/layouts/Base/fonts.css`. Typography helpers are intentional and are not part of the layout-helper removal.
+- Set typography in CSS. Use lowercase filenames for shared rules and match class filenames for component styles.
 - Use ordinary CSS properties for display, direction, alignment, wrapping, sizing, ordering, visibility, gaps, and responsive changes.
 - Use the exclusive viewport ranges documented in `css/layouts/Base/breakpoints.css`: `--mobile` (below `520px`), `--tablet` (`520px` to below `1024px`), `--lowres` (`1024px` to below `1400px`), and `--highres` (`1400px` and wider). Desktop means the lowres and highres ranges together.
 - Unqueried base declarations apply at all viewport widths. Keep them for values shared across every range; do not treat base styles as desktop styles. Put range-specific values inside the relevant media query.
@@ -46,14 +46,14 @@
 - Group page compositions under `_includes/partials/sections/` and reusable or technical pieces under `_includes/partials/components/`. Header and Footer are sections; Schema is a component.
 - Mirror partial ownership under `css/partials/` and `js/partials/`. Group layout-loaded styles under `css/layouts/` and layout-loaded scripts under `js/layouts/`; keep package assets in `node_modules`.
 - Keep the partial registry recursive with keys derived from unique class filenames.
-- Render partials with data, context, and an options object. Prefer explicit caller settings for new work; preserve existing cascade behavior unless the requested task changes it.
-- Preserve context fallbacks and existing defaults followed by caller options. Header and Footer default to rendering; Base passes their page-level options.
-- Section receives rendered HTML as its fourth argument. Content receives child content as its fourth argument and renders Markdown unless `markdownIfy` is false.
+- Render partials with data and an optional options object. Preserve existing defaults and caller overrides.
+- Header and Footer default to rendering. Base passes their page-level options.
+- Section receives HTML through options.content. Content renders options.content as Markdown unless renderMarkdown is false.
 - Section requires a non-empty name. Supply meaningful names/content when calling SectionHeader, while preserving its current reference-derived defaults and validation. Use descriptive variation names with `default`, never numbered variations.
-- Use the Section wrapper for shared full-width sections and their centered, capped content shell. Put spacing in the owning section or component stylesheet; Section has no generic container or spacing variation API. Keep section variations and Content variations independent.
-- Put template-owned Markdown under root `md/`, read it in the owning page through `data.fn.printFile()`, and pass layout children through `data.content`. Blog posts remain Markdown in `content/blog/`.
+- Use the Section wrapper for shared full-width sections and their centered, capped content shell. Put spacing in the owning section or component stylesheet; Section has no generic container or spacing variation API. Only add modifiers for actual variations.
+- Put template-owned Markdown under root `md/`, read it in the owning page through `data.functions.printFile()`, and pass layout children through `data.content`. Blog posts remain Markdown in `content/blog/`.
 - Keep FAQ arrays shared between visible questions/answers and Base's computed FAQ schema.
-- Store every image source under `content/img/`. Images used in HTML are transformed by Eleventy's image plugin. Put CSS background images under `content/img/css/` and pass that subtree through to `/img/css/`; do not passthrough-copy HTML image sources. Pass the social image from `content/img/social.webp` through to `/img/social.webp`. Put favicon and manifest icon files under `content/img/favicons/` and copy them to the site root.
+- Put local images under `static/img/` and icons directly under `static/`. Serve these files unchanged.
 - Keep generic scaffold templates free of site-specific assets and content.
 
 ## Template Style
@@ -61,18 +61,18 @@
 - Prefer `*.11ty.js` files for new or modified Eleventy templates, layouts, and includes.
 - Use PascalCase filenames for class-based `*.11ty.js` files so the filename matches the exported class name. Keep any output extension such as `.xml` in the filename when the template needs it.
 - Keep templates readable and template-first: when possible, have `render()` directly return the HTML template literal.
-- Use `data()` in `*.11ty.js` files for template data such as `layout`, `permalink`, and `eleventyNavigation`.
-- Put repeated formatting, tag, and markdown helpers in `_data/fn.js` only when this project actually uses them.
+- Use `data()` in `*.11ty.js` files for template data such as `layout`, `permalink`, and section settings.
+- Put repeated formatting, tag, and markdown helpers in `_data/functions.js` only when this project actually uses them.
 - Before adding a helper, check for a real current call site or an immediate near-term need in this project.
 - Do not add more helpers from other projects without a current need. Preserve the helpers already ported with the reference implementation unless their removal is part of the requested work.
 - Source the site origin and canonical URL from `_data/metadata.js` instead of hardcoding the same base URL in config or templates.
-- Prefer `_data/fn.js` for simple reusable build helpers like `currentBuildDate` instead of adding config shortcodes.
+- Prefer `_data/functions.js` for simple reusable build helpers like `currentBuildDate` instead of adding config shortcodes.
 - When a requested conversion makes support code obsolete, remove that support code within the conversion's scope. Do not prune intentionally retained examples, helpers, or asset-dependent scaffolding merely because they are currently disabled.
 - When converting a Nunjucks file to `*.11ty.js`, remove the old file and any support code that becomes unused.
 - Use `*.11tydata.js` for shared folder-level post metadata such as tags and layout when several posts share it.
 - Blog posts under `content/blog` should stay as plain markdown files with simple YAML front matter.
-- When converting other markdown content to `*.11ty.js`, keep the prose in `render()` and pass it through `data.fn.markdown`.
-- When `data.fn.markdown` renders fenced code blocks, wire markdown-it to the syntaxhighlight plugin’s Markdown highlighter so ` ```lang ` fences become Prism HTML automatically.
+- When converting other markdown content to `*.11ty.js`, keep the prose in `render()` and pass it through `data.functions.markdown`.
+- When `data.functions.markdown` renders fenced code blocks, wire markdown-it to the syntaxhighlight plugin’s Markdown highlighter so ` ```lang ` fences become Prism HTML automatically.
 - In `*.11ty.js` layouts, add CSS and JS with literal `<style>` and `<script>` blocks in the returned HTML so the bundle plugin can collect them, and emit the collected output with `this.getBundle()` or `this.getBundleFileUrl()`.
 - Use the existing `Schema.11ty.js` component and `UnheadSchema.11ty.js` utility for JSON-LD output.
 - Base layouts should always emit `WebSite` and `WebPage` schema, and post layouts should add `Article` through `layoutSchema` or `pageSchema` only when the content actually needs it.
@@ -85,8 +85,8 @@
 - Do not create helper methods just to rename a simple value, fallback, or ternary.
 - Use helper methods only when they render a meaningful chunk, perform a non-trivial transformation, or handle branching that is too complex to read inline.
 - Do not reduce everything into one large `render()` when named class methods improve readability.
-- When a `*.11ty.js` class has helper methods that reuse `data.fn`, pass `data` to those helpers and use `data.fn` directly; do not assign or use `this.fn`.
-- Add shared escaping helpers to `_data/fn.js` only when multiple templates need them and there is a real call site.
+- When a `*.11ty.js` class has helper methods that reuse `data.functions`, pass `data` to those helpers and use `data.functions` directly; do not assign or use `this.functions`.
+- Add shared escaping helpers to `_data/functions.js` only when multiple templates need them and there is a real call site.
 - Do not add declaration docblocks or JSDoc to project source. Keep ordinary comments concise and limited to useful, non-obvious behavior.
 - Prefix returned template literals with an appropriate language comment, such as `/* html */`, `/* css */`, `/* xml */`, or `/* txt */`.
 
@@ -156,10 +156,10 @@
 
 ## Current presentation
 
-- Use only the `--font-SansSerif` custom property for font families. Retained Serif and Fancy helper classes use that same system sans-serif stack; do not add font-family aliases.
-- Keep the blue-and-orange palette in `css/layouts/Base/Colors.css`.
+- Use only `--font-SansSerif` for font families. Do not add font helper classes.
+- Keep the blue-and-orange palette in `css/layouts/Base/colors.css`.
 - Keep the Hero card full width within its content shell, with the selected remote Unsplash office background.
-- Use remote placehold.co images for other photo areas and both shared LogoMark variants. Retain `eleventy:ignore`, intrinsic dimensions, and appropriate alternative text on these placeholders.
+- Use remote placehold.co images for other photo areas and both shared LogoMark variants. Retain intrinsic dimensions and appropriate alternative text on these placeholders.
 - Keep the About portrait square. Do not add a signature or testimonial quote decoration.
 - Keep all elements square and free of drop shadows. Filled buttons have no border; transparent buttons retain a border. Do not round social icons or add a border around the map.
 - Keep the contact form heading “Contact Us” and the sidebar heading “Contact Details.” Address and Hours occupy separate responsive columns. Do not restore building directions or phone icons.
@@ -167,9 +167,9 @@
 
 ## Deferred configuration and retained examples
 
-- Retain the favicon links and manifest icon entries using their current filenames. Aubrey will supply the files under `content/img/favicons/`.
-- Keep the complete Open Graph and Twitter image tags commented in Base until `content/img/social.webp` exists. Update the dimensions, type, and alternatives for the actual image before enabling them. Do not delete this metadata scaffolding.
+- Retain the favicon links and manifest icon entries using their current filenames. Aubrey will supply the files under `static/`.
+- Keep the complete Open Graph and Twitter image tags commented in Base until `static/img/social.webp` exists. Update the dimensions, type, and alternatives for the actual image before enabling them. Do not delete this metadata scaffolding.
 - Business schema retains logo/portrait placeholders and owner/founder relationships. Keep optional geographic configuration available for a real business location rather than copying the reference client's coordinates.
 - Keep the HTML comment in Base for pasting an Umami script. There is no separate analytics loader or website-ID setting. Retain optional event attributes on shared links/buttons, and use `eleventy:ignore` on a future external analytics script.
-- Keep the sample blog posts, Tags, partial showcase, PageTemplate, Post layout, feed configuration/XSL, Toast assets, and generic scaffolds available without publishing them by default. Check their routes, collections, and asset registrations together if explicitly re-enabling them.
-- `static/` currently contains the manifest; generated output belongs in `_site/`. Do not edit `_site/` as a substitute for changing source.
+- Publish the blog, tags and Atom feed. Preserve drafts for local previews. Keep the partial showcase, PageTemplate and generic scaffolds unpublished.
+- `static/` contains the manifest and public assets; generated output belongs in `_site/`. Do not edit `_site/` as a substitute for changing source.

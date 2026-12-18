@@ -4,11 +4,11 @@ The fictional Northline & Co. starter is implemented. The tasks below distinguis
 
 ## Deferred assets
 
-Aubrey will provide these files. The expected links are retained; add the image files under `content/img/` when available.
+Aubrey will provide these files. The expected links are retained; add the image files under `static/` at the paths below.
 
-- [ ] Add the favicon files to `content/img/favicons/`: `favicon-96x96.png`, `favicon.svg`, `favicon.ico`, and `apple-touch-icon.png`.
-- [ ] Add `web-app-manifest-192x192.png` and `web-app-manifest-512x512.png` to `content/img/favicons/`, matching the manifest's maskable icon entries.
-- [ ] Add `content/img/social.webp`; update its width, height, MIME type, and descriptive alternatives, then uncomment the Open Graph and Twitter image tags in Base. The current 1200×630 values are placeholders.
+- [ ] Add the favicon files to `static/`: `favicon-96x96.png`, `favicon.svg`, `favicon.ico`, and `apple-touch-icon.png`.
+- [ ] Add `web-app-manifest-192x192.png` and `web-app-manifest-512x512.png` to `static/`, matching the manifest's maskable icon entries.
+- [ ] Add `static/img/social.webp`; update its width, height, MIME type, and descriptive alternatives, then uncomment the Open Graph and Twitter image tags in Base. The current 1200×630 values are placeholders.
 
 ## When adapting for a real business
 
@@ -34,6 +34,6 @@ These checks remain to be run after source changes, subject to the repository's 
 
 ## Optional retained features
 
-Blog posts, Tags, the partial showcase, the page scaffold, and the feed are intentionally disabled or not published. Re-enable them only when needed, including their collection, route, stylesheet, and script registrations. Their retained source is not unfinished work.
+The partial showcase and page scaffold are intentionally unpublished. Keep them available for future work.
 
 Membership, its second form/thank-you flow, Products navigation, the About signature, building directions, quote decorations, custom fonts, rounded styling, and shadows were deliberately removed. Do not restore them as pending tasks.

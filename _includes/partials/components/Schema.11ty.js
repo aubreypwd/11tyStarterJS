@@ -9,7 +9,6 @@ export default class Schema {
 
 	render( data ) {
 
-		// Content
 		return new UnheadSchema().render( data, {
 
 			WebSite: defineWebSite( {

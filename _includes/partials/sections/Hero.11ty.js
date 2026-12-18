@@ -11,7 +11,6 @@ export default class Hero {
 		}
 
 		options = {
-			variation: 'default',
 			headingLayout: 'title-and-headline',
 			showOwnerIntroduction: true,
 			showLocation: true,
@@ -32,7 +31,6 @@ export default class Hero {
 
 		return data.partials.Section.render( data, {
 			sectionName: 'Hero',
-			sectionVariation: options.variation ?? 'default',
 			content: /* html */ `
 				<div class="Hero__content Hero__content--${ options.headingLayout }">
 
@@ -65,8 +63,8 @@ export default class Hero {
 
 			${ this.renderHeading( data, options, 'Hero__heading' ) }
 
-			<div class="Hero__headline Serif Serif--regular">
-				${ data.fn.escHtml( options.headline ) }
+			<div class="Hero__headline">
+				${ data.functions.escHtml( options.headline ) }
 			</div>
 		`;
 	}
@@ -75,7 +73,7 @@ export default class Hero {
 
 		return /* html */ `
 			<h1 class="Hero__title">
-				<span class="${ className }">${ data.fn.escHtml( options.heading ) }</span>
+				<span class="${ className }">${ data.functions.escHtml( options.heading ) }</span>
 				${ options.showLocation ? this.renderLocation( data, options.locationLabel ) : '' }
 			</h1>
 		`;
@@ -86,15 +84,15 @@ export default class Hero {
 	}
 
 	renderLocation( data, locationLabel ) {
-		return /* html */ `<span class="Hero__location SansSerif SansSerif--regular"> in ${ data.fn.escHtml( locationLabel ) }</span>`;
+		return /* html */ `<span class="Hero__location"> in ${ data.functions.escHtml( locationLabel ) }</span>`;
 	}
 
 	renderSubheading( data, subheading ) {
-		return /* html */ `<h2 class="Hero__subheading Serif Serif--regular">${ data.fn.escHtml( subheading ) }</h2>`;
+		return /* html */ `<h2 class="Hero__subheading">${ data.functions.escHtml( subheading ) }</h2>`;
 	}
 
 	renderDescription( data, description ) {
-		return /* html */ `<div class="Hero__description">${ data.fn.markdown( description ) }</div>`;
+		return /* html */ `<div class="Hero__description">${ data.functions.markdown( description ) }</div>`;
 	}
 
 	renderCallsToAction( data, analyticsLocation ) {

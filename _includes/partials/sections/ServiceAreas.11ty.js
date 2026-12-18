@@ -11,16 +11,14 @@ export default class ServiceAreas {
 		}
 
 		options = {
-			variation: 'default',
 			sectionHeader: {},
-			description: 'Northline & Co. is a fictional business serving the example communities below. The map shows Central Park in New York as a sample location, not the business address.',
+			description: 'Northline & Co. serves the communities below. The map shows Central Park in New York as a sample location, not the business address.',
 			...options,
 		};
 
 		return data.partials.Section.render( data,
 			{
 				sectionName: 'ServiceAreas',
-				sectionVariation: options.variation,
 				content: /* html */ `
 
 					<div class="ServiceAreas__google-map">
@@ -40,11 +38,11 @@ export default class ServiceAreas {
 							sectionName: 'ServiceAreas',
 							eyebrow: 'Nearby Neighborhoods & Communities',
 							heading: 'Serving Example City and Its Neighbors',
-							headingClassName: 'ServiceAreas__content-heading Serif Serif--regular',
+							headingClassName: 'ServiceAreas__content-heading',
 							...options.sectionHeader,
 						} ) }
 
-						<p class="ServiceAreas__content-info">${ data.fn.escHtml( options.description ) }</p>
+						<p class="ServiceAreas__content-info">${ data.functions.escHtml( options.description ) }</p>
 
 						<ul class="ServiceAreas__areas">
 							${ this.renderAreas( data ) }
@@ -62,8 +60,8 @@ export default class ServiceAreas {
 		for ( const area of data.schema.localBusiness.areaServed ) {
 
 			markup += /* html */ `
-				<li class="ServiceAreas__areas-area SansSerif SansSerif--bold">
-					<span class="ServiceAreas__areas-area-icon" aria-hidden="true">•</span>
+				<li class="ServiceAreas__areas-area">
+					<span aria-hidden="true">•</span>
 					<span class="ServiceAreas__areas-area-text">${ area }</span>
 				</li>
 			`;

@@ -11,7 +11,6 @@ export default class Contact {
 		}
 
 		options = {
-			variation: 'default',
 			detailsSectionHeader: {},
 			formSectionHeader: {},
 			...options,
@@ -19,7 +18,6 @@ export default class Contact {
 
 		return data.partials.Section.render( data, {
 			sectionName: 'Contact',
-			sectionVariation: options.variation,
 			content: /* html */ `
 
 					<div class="Contact__left">
@@ -30,9 +28,9 @@ export default class Contact {
 
 						${ data.partials.SectionHeader.render( data, {
 							sectionName: 'Contact',
-							className: 'Contact__right-header eyebrow',
+							className: 'Contact__right-header Eyebrow',
 							heading: 'Contact Details',
-							headingClassName: 'Contact__right-heading eyebrow',
+							headingClassName: 'Contact__right-heading Eyebrow',
 							...options.detailsSectionHeader,
 						} ) }
 
@@ -77,11 +75,11 @@ export default class Contact {
 
 						<div class="Contact__right-info">
 
-							<div class="Contact__right-info-column Contact__right-info-0">
+							<div class="Contact__right-info-column Contact__right-info-address">
 
 								<div class="Contact__right-info-block">
 
-									<h3 class="Contact__right-info-heading eyebrow">Address</h3>
+									<h3 class="Contact__right-info-heading Eyebrow">Address</h3>
 
 									<div class="Contact__right-info-content">
 										${ data.partials.Address.render( data ) }
@@ -90,11 +88,11 @@ export default class Contact {
 
 							</div>
 
-							<div class="Contact__right-info-column Contact__right-info-1">
+							<div class="Contact__right-info-column Contact__right-info-hours">
 
 								<div class="Contact__right-info-block">
 
-									<h3 class="Contact__right-info-heading eyebrow">Hours</h3>
+									<h3 class="Contact__right-info-heading Eyebrow">Hours</h3>
 
 									<div class="Contact__right-info-content">
 										${ data.partials.BusinessHours.render( data ) }
@@ -119,7 +117,7 @@ export default class Contact {
 				sectionName: 'Contact',
 				className: 'Contact__left-header',
 				heading: 'Contact Us',
-				headingClassName: 'Contact__left-heading Serif Serif--regular',
+				headingClassName: 'Contact__left-heading',
 				...options.formSectionHeader,
 			} ) }
 
@@ -127,7 +125,7 @@ export default class Contact {
 
 				<input type="hidden" name="form-name" value="Contact Alex">
 
-				<div class="Contact__form-area Contact__form-area-0">
+				<div class="Contact__form-area">
 
 					${ this.renderInputGroup( data, {
 						prefix: 'Contact__form',
@@ -149,7 +147,7 @@ export default class Contact {
 					} ) }
 				</div>
 
-				<div class="Contact__form-area Contact__form-area-1">
+				<div class="Contact__form-area">
 
 					${ this.renderInputGroup( data, {
 						prefix: 'Contact__form',
@@ -162,7 +160,7 @@ export default class Contact {
 					} ) }
 				</div>
 
-				<div class="Contact__form-area Contact__form-area-2">
+				<div class="Contact__form-area">
 
 					${ this.renderInputGroup( data, {
 						prefix: 'Contact__form',
@@ -174,7 +172,7 @@ export default class Contact {
 					} ) }
 				</div>
 
-				<div class="Contact__form-area Contact__form-area-submit">
+				<div class="Contact__form-area">
 
 					${ data.partials.Button.render( data, {
 						content: 'Send to Alex',
@@ -200,7 +198,7 @@ export default class Contact {
 
 		return /* html */ `
 
-			<label class="Contact__form-group Contact__form-group-${ options.attributes?.name || 'Unknown' }" for="${ data.fn.escStringToDashes( `${ options.prefix }-${ options.attributes?.name || 'Unknown' }` ) }">
+			<label class="Contact__form-group" for="${ data.functions.escStringToDashes( `${ options.prefix }-${ options.attributes?.name || 'Unknown' }` ) }">
 				<span class="Contact__form-group-title">${ options.attributes?.name || 'Unknown' } ${ this.renderRequired( options ) }</span>
 				<span class="Contact__form-group-input">
 					${ this.renderInput( data, options ) }
@@ -222,14 +220,14 @@ export default class Contact {
 
 		options.attributes = {
 			autocomplete: 'on',
-			id: data.fn.escStringToDashes( `${ options.prefix }-${ options.attributes?.name ?? 'Unknown' }` ),
+			id: data.functions.escStringToDashes( `${ options.prefix }-${ options.attributes?.name ?? 'Unknown' }` ),
 			class: `${ options.prefix }-${ options.attributes?.type ?? 'input' }`,
 			...( options.attributes ?? {} ),
 		};
 
 		if ( 'textarea' === ( options.type || '' ) ) {
 
-			return data.fn.createElement(
+			return data.functions.createElement(
 				'textarea',
 				'',
 				options.attributes,
@@ -238,7 +236,7 @@ export default class Contact {
 		}
 
 		// Default
-		return data.fn.createElement(
+		return data.functions.createElement(
 			'input',
 			'',
 			options.attributes,

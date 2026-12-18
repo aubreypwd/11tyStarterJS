@@ -9,7 +9,6 @@ export default class Content {
 		options = {
 			content: '',
 			aside: false,
-			asideVariation: 'default',
 			renderMarkdown: true,
 			contentVariation: 'default',
 			...options,
@@ -17,11 +16,12 @@ export default class Content {
 
 		return /* html */ `
 
-			<div class="Content Content--variation-${ options.contentVariation } SansSerif SansSerif--regular ${ 'string' === typeof options.aside ? `Content--has-aside` : `` }">
+			<div class="Content ${ options.contentVariation === 'default' ? '' : `Content--variation-${ options.contentVariation }` }
+				${ 'string' === typeof options.aside ? 'Content--has-aside' : '' }">
 				<article class="Content__container-content">
 
 					<div class="Content__apply">
-						${ options.renderMarkdown ? data.fn.markdown( options.content ) : options.content }
+						${ options.renderMarkdown ? data.functions.markdown( options.content ) : options.content }
 					</div>
 
 					${ this.renderAside( options ) }
@@ -37,7 +37,7 @@ export default class Content {
 		}
 
 		return /* html */ `
-			<aside class="Content__aside Content__aside--variation-${ options.asideVariation }">
+			<aside class="Content__aside">
 				${ options.aside }
 			</aside>
 		`;

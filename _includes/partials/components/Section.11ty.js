@@ -21,12 +21,10 @@ export default class Section {
 
 		return /* html */ `
 
-			<${ options.sectionElement?.tag ?? 'section' } id="${ data.fn.escStringToDashes( options.sectionName ) }"
+			<${ options.sectionElement?.tag ?? 'section' } id="${ data.functions.escStringToDashes( options.sectionName ) }"
 				class="
 					Section
-					Section__${ options.sectionName }
 					${ options.sectionName }
-					${ options.sectionName }--variation-${ options.sectionVariation ?? 'default' }
 					${ options.className ?? '' }
 				">
 					<${ options.contentElement?.tag ?? 'div' } class="

@@ -2,28 +2,31 @@
 
 	--border-size: 2px;
 
-	background-color: var(--color-ink);
-	border: 0;
-	border-radius: 0;
-	color: var(--color-ice);
-	padding: var(--space-2) var(--space-3);
-	text-transform: uppercase;
-	font-weight: 600;
-	text-decoration: none;
-	font-size: var(--type--1);
-
-	white-space: nowrap;
-
-	transition: filter 0.5s ease-in-out;
-
+	align-items: center;
 	display: flex;
 	flex-direction: row;
-	align-items: center;
 	gap: var(--space-1);
 
 	width: max-content;
 
+	font-size: var(--type--1);
+	font-weight: 600;
+	text-decoration: none;
+	text-transform: uppercase;
+	white-space: nowrap;
+
+	background-color: var(--color-ink);
+	color: var(--color-ice);
+
+	border: 0;
+	border-radius: 0;
+
+	padding: var(--space-2) var(--space-3);
+
+	transition: filter 0.5s ease-in-out;
+
 	&:hover {
+
 		cursor: pointer;
 		filter: brightness(110%);
 	}
@@ -42,9 +45,8 @@
 
 	&.Button--variation-orange {
 
-		color: var(--color-ice);
-
 		background-color: var(--color-orange);
+		color: var(--color-ice);
 
 		filter: brightness(110%);
 
@@ -56,7 +58,6 @@
 	&.Button--variation-navy {
 
 		background-color: var(--color-navy);
-
 		color: var(--color-ice);
 
 		svg {

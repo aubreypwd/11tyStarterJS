@@ -6,7 +6,7 @@
 
 	text-align: center;
 
-	.SectionHeader__heading:not(.eyebrow) {
+	.SectionHeader__heading:not(.Eyebrow) {
 
 		font-family: var(--font-SansSerif);
 		font-size: var(--type-4);
@@ -17,7 +17,9 @@
 	}
 
 	.SectionHeader__eyebrow {
+
 		font-weight: bold;
+
 		color: var(--color-orange);
 	}
 
@@ -30,7 +32,8 @@
 	}
 
 	@media(--tablet), (--mobile) {
-		.SectionHeader__heading:not(.eyebrow) {
+		.SectionHeader__heading:not(.Eyebrow) {
+
 			font-size: calc(var(--type-2) * 1.2);
 			line-height: 1.2;
 		}

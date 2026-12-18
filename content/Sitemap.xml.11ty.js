@@ -10,37 +10,31 @@ export default class Sitemap {
 
 	render( data ) {
 
-		return /* html */ `
+		let urls = '';
+
+		for ( const page of data.collections.all ) {
+
+			// Include generated post and archive URLs, but skip feeds and non-HTML assets.
+			if ( ! page.outputPath?.endsWith( '.html' ) ) {
+				continue;
+			}
+
+			if ( ! page.url || page.data.robots?.includes( 'noindex' ) ) {
+				continue;
+			}
+
+			urls += /* xml */ `
+				<url>
+					<loc>${ data.functions.escHtml( new URL( page.url, data.metadata.url ).href ) }</loc>
+					<lastmod>${ data.functions.dateToFormat( page.date, 'yyyy-LL-dd' ) }</lastmod>
+				</url>
+			`;
+		}
+
+		return /* xml */ `
 			<?xml version="1.0" encoding="utf-8"?>
-			<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
-				${ ( data.collections?.all || [] ).map( ( page ) => {
-
-					if (
-						false === page.data?.permalink ||
-							'undefined' === page.data?.permalink ||
-							'string' !== typeof page.data?.permalink
-					) {
-						return ''; // Do not include content that has no permalink.
-					}
-
-					if (
-						'string' === typeof page.data?.robots &&
-							page.data.robots.includes( 'noindex' )
-						) {
-
-						// Do not include anything with noindex.
-						return '';
-					}
-
-					const absoluteUrl = new URL( page.url, data.metadata.url ).href;
-
-					return /* xml */ `
-						<url>
-							<loc>${ data.fn.escHtml( absoluteUrl ) }</loc>
-							<lastmod>${ data.fn.escHtml( data.fn.dateToFormat( page.date, 'yyyy-LL-dd' ) ) }</lastmod>
-						</url>
-					`;
-				} ).join( '' ) }
+			<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+				${ urls }
 			</urlset>
 		`.trimStart();
 	}

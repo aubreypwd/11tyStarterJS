@@ -17,16 +17,20 @@ export default class SectionHeader {
 
 			<header class="
 				SectionHeader
-				${ data.fn.escHtml( options.sectionName ) }__header
-				${ data.fn.escHtml( options.className ?? '' ) }">
+				${ data.functions.escHtml( options.sectionName ) }__header
+				${ data.functions.escHtml( options.className ?? '' ) }">
 
-					${ this.maybeRenderEyebrow( data, options ) }
+					${ data.partials.Eyebrow.render( data, {
+						text: options.eyebrow,
+						tag: options.eyebrowTag,
+						className: `SectionHeader__eyebrow ${ options.sectionName }__eyebrow`,
+					} ) }
 
 					<${ options.headingTag ?? 'h2' } class="
 						SectionHeader__heading
-						${ data.fn.escHtml( options.sectionName ) }__heading
-						${ data.fn.escHtml( options.headingClassName ?? '' ) }">
-							${ data.fn.escHtml( options.heading ) }
+						${ data.functions.escHtml( options.sectionName ) }__heading
+						${ data.functions.escHtml( options.headingClassName ?? '' ) }">
+							${ data.functions.escHtml( options.heading ) }
 					</${ options.headingTag ?? 'h2' }>
 
 					${ this.maybeRenderDescription( data, options ) }
@@ -41,26 +45,9 @@ export default class SectionHeader {
 		}
 
 		return /* html */ `
-			<div class="SectionHeader__description SansSerif SansSerif--regular">
-				${ data.fn.markdown( options.description ) }
+			<div class="SectionHeader__description">
+				${ data.functions.markdown( options.description ) }
 			</div>
-		`;
-	}
-
-	maybeRenderEyebrow( data, options ) {
-
-		if ( 'string' !== typeof options.eyebrow || '' === options.eyebrow.trim() ) {
-			return ``;
-		}
-
-		return /* html */ `
-			<${ options.eyebrowTag ?? 'span' } class="
-				SectionHeader__eyebrow
-				${ data.fn.escHtml( options.sectionName ) }__eyebrow
-				eyebrow
-			">
-				${ data.fn.escHtml( options.eyebrow ) }
-			</${ options.eyebrowTag ?? 'span' }>
 		`;
 	}
 }

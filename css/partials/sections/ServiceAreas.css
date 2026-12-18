@@ -1,6 +1,5 @@
 .ServiceAreas {
 
-	background-repeat: repeat;
 	padding: var(--space-6);
 
 	.Section__content {
@@ -16,9 +15,10 @@
 
 	.ServiceAreas__google-map {
 
+		overflow: hidden;
+
 		border: 0;
 		border-radius: 0;
-		overflow: hidden;
 
 		.ServiceAreas__map {
 
@@ -35,7 +35,9 @@
 	}
 
 	.ServiceAreas__header {
+
 		gap: var(--space-4);
+
 		text-align: left;
 	}
 
@@ -48,6 +50,7 @@
 	}
 
 	.ServiceAreas__content-info {
+
 		font-size: var(--type-0);
 		line-height: 1.2;
 	}
@@ -60,51 +63,44 @@
 		justify-content: space-between;
 
 		list-style-type: none;
+
 		margin: 0;
 		padding: 0;
 	}
 
 	.ServiceAreas__areas-area {
 
+		align-items: flex-start;
 		display: flex;
 		flex-direction: row;
 		gap: var(--space-1);
-		align-items: flex-start;
 
 		max-width: 329px;
 		width: 50%;
-		padding: var(--space-1) var(--space-1) var(--space-1) 0;
 
 		font-size: calc(var(--type--1) * 1.1);
+		font-weight: 700;
 		text-transform: uppercase;
 
 		color: var(--color-navy);
-	}
 
-	.ServiceAreas__areas-area-icon {
-
-		img {
-			height: 24px;
-			width: 24px;
-			min-width: 24px;
-			min-height: 24px;
-			filter: var(--filter-orange);
-			position: relative;
-			top: 1px;
-		}
+		padding: var(--space-1) var(--space-1) var(--space-1) 0;
 	}
 
 	.ServiceAreas__map {
 
-		border: 0;
 		display: block;
+
 		min-height: 24rem;
+
+		border: 0;
 	}
 
 	/* Responsive rules keep the map and list usable as the section narrows. */
 	@media(--below-highres) {
 
 		.Section__content {
+
 			flex-direction: column-reverse;
 			gap: var(--space-4);
 		}
@@ -117,6 +113,7 @@
 
 	@media(--tablet), (--mobile) {
 		.ServiceAreas__google-map .ServiceAreas__map {
+
 			filter: none;
 			transition: none;
 		}
@@ -131,11 +128,13 @@
 
 	@media(max-width: 584px) {
 		.ServiceAreas__areas-area {
-			font-family: var(--font-SansSerif);
-			font-size: var(--type-0);
+
 			max-width: 100%;
 			min-width: 0;
 			width: 100%;
+
+			font-family: var(--font-SansSerif);
+			font-size: var(--type-0);
 		}
 	}
 

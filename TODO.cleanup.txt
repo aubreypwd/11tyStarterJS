@@ -1,0 +1,10 @@
+Cleanup TODO
+
+[ ] Verify that Git records the case-only renames in css/layouts/Base/. Fix any missed renames before committing.
+    A11y.css → a11y.css
+    Colors.css → colors.css
+    Forms.css → forms.css
+    Posts.css → posts.css
+    SmoothScrolling.css → smoothscrolling.css
+[ ] We forgot PrismDiff.css which isn't associated with a partial
+[ ] The blog should actually show blog posts on a page as you scroll down it shows blog posts and after 10 you get a next/previous etc

@@ -1,5 +1,9 @@
 export default class Button {
 
+	static styles = {
+		0: 'css/partials/components/Button.css',
+	};
+
 	render( data, options = {} ) {
 
 		options = {
@@ -14,9 +18,9 @@ export default class Button {
 		}
 
 		// Always add the Button class.
-		options.attributes.class = `Button ${ options.attributes.class || 'None' }`;
+		options.attributes.class = `Button ${ options.attributes.class ?? '' }`;
 
-		return data.fn.createElement(
+		return data.functions.createElement(
 			'button',
 			options.content,
 			options.attributes,

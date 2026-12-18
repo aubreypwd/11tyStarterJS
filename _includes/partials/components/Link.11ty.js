@@ -7,12 +7,14 @@ export default class Link {
 			...options,
 		};
 
+		// Mark the current page for screen readers. Queries and fragments point to more specific destinations.
 		if (
-			'string' === typeof options.attributes.href &&
-			options.attributes.href.startsWith( '/' ) &&
-			false === /[?#]/.test( options.attributes.href ) &&
-			options.attributes.href === data.page?.url
+			'string' === typeof options.attributes.href
+				&& options.attributes.href.startsWith( '/' )
+				&& false === /[?#]/.test( options.attributes.href )
+				&& options.attributes.href === data.page?.url
 		) {
+
 			options.attributes = {
 				...options.attributes,
 				'aria-current': 'page',
@@ -25,7 +27,7 @@ export default class Link {
 			options.umami.event = options.umami.event || 'Link';
 		}
 
-		return data.fn.createElement(
+		return data.functions.createElement(
 			'a',
 			options.content,
 			options.attributes,

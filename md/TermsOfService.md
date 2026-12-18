@@ -1,19 +1,11 @@
-## Demonstration Website Terms
+## Using this website
 
-Northline & Co. is a fictional example used to demonstrate a local-business website. Its people, service categories, prices, address, and testimonials are invented.
+The service descriptions and prices on this site are for general information. Contact Northline & Co. to discuss the scope, timing, and cost of your project.
 
-### Sample Services and Prices
+### Project inquiries
 
-The service descriptions illustrate where an operating business would explain its offer. They are not an offer to sell a service. No booking or purchase agreement is created by exploring these pages.
+Sending the contact form starts a conversation. The confirmation page acknowledges your inquiry. It does not confirm an appointment or purchase.
 
-### Forms and Confirmation Pages
+### External links
 
-The contact form demonstrates an inquiry flow. Submit only sample information while testing. Confirmation pages show the next screen in the example flow; they do not confirm a real appointment or purchase.
-
-### External Links
-
-Phone, email, and social destinations are fictional placeholders. Replace them with the actual business destinations before publishing a production site.
-
-### Adapting the Starter
-
-Keep the software license with the project. Replace the example content, business data, and these sample terms with material appropriate to the business that will operate the website.
+When you follow a link to another website, its terms and privacy policy apply.

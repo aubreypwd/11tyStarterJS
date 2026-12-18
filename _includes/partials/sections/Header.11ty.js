@@ -24,7 +24,6 @@ export default class Header {
 		return data.partials.Section.render( data,
 			{
 				sectionName: 'Header',
-				sectionVariation: options.variation ?? 'default',
 				sectionElement: {
 					tag: 'header',
 				},

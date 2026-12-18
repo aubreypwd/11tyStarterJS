@@ -12,32 +12,26 @@
 
 	.Content__photo-block {
 
-		width: calc(50% - var(--gap));
 		gap: var(--space-3);
 
-		&.Content__photo-photo {
-
-			.Content__photo-placeholder {
-
-				margin: auto;
-
-				background-color: var(--color-sky);
-				border: 2px solid var(--color-steel);
-				border-radius: 0;
-			}
-		}
+		width: calc(50% - var(--gap));
 	}
 
 	.Content__photo-placeholder {
 
-		aspect-ratio: 4 / 3;
 		display: block;
+
+		aspect-ratio: 4 / 3;
 		height: auto;
 		min-height: 16rem;
 		object-fit: cover;
 		width: 100%;
 
 		background-color: var(--color-sky);
+
+		border: 2px solid var(--color-steel);
+
+		margin: auto;
 	}
 
 	&.Content__photo--reverse {
@@ -52,8 +46,10 @@
 		.Content__photo-block {
 
 			align-items: center;
-			text-align: center;
+
 			width: 100%;
+
+			text-align: center;
 		}
 
 		&.Content__photo--reverse {

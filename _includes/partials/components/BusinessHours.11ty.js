@@ -20,7 +20,7 @@ export default class BusinessHours {
 
 	renderBusinessHours( data ) {
 
-		return [
+		const days = [
 			'Monday',
 			'Tuesday',
 			'Wednesday',
@@ -28,17 +28,21 @@ export default class BusinessHours {
 			'Friday',
 			'Saturday',
 			'Sunday',
-		]
-			.map( ( day ) => {
+		];
 
-				return /* html */ `
-					<div class="BusinessHours__row">
-						<dt class="BusinessHours__day">${ data.fn.escHtml( day ) }</dt>
-						${ this.renderBusinessHour( data, day ) }
-					</div>
-				`;
-			} )
-			.join( '' );
+		let markup = '';
+
+		for ( const day of days ) {
+
+			markup += /* html */ `
+				<div class="BusinessHours__row">
+					<dt class="BusinessHours__day">${ data.functions.escHtml( day ) }</dt>
+					${ this.renderBusinessHour( data, day ) }
+				</div>
+			`;
+		}
+
+		return markup;
 	}
 
 	renderBusinessHour( data, day ) {
@@ -56,8 +60,8 @@ export default class BusinessHours {
 
 		return /* html */ `
 			<dd class="BusinessHours__value">
-				<time class="BusinessHours__time" datetime="${ data.fn.escHtml( hours.opens ) }">${ this.formatBusinessHour( hours.opens ) }</time> &ndash;
-				<time class="BusinessHours__time" datetime="${ data.fn.escHtml( hours.closes ) }">${ this.formatBusinessHour( hours.closes ) }</time>
+				<time class="BusinessHours__time" datetime="${ data.functions.escHtml( hours.opens ) }">${ this.formatBusinessHour( hours.opens ) }</time> &ndash;
+				<time class="BusinessHours__time" datetime="${ data.functions.escHtml( hours.closes ) }">${ this.formatBusinessHour( hours.closes ) }</time>
 			</dd>
 		`;
 	}

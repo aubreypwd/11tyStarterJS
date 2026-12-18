@@ -1,18 +1,15 @@
 import { defineArticle } from '@unhead/schema-org';
+
 export default class Post {
 
 	data() {
-
 		return {
-
-			layout: 'layouts/Base.11ty.js',
-
+			layout: 'layouts/Blog.11ty.js',
 			eleventyComputed: {
 
 				layoutSchema( data ) {
 					return {
 
-						// Article Schema for Posts
 						Article: defineArticle( {
 							headline: data.title ?? '',
 							description: data.description ?? data.title ?? '',
@@ -31,60 +28,59 @@ export default class Post {
 
 	render( data ) {
 
-		// Content
 		return /* html */ `
-
-			<h1>${ data.fn.escHtml( data.title ) }</h1>
 
 			<ul class="PostMetadata">
 				<li>
-					<time datetime="${ data.fn.escHtml( data.fn.dateToFormat( data.date ?? data.page?.date, 'yyyy-LL-dd' ) ) }">
-						${ data.fn.escHtml( data.fn.dateToFormat( data.date ?? data.page?.date, 'LLLL dd, yyyy' ) ) }
+					<time datetime="${ data.functions.dateToFormat( data.page.date, 'yyyy-LL-dd' ) }">
+						${ data.functions.dateToFormat( data.page.date, 'LLLL dd, yyyy' ) }
 					</time>
 				</li>
 
-				${ this.renderTagsList( data, data.fn.filterTagList( data.tags || [] ) ) }
+				${ this.renderTagsList( data, data.functions.filterTagList( data.tags || [] ) ) }
 			</ul>
 
 			${ data.content }
 
-			${ this.renderPreviousNextLinks( data, data.collections?.posts || [], data.page?.url || '' ) }
+			${ this.renderPreviousNextLinks( data ) }
 		`;
-	}
-
-	renderTagItem( data, tag ) {
-		return /* html */ `<a href="${ data.fn.escHtml( `/tags/${ this.slugify( tag ) }/` ) }" class="PostTag">${ data.fn.escHtml( tag ) }</a>`;
 	}
 
 	renderTagsList( data, tags ) {
 
-		if ( ! tags.length ) {
-			return ``;
+		let markup = '';
+
+		for ( const tag of tags ) {
+			markup += /* html */ `<li><a href="/tags/${ this.slugify( tag ) }/">${ data.functions.escHtml( tag ) }</a></li>`;
 		}
 
-		return tags.map( ( tag, index ) => /* html */ `<li>${ this.renderTagItem( data, tag ) }${ index < tags.length - 1 ? ', ' : '' }</li>` ).join( '' );
+		return markup;
 	}
 
-	renderPreviousNextLinks( data, posts, currentUrl ) {
+	renderPreviousNextLinks( data ) {
 
-		const currentIndex = posts.findIndex( ( post ) => post.url === currentUrl );
+		// Eleventy keeps the collection in chronological order, oldest first.
+		const posts = data.collections.posts;
+		const index = posts.findIndex( post => post.url === data.page.url );
 
-		if ( currentIndex === -1 ) {
+		if ( index < 0 || posts.length < 2 ) {
 			return '';
 		}
 
-		const previousPost = currentIndex > 0 ? posts[ currentIndex - 1 ] : undefined;
-		const nextPost = currentIndex < posts.length - 1 ? posts[ currentIndex + 1 ] : undefined;
+		let markup = '';
 
-		if ( ! previousPost && ! nextPost ) {
-			return '';
+		if ( index > 0 ) {
+			markup += /* html */ `<a rel="prev" href="${ data.functions.escHtml( posts[ index - 1 ].url ) }">← Previous post</a>`;
+		}
+
+		if ( index < posts.length - 1 ) {
+			markup += /* html */ `<a rel="next" href="${ data.functions.escHtml( posts[ index + 1 ].url ) }">Next post →</a>`;
 		}
 
 		return /* html */ `
-			<ul class="PostNavigation">
-				${ previousPost ? /* html */ `<li class="PostNavigation__item PostNavigation__item--previous">← Previous<br> <a href="${ data.fn.escHtml( previousPost.url ) }">${ data.fn.escHtml( previousPost.data?.title || previousPost.url ) }</a></li>` : `` }
-				${ nextPost ? /* html */ `<li class="PostNavigation__item PostNavigation__item--next">Next →<br><a href="${ data.fn.escHtml( nextPost.url ) }">${ data.fn.escHtml( nextPost.data?.title || nextPost.url ) }</a></li>` : `` }
-			</ul>
+			<nav class="PostNavigation" aria-label="Related posts">
+				${ markup }
+			</nav>
 		`;
 	}
 }

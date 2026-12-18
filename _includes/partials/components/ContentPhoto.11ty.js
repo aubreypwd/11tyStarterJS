@@ -13,16 +13,22 @@ export default class ContentPhoto {
 
 		return /* html */ `
 
-			<div class="Content__photo Content__photo--${ options.reverse ? 'reverse' : 'normal' }">
+			<div class="Content__photo${ options.reverse ? ' Content__photo--reverse' : '' }">
 
 				<!-- Image -->
-				<div class="Content__photo-block Content__photo-photo">
-					<img class="Content__photo-placeholder" src="${ data.fn.escHtml( options.image ) }" alt="${ data.fn.escHtml( options.alt ?? '' ) }" width="800" height="600" loading="lazy" decoding="async" eleventy:ignore>
+				<div class="Content__photo-block">
+					${ data.partials.Image.render( data, {
+						class: 'Content__photo-placeholder',
+						src: options.image,
+						alt: options.alt,
+						width: 800,
+						height: 600,
+					} ) }
 				</div>
 
 				<!-- Content -->
-				<div class="Content__photo-block Content__photo-content">
-					${ data.fn.markdown( options.content ?? '' ) }
+				<div class="Content__photo-block">
+					${ data.functions.markdown( options.content ?? '' ) }
 				</div>
 			</div>
 		`;

@@ -6,21 +6,23 @@ form :where(
 
 	/* Native-element selectors are intentional for this global reset; button-like and hidden inputs are excluded. */
 
-	appearance: none;
-	background: none;
-	border: 0;
-	color: inherit;
-	font: inherit;
-	margin: 0;
-	text-align: inherit;
-
-	background-color: white;
-	padding: var(--space-1);
 	width: 100%;
 
+	font: inherit;
+	font-family: var(--font-SansSerif);
+	text-align: inherit;
+
+	background: none;
+	background-color: white;
+	color: inherit;
+
+	border: 0;
 	border-radius: 0;
 
-	font-family: var(--font-SansSerif);
+	margin: 0;
+	padding: var(--space-1);
+
+	appearance: none;
 }
 
 form select {

@@ -1,12 +1,13 @@
 import metadata from './metadata.js';
 
+// Base business details shared by every page. Layouts and pages add their own schema nodes.
 export default {
 	localBusiness: {
 		'@type': 'LocalBusiness',
 		'@id': `${ metadata.url }/#local-business`,
 		name: 'Northline & Co.',
 		legalName: 'Northline & Co. LLC',
-		description: 'A fictional local business demonstrating Primary Business Category, Secondary Category A, and Secondary Category B services in Example City.',
+		description: 'Northline & Co. offers Primary Business Category, Secondary Category A, and Secondary Category B services in Example City.',
 		url: metadata.url,
 		logo: 'https://placehold.co/320x100/173d69/f5f9ff?text=Northline+%26+Co.',
 		image: 'https://placehold.co/600x600/173d69/f5f9ff?text=Team+Portrait',

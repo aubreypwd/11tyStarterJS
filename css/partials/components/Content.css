@@ -1,7 +1,6 @@
 .Content {
 
 	background-color: var(--color-ice);
-	background-repeat: repeat;
 
 	.Content__container-content {
 
@@ -18,9 +17,10 @@
 		flex-direction: column;
 		gap: var(--space-3);
 
-		color: var(--color-slate);
 		font-size: var(--type-0);
 		line-height: 1.5;
+
+		color: var(--color-slate);
 
 		a {
 			text-decoration-color: var(--color-steel);
@@ -31,7 +31,7 @@
 			color: var(--color-ink);
 		}
 
-		h2:not(.eyebrow),
+		h2:not(.Eyebrow),
 		h3 {
 
 			font-family: var(--font-SansSerif);
@@ -41,12 +41,14 @@
 			color: var(--color-ink);
 		}
 
-		h2:not(.eyebrow) {
+		h2:not(.Eyebrow) {
+
 			font-size: var(--type-3);
 			line-height: 1.25;
 		}
 
 		h3 {
+
 			font-size: var(--type-2);
 			line-height: 1.2;
 		}
@@ -83,13 +85,13 @@
 			font-family: var(--font-SansSerif);
 			font-size: var(--type-2);
 			font-weight: 500;
-			padding-left: var(--space-4);
 
 			color: var(--color-muted);
 
-			margin: var(--space-3) 0 var(--space-3) var(--space-2);
-
 			border-left: 2px solid var(--color-slate);
+
+			margin: var(--space-3) 0 var(--space-3) var(--space-2);
+			padding-left: var(--space-4);
 		}
 	}
 
@@ -99,10 +101,11 @@
 
 			gap: var(--space-6);
 
-			h2:not(.eyebrow) {
+			h2:not(.Eyebrow) {
 
 				font-size: var(--type-3);
 				line-height: 1.25;
+
 				color: var(--color-orange);
 			}
 
@@ -115,8 +118,10 @@
 	&.Content--variation-thank-you {
 
 		.Content__container-content {
-			text-align: center;
+
 			align-items: center;
+
+			text-align: center;
 		}
 
 		.Button {
@@ -139,6 +144,7 @@
 		}
 
 		.Content__aside {
+
 			max-width: 350px;
 			min-width: 350px;
 		}
@@ -155,6 +161,7 @@
 
 				border: 1px solid var(--color-sky);
 				border-radius: 0;
+
 				padding: var(--space-2);
 
 				> .Content__aside-faq-question {
@@ -170,8 +177,10 @@
 				}
 
 				> dd {
+
 					font-size: calc(var(--type--1) * 1.05);
 					line-height: 1.25;
+
 					color: var(--color-ink);
 				}
 			}
@@ -191,7 +200,8 @@
 		}
 
 		&.Content--variation-category {
-			.Content__container-content h2:not(.eyebrow) {
+			.Content__container-content h2:not(.Eyebrow) {
+
 				font-size: var(--type-2);
 				line-height: 1.2;
 			}
@@ -200,11 +210,13 @@
 		&.Content--has-aside {
 
 			.Content__container-content {
+
 				flex-direction: column;
 				gap: var(--space-5);
 			}
 
 			.Content__aside {
+
 				max-width: 100%;
 				min-width: 100%;
 			}
@@ -224,11 +236,14 @@
 		&.Content--variation-category {
 
 			.Content__container-content {
+
 				align-items: center;
 				gap: var(--space-5);
+
 				text-align: center;
 
-				h2:not(.eyebrow) {
+				h2:not(.Eyebrow) {
+
 					font-size: var(--type-2);
 					line-height: 1.2;
 				}
@@ -242,11 +257,13 @@
 		&.Content--has-aside {
 
 			.Content__container-content {
+
 				flex-direction: column;
 				gap: var(--space-5);
 			}
 
 			.Content__aside {
+
 				max-width: 100%;
 				min-width: 100%;
 			}

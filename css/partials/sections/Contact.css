@@ -1,9 +1,8 @@
 .Contact {
 
-	background-repeat: repeat;
-	padding: var(--space-6);
-
 	color: var(--color-navy);
+
+	padding: var(--space-6);
 
 	.Section__content {
 
@@ -21,8 +20,10 @@
 		width: calc(50% - var(--space-5));
 	}
 
-	.SectionHeader__heading:not(.eyebrow) {
+	.SectionHeader__heading:not(.Eyebrow) {
+
 		text-align: left;
+
 		color: var(--color-navy);
 	}
 
@@ -39,6 +40,7 @@
 		gap: var(--space-2);
 
 		.Button {
+
 			align-items: center;
 			flex-grow: 1;
 			justify-content: center;
@@ -46,11 +48,13 @@
 	}
 
 	.Contact__right-info {
+
 		flex-direction: row;
 		gap: var(--space-4);
 	}
 
 	.Contact__right-info-column {
+
 		min-width: 0;
 		width: calc(50% - var(--space-4) / 2);
 	}
@@ -67,11 +71,12 @@
 		font-weight: 600;
 	}
 
-	.Contact__right-info-0 {
+	.Contact__right-info-address {
 
 		gap: var(--space-4);
 
 		.BusinessHours {
+
 			min-width: 0;
 			width: 100%;
 
@@ -85,10 +90,13 @@
 		}
 	}
 
-	.Contact__right-info-1 {
+	.Contact__right-info-hours {
 		.Contact__right-info-block {
+
 			background-color: var(--color-sky);
+
 			border-radius: 0;
+
 			padding: var(--space-3);
 		}
 	}
@@ -104,6 +112,7 @@
 	}
 
 	.Contact__form-area {
+
 		flex-direction: row;
 		gap: var(--space-4);
 	}
@@ -128,7 +137,7 @@
 		input:not([type="button"]):not([type="submit"]):not([type="reset"]):not([type="image"]):not([type="hidden"]),
 		textarea,
 		select {
-			border: 1px solid var(--Contact-field-border, var(--color-sky));
+			border: 1px solid var(--color-sky);
 		}
 
 		textarea {
@@ -140,12 +149,13 @@
 
 		/* Inset the native control so its OS arrow clears the visible field edge. */
 		display: block;
-		padding-inline-end: var(--space-1);
 
 		background-color: white;
 
-		border: 1px solid var(--Contact-field-border, var(--color-sky));
+		border: 1px solid var(--color-sky);
 		border-radius: 0;
+
+		padding-inline-end: var(--space-1);
 
 		.Contact__form-select {
 			border: 0;
@@ -194,6 +204,7 @@
 	@media(--tablet), (--mobile) {
 
 		.Section__content {
+
 			flex-direction: column;
 			gap: var(--space-5);
 		}
@@ -213,6 +224,7 @@
 
 		.Contact__right {
 			.Contact__right-heading {
+
 				font-size: var(--type-0);
 				font-weight: bold;
 			}
@@ -249,6 +261,7 @@
 
 		.Contact__left {
 			.Contact__left-heading {
+
 				font-size: var(--type-2);
 				text-align: center;
 			}

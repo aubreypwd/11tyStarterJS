@@ -1,9 +1,9 @@
 .TrustBar {
 
-	padding: var(--space-5);
-
 	background-color: var(--color-mist);
 	color: var(--color-ink);
+
+	padding: var(--space-5);
 
 	.TrustBar__proofs {
 
@@ -13,6 +13,7 @@
 		justify-content: space-between;
 
 		list-style-type: none;
+
 		margin: 0;
 		padding: 0;
 	}
@@ -24,6 +25,7 @@
 		flex: 1 1 0;
 		flex-direction: row;
 		gap: var(--space-3);
+
 		min-width: 0;
 
 		overflow-wrap: anywhere;
@@ -64,16 +66,18 @@
 
 	.TrustBar__proof-heading {
 
-		color: var(--color-ink);
 		font-size: var(--type-2);
 		font-weight: 700;
+
+		color: var(--color-ink);
 	}
 
 	.TrustBar__proof-subheading {
 
-		color: var(--color-slate);
 		font-size: var(--type-0);
 		line-height: 1.5;
+
+		color: var(--color-slate);
 	}
 
 	@media(--lowres), (--tablet) {
@@ -89,6 +93,7 @@
 
 			align-items: center;
 			flex-direction: column;
+
 			text-align: center;
 		}
 	}

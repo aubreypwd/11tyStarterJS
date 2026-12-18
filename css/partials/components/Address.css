@@ -6,16 +6,20 @@
 	font-style: normal;
 
 	.Address__name {
-		color: var(--color-ink);
+
 		font-family: var(--font-SansSerif);
 		font-weight: 600;
 		letter-spacing: 1px;
 		text-transform: uppercase;
+
+		color: var(--color-ink);
 	}
 
 	.Address__link {
-		color: var(--color-ink);
+
 		text-decoration-color: var(--color-slate);
+
+		color: var(--color-ink);
 
 		&:hover {
 			text-decoration-color: var(--color-orange);
@@ -31,5 +35,6 @@
 	font-size: var(--type--1);
 	letter-spacing: 1px;
 	line-height: 1.2;
+
 	margin: 0;
 }

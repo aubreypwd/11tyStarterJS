@@ -72,6 +72,7 @@ export default {
 
 	async importTemplate( templatePath ) {
 
+		// A changed timestamp bypasses the module cache during local rebuilds.
 		const templateModule = await import(
 			`${ pathToFileURL( templatePath ).href }?mtime=${ ( await stat( templatePath ) ).mtimeMs }`
 		);
@@ -83,6 +84,7 @@ export default {
 		return templateModule.default;
 	},
 
+	// Read static styles and scripts once per page. Lower priorities load first.
 	async collectTemplateRegistry() {
 
 		const registry = {
@@ -108,7 +110,7 @@ export default {
 				}
 
 				if ( null === assets || 'object' !== typeof assets || Array.isArray( assets ) ) {
-					throw new TypeError( `Template ${ templatePath } ${ property } must be a priority-to-path object.` );
+					throw new TypeError( `Template ${ templatePath } ${ property } must be a object of file paths keyed by priority.` );
 				}
 
 				for ( const [ priority, path ] of Object.entries( assets ) ) {
@@ -211,28 +213,35 @@ export default {
 
 	filterTagList( tags ) {
 		return ( tags || [] ).filter( function ( tag ) {
-			return [ 'all', 'nav', 'post', 'posts' ].indexOf( tag ) === -1;
+			return false === [ 'all', 'nav', 'post', 'posts' ].includes( tag );
 		} );
 	},
 
 	unmarkdown( content ) {
 
 		const env = {};
+		const blocks = [];
+		const tokens = markdownLibrary.parse(
+			String( content ?? '' ).trim().replace( /^\t+/gm, '' ),
+			env,
+		);
 
-		return markdownLibrary.parse(
-			String( content || '' )
-				.trim()
-				.replace( /^\t+/gm, '' ),
-			env
-		)
-			.filter( token => 'inline' === token.type )
-			.map( token => markdownLibrary.renderer.renderInlineAsText(
+		// Inline tokens contain the readable text inside headings, paragraphs and list items.
+		for ( const token of tokens ) {
+
+			if ( 'inline' !== token.type ) {
+				continue;
+			}
+
+			blocks.push( markdownLibrary.renderer.renderInlineAsText(
 				token.children,
 				markdownLibrary.options,
-				env
-			) )
-			.join( '\n' )
-			.trim();
+				env,
+			) );
+		}
+
+		// Keep line breaks between blocks and trim only the outside of the result.
+		return blocks.join( '\n' ).trim();
 	},
 
 	markdown( content, options = {} ) {
@@ -244,6 +253,7 @@ export default {
 		);
 
 		if ( options.tabbedIn ) {
+
 			return markdownLibrary.render(
 				String( content || '' )
 					.trim()
@@ -298,9 +308,13 @@ export default {
 
 		const registry = await this.getTemplateRegistry( data );
 
-		return registry.styles.map( function ( style ) {
-			return this.renderStyle( style.path, data );
-		}, this ).join( '' );
+		let markup = '';
+
+		for ( const style of registry.styles ) {
+			markup += this.renderStyle( style.path, data );
+		}
+
+		return markup;
 	},
 
 	renderScript( path, data ) {
@@ -322,18 +336,13 @@ export default {
 
 		const registry = await this.getTemplateRegistry( data );
 
-		return registry.scripts.map( function ( script ) {
-			return this.renderScript( script.path, data );
-		}, this ).join( '' );
-	},
+		let markup = '';
 
-	labTitle( data, title ) {
-
-		if ( null === data || 'object' !== typeof data ) {
-			return '';
+		for ( const script of registry.scripts ) {
+			markup += this.renderScript( script.path, data );
 		}
 
-		return `${ title } in ${ data.schema.localBusiness.address.addressLocality }, ${ data.schema.localBusiness.address.addressRegion } ${ data.settings.titleSeparator } ${ data.schema.localBusiness.name }`;
+		return markup;
 	},
 
 	createElement( element, content, attributes = {}, options = {} ) {
@@ -348,13 +357,20 @@ export default {
 		// Add umami tracking to the el.
 		if ( options.hasOwnProperty( 'umami' ) ) {
 
-			if (
-				'string' !== typeof options.umami?.event ||
-				'' === options.umami.event ||
-				'string' !== typeof options.umami?.location ||
-				'' === options.umami.location
-			) {
-				throw new TypeError( 'options.umami.event and options.umami.location must be set.' );
+			if ( 'string' !== typeof options.umami?.event ) {
+				throw new TypeError( 'Umami event must be a string.' );
+			}
+
+			if ( '' === options.umami.event ) {
+				throw new TypeError( 'Umami event cannot be empty.' );
+			}
+
+			if ( 'string' !== typeof options.umami.location ) {
+				throw new TypeError( 'Umami location must be a string.' );
+			}
+
+			if ( '' === options.umami.location ) {
+				throw new TypeError( 'Umami location cannot be empty.' );
 			}
 
 			el.setAttribute( 'data-umami-event', options.umami.event );
