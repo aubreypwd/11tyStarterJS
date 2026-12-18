@@ -32,20 +32,20 @@ export default class Hero {
 					<div class="Hero__content Hero__content--lab">
 						<div class="Hero__content-wrapper">
 							<h1 class="Hero__title">
-								<span class="Hero__heading">${ data.functions.escHtml( options.heading ) }</span>
+								<span class="Hero__heading">${ options.heading }</span>
 								${ options.showLocation
-									? /* html */ `<span class="Hero__location"> in ${ data.functions.escHtml( options.locationLabel ) }</span>`
+									? /* html */ `<span class="Hero__location"> in ${ options.locationLabel }</span>`
 									: '' }
 							</h1>
 
-							<p class="Hero__headline">${ data.functions.escHtml( options.headline ) }</p>
+							<p class="Hero__headline">${ options.headline }</p>
 
 							${ options.showOwnerIntroduction
 								? /* html */ `<p class="Hero__with">With <a href="#about" class="Hero__learn-more-about-alex">Alex Morgan</a>, your project coordinator at Northline &amp; Co.</p>`
 								: '' }
 
 							${ options.subheading?.length
-								? /* html */ `<h2 class="Hero__subheading">${ data.functions.escHtml( options.subheading ) }</h2>`
+								? /* html */ `<h2 class="Hero__subheading">${ options.subheading }</h2>`
 								: '' }
 
 							${ options.description?.length
@@ -67,7 +67,7 @@ export default class Hero {
 					<div class="Hero__content Hero__content--blog">
 						<div class="Hero__content-wrapper">
 							<h1 class="Hero__title">
-								<span class="Hero__headline">${ data.functions.escHtml( options.heading ) }</span>
+								<span class="Hero__headline">${ options.heading }</span>
 							</h1>
 
 							${ data.partials.PostDate.render( data, { date: options.date } ) }
@@ -89,9 +89,9 @@ export default class Hero {
 				<div class="Hero__content Hero__content--default">
 					<div class="Hero__content-wrapper">
 						<h1 class="Hero__title">
-							<span class="Hero__headline">${ data.functions.escHtml( options.heading ) }</span>
+							<span class="Hero__headline">${ options.heading }</span>
 							${ options.showLocation
-								? /* html */ `<span class="Hero__location"> in ${ data.functions.escHtml( options.locationLabel ) }</span>`
+								? /* html */ `<span class="Hero__location"> in ${ options.locationLabel }</span>`
 								: '' }
 						</h1>
 
@@ -100,7 +100,7 @@ export default class Hero {
 							: '' }
 
 						${ options.subheading?.length
-							? /* html */ `<h2 class="Hero__subheading">${ data.functions.escHtml( options.subheading ) }</h2>`
+								? /* html */ `<h2 class="Hero__subheading">${ options.subheading }</h2>`
 							: '' }
 
 						${ options.description?.length

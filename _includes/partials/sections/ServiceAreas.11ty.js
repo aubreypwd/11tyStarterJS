@@ -42,7 +42,7 @@ export default class ServiceAreas {
 							...options.sectionHeader,
 						} ) }
 
-						<p class="ServiceAreas__content-info">${ data.functions.escHtml( options.description ) }</p>
+						<p class="ServiceAreas__content-info">${ options.description }</p>
 
 						<ul class="ServiceAreas__areas">
 							${ this.renderAreas( data ) }

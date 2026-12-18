@@ -59,7 +59,7 @@ export default class TrustBar {
 
 					<div class="TrustBar__content">
 
-						<p class="TrustBar__proof-heading">${ data.functions.escHtml( proof.heading ?? 'Heading' ) }</p>
+						<p class="TrustBar__proof-heading">${ proof.heading ?? 'Heading' }</p>
 
 						<div class="TrustBar__proof-subheading">${ data.functions.markdown( proof.subheading ?? 'Subheading' ) }</div>
 					</div>

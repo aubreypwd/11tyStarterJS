@@ -16,7 +16,7 @@ export default class NavigationLinks {
 			markup += /* html */ `
 				<li class="NavigationItem ${ options.itemClassName ?? '' }">
 					${ data.partials.Link.render( data, {
-						content: data.functions.escHtml( label ),
+						content: label,
 						attributes: {
 							class: `NavigationItem__link ${ options.linkClassName ?? '' }`,
 							href,

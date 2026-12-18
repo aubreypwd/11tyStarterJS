@@ -29,14 +29,14 @@ export default class Testimonials {
 						...options.sectionHeader,
 					} ) }
 
-					<p class="Testimonials__sample-note">${ data.functions.escHtml( options.sampleNote ) }</p>
+					<p class="Testimonials__sample-note">${ options.sampleNote }</p>
 					<ul class="Testimonials__list">
 						${ this.renderTestimonials( data, options.items ?? data.testimonials ) }
 					</ul>
 
 					<div class="Testimonials__actions">
 						${ data.partials.Link.render( data, {
-							content: data.functions.escHtml( options.actionLabel ),
+							content: options.actionLabel,
 							attributes: {
 					class: 'Button Button--centered',
 								href: options.actionUrl,
@@ -85,7 +85,7 @@ export default class Testimonials {
 
 					<figcaption class="Testimonials__caption">
 						${ data.partials.Link.render( data, {
-							content: data.functions.escHtml( testimonial.name ),
+							content: testimonial.name,
 							attributes: {
 								href: testimonial.reviewUrl,
 								title: 'Read this review.',

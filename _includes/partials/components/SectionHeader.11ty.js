@@ -17,8 +17,8 @@ export default class SectionHeader {
 
 			<header class="
 				SectionHeader
-				${ data.functions.escHtml( options.sectionName ) }__header
-				${ data.functions.escHtml( options.className ?? '' ) }">
+				${ options.sectionName }__header
+				${ options.className ?? '' }">
 
 					${ data.partials.Eyebrow.render( data, {
 						text: options.eyebrow,
@@ -28,9 +28,9 @@ export default class SectionHeader {
 
 					<${ options.headingTag ?? 'h2' } class="
 						SectionHeader__heading
-						${ data.functions.escHtml( options.sectionName ) }__heading
-						${ data.functions.escHtml( options.headingClassName ?? '' ) }">
-							${ data.functions.escHtml( options.heading ) }
+						${ options.sectionName }__heading
+						${ options.headingClassName ?? '' }">
+							${ options.heading }
 					</${ options.headingTag ?? 'h2' }>
 
 					${ this.maybeRenderDescription( data, options ) }

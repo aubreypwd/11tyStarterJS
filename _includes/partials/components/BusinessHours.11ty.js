@@ -36,7 +36,7 @@ export default class BusinessHours {
 
 			markup += /* html */ `
 				<div class="BusinessHours__row">
-					<dt class="BusinessHours__day">${ data.functions.escHtml( day ) }</dt>
+					<dt class="BusinessHours__day">${ day }</dt>
 					${ this.renderBusinessHour( data, day ) }
 				</div>
 			`;
@@ -60,8 +60,8 @@ export default class BusinessHours {
 
 		return /* html */ `
 			<dd class="BusinessHours__value">
-				<time class="BusinessHours__time" datetime="${ data.functions.escHtml( hours.opens ) }">${ this.formatBusinessHour( hours.opens ) }</time> &ndash;
-				<time class="BusinessHours__time" datetime="${ data.functions.escHtml( hours.closes ) }">${ this.formatBusinessHour( hours.closes ) }</time>
+				<time class="BusinessHours__time" datetime="${ hours.opens }">${ this.formatBusinessHour( hours.opens ) }</time> &ndash;
+				<time class="BusinessHours__time" datetime="${ hours.closes }">${ this.formatBusinessHour( hours.closes ) }</time>
 			</dd>
 		`;
 	}

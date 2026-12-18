@@ -67,7 +67,7 @@ export default class Base {
 							name: faq.question,
 							acceptedAnswer: {
 								'@type': 'Answer',
-								text: data.functions.unmarkdown( data.functions.escHtml( faq.answer ) ),
+								text: data.functions.unmarkdown( faq.answer ),
 							},
 						} );
 					}
@@ -90,20 +90,20 @@ export default class Base {
 
 			<html lang="${ data.metadata.language }">
 				<head>
-					<title>${ data.functions.escHtml( data.title ) }</title>
+					<title>${ data.title }</title>
 
 					<!-- Meta -->
 					<meta charset="utf-8">
 					<meta name="viewport" content="width=device-width, initial-scale=1.0">
-					<meta name="description" content="${ data.functions.escHtml( data.description ) }">
+					<meta name="description" content="${ data.description }">
 					${ data.robots ? /* html */ `<meta name="robots" content="${ data.robots }">` : '' }
 					<link rel="canonical" href="${ new URL( data.page.url, data.metadata.url ).href }">
 
 					<!-- Open Graph -->
-					<meta property="og:title" content="${ data.functions.escHtml( data.title ) }">
-					<meta property="og:description" content="${ data.functions.escHtml( data.description ) }">
+					<meta property="og:title" content="${ data.title }">
+					<meta property="og:description" content="${ data.description }">
 					<meta property="og:type" content="${ data.layoutSchema?.Article ? 'article' : 'website' }">
-					<meta property="og:site_name" content="${ data.functions.escHtml( data.schema.localBusiness.name ) }">
+					<meta property="og:site_name" content="${ data.schema.localBusiness.name }">
 					<meta property="og:url" content="${ new URL( data.page.url, data.metadata.url ).href }">
 
 					<!--
@@ -117,8 +117,8 @@ export default class Base {
 
 					<!-- Twitter -->
 					<meta name="twitter:card" content="summary_large_image">
-					<meta name="twitter:title" content="${ data.functions.escHtml( data.title ) }">
-					<meta name="twitter:description" content="${ data.functions.escHtml( data.description ) }">
+					<meta name="twitter:title" content="${ data.title }">
+					<meta name="twitter:description" content="${ data.description }">
 
 					<!--
 						Enable with the Open Graph image tags above.
@@ -131,10 +131,10 @@ export default class Base {
 					<link rel="icon" type="image/svg+xml" href="/favicon.svg">
 					<link rel="shortcut icon" href="/favicon.ico">
 					<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-					<meta name="apple-mobile-web-app-title" content="${ data.functions.escHtml( data.schema.localBusiness.name ) }">
+					<meta name="apple-mobile-web-app-title" content="${ data.schema.localBusiness.name }">
 					<link rel="manifest" href="/site.webmanifest">
 
-					<link rel="alternate" href="/feed/feed.xml" type="application/atom+xml" title="${ data.functions.escHtml( data.schema.localBusiness.name ) }">
+					<link rel="alternate" href="/feed/feed.xml" type="application/atom+xml" title="${ data.schema.localBusiness.name }">
 
 					<!-- Styles -->
 					<style>${ data.enqueue.styles }</style>

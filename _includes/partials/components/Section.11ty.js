@@ -21,7 +21,7 @@ export default class Section {
 
 		return /* html */ `
 
-			<${ options.sectionElement?.tag ?? 'section' } id="${ data.functions.escStringToDashes( options.sectionName ) }"
+			<${ options.sectionElement?.tag ?? 'section' } id="${ data.functions.sanitizeToDashes( options.sectionName ) }"
 				class="
 					Section
 					${ options.sectionName }

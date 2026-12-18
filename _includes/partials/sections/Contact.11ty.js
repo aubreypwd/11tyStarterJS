@@ -178,11 +178,11 @@ export default class Contact {
 			throw new TypeError( 'A contact field needs a name.' );
 		}
 
-		const id = field.id ?? data.functions.escStringToDashes( `Contact__form-${ field.name }` );
+		const id = field.id ?? data.functions.sanitizeToDashes( `Contact__form-${ field.name }` );
 
 		return /* html */ `
-			<label class="Contact__form-group" for="${ data.functions.escHtml( id ) }">
-				<span class="Contact__form-group-title">${ data.functions.escHtml( field.name ) }${ true === field.required ? ' (Required)' : '' }</span>
+			<label class="Contact__form-group" for="${ id }">
+				<span class="Contact__form-group-title">${ field.name }${ true === field.required ? ' (Required)' : '' }</span>
 				${ this.renderInput( data, field, id ) }
 			</label>
 		`;

@@ -25,7 +25,7 @@ export default class Sitemap {
 
 			urls += /* xml */ `
 				<url>
-					<loc>${ data.functions.escHtml( new URL( page.url, data.metadata.url ).href ) }</loc>
+					<loc>${ new URL( page.url, data.metadata.url ).href }</loc>
 					<lastmod>${ data.functions.dateToFormat( page.date, 'yyyy-LL-dd' ) }</lastmod>
 				</url>
 			`;

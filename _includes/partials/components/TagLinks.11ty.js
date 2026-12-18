@@ -9,7 +9,7 @@ export default class TagLinks {
 		}
 
 		const links = tags.map( tag => {
-			return /* html */ `<a href="/blog/${ options.slugify( tag ) }/">${ data.functions.escHtml( tag ) }</a>`;
+			return /* html */ `<a href="/blog/${ options.slugify( tag ) }/">${ tag }</a>`;
 		} ).join( ', ' );
 
 		return /* html */ `<p class="Hero__categories">${ 1 === tags.length ? 'Category' : 'Categories' }: ${ links }</p>`;

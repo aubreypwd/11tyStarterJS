@@ -11,8 +11,8 @@ export default class Eyebrow {
 		}
 
 		return /* html */ `
-			<${ options.tag ?? 'span' } class="Eyebrow ${ data.functions.escHtml( options.className ?? '' ) }">
-				${ data.functions.escHtml( options.text ) }
+			<${ options.tag ?? 'span' } class="Eyebrow ${ options.className ?? '' }">
+				${ options.text }
 			</${ options.tag ?? 'span' }>
 		`;
 	}
