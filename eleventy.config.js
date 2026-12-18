@@ -70,7 +70,6 @@ export default function ( eleventyConfig ) {
 		stylesheet: 'pretty-atom-feed.xsl',
 		collection: {
 			name: 'posts',
-			limit: 10,
 		},
 		metadata: {
 			language: metadata.language,

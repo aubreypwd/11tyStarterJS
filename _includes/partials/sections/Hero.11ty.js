@@ -59,6 +59,30 @@ export default class Hero {
 			} );
 		}
 
+		if ( 'blog' === options.variation ) {
+
+			return data.partials.Section.render( data, {
+				sectionName: 'Hero',
+				content: /* html */ `
+					<div class="Hero__content Hero__content--blog">
+						<div class="Hero__content-wrapper">
+							<h1 class="Hero__title">
+								<span class="Hero__headline">${ data.functions.escHtml( options.heading ) }</span>
+							</h1>
+
+							${ data.partials.PostDate.render( data, { date: options.date } ) }
+
+							${ options.description?.length
+								? /* html */ `<div class="Hero__description">${ data.functions.markdown( options.description ) }</div>`
+								: '' }
+
+							${ options.categories ?? '' }
+						</div>
+					</div>
+				`,
+			} );
+		}
+
 		return data.partials.Section.render( data, {
 			sectionName: 'Hero',
 			content: /* html */ `

@@ -23,7 +23,7 @@ The normal build runs output cleanup through npm's prebuild lifecycle. The alter
 | --- | --- |
 | `/` | [Index.11ty.js](content/Index.11ty.js) |
 | `/blog/` | [Blog.11ty.js](content/Blog.11ty.js) and [Markdown posts](content/blog/) |
-| `/tags/` | Tag index and one archive per tag |
+| `/blog/handoff/` | Example category archive, linked from posts |
 | `/feed/feed.xml` | Atom feed with the ten most recent posts |
 | `/primary-business-category/` | [PrimaryBusinessCategory.11ty.js](content/PrimaryBusinessCategory.11ty.js), four sample services |
 | `/secondary-category-a/` | [SecondaryCategoryA.11ty.js](content/SecondaryCategoryA.11ty.js), five sample services |
@@ -62,7 +62,7 @@ Declare `static styles` and `static scripts` on the partial or layout that owns 
 
 Edit shared navigation in [NavigationLinks.11ty.js](_includes/partials/components/NavigationLinks.11ty.js). Footer adds its legal links through `additionalLinks`, using each label as the key and its destination as the value.
 
-Set `title` in page data. Base’s `eleventyComputed.title` adds the configured separator and business name. This also applies to blog headings, post links, and feed entries. A missing or blank title becomes “Unknown title”. Set `Hero.heading` independently for the visible H1.
+Set `title` in page data. Base’s `eleventyComputed.title` adds the configured separator and business name. Post Heroes and listing links use the original post heading. A missing or blank title becomes “Unknown title”. Set `Hero.heading` independently for the visible H1.
 
 Place options at the top level of page data under the partial’s class name. For example, a Page can use these settings.
 
@@ -117,7 +117,9 @@ No analytics script or client identifier is included. Paste your Umami script in
 
 ## Blog
 
-Add a Markdown file under `content/blog/` with a title, date, description and optional tags. The shared folder data assigns the Post layout and posts collection. Use `draft: true` for local previews only. The Blog layout supplies the default title. Only the blog index paginates posts, ten per page, newest first. Base includes the page number after the first page and uses the tag name for tag archives. Tag archives use compact lists. Individual posts link to their chronological neighbors. The Blog layout passes rendered HTML to Content without processing Markdown twice.
+Add Markdown files under `content/blog/` with a title, date, description and optional tags. Use `draft: true` for local previews. The Post layout uses the `blog` Hero to display the post heading, date, description and category links. The categories come from the Markdown tags.
+
+[Blog.11ty.js](content/Blog.11ty.js) displays five full posts per page, newest first. Eleventy calls `pagination.before` to prepare the main blog and each category. Each item it returns represents one page with its own previous and next links. Categories and posts share `/blog/`, so choose distinct slugs. The Atom feed includes every published post and is discoverable through the alternate link in Base.
 
 ## Retained, disabled features
 

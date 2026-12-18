@@ -4,7 +4,6 @@ Cleanup TODO
     A11y.css → a11y.css
     Colors.css → colors.css
     Forms.css → forms.css
-    Posts.css → posts.css
     SmoothScrolling.css → smoothscrolling.css
 [x] Consolidate Prism diff styles in css/layouts/Base/prismdiff.css.
-[x] Show full blog posts, ten per page, with previous and next links.
+[x] Show full blog posts, five per page, with previous and next links.

@@ -1,0 +1,14 @@
+.PostNavigation {
+
+	display: flex;
+	flex-direction: row;
+	flex-wrap: wrap;
+	gap: var(--space-3);
+	justify-content: space-between;
+
+	padding-top: var(--space-3);
+
+	[rel="next"] {
+		margin-left: auto;
+	}
+}

@@ -1,0 +1,8 @@
+.Post {
+
+	padding-inline: var(--space-3);
+
+	pre {
+		overflow-x: auto;
+	}
+}

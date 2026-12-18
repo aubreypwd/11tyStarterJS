@@ -38,7 +38,6 @@
 - Desktop-first authoring is supported: work from highres to lowres, tablet, then mobile when that order fits the design process. Keep each responsive override with the selector it changes; exclusive ranges do not require later ranges to undo earlier range styles.
 - Keep custom component breakpoints when the design requires a bounded or one-off range. `BusinessHours` retains its intentional `789px–924px` bounded column range.
 - `css/layouts/Base.css` intentionally gives the listed block and container elements a shared column flex default after resetting their margin and padding. Keep those defaults; components may override them in their owning stylesheets. `.Site` and `.Site__main` define the document-level layout.
-- Keep `PostList__link`'s custom `flex-basis` for the generated post-number marker.
 - `Starter.css` is inactive legacy CSS and is excluded from active layout work.
 
 ## Partials and assets
@@ -173,5 +172,5 @@
 - Keep the complete Open Graph and Twitter image tags commented in Base until `static/img/social.webp` exists. Update the dimensions, type, and alternatives for the actual image before enabling them. Do not delete this metadata scaffolding.
 - Business schema retains logo/portrait placeholders and owner/founder relationships. Keep optional geographic configuration available for a real business location rather than copying the reference client's coordinates.
 - Keep the HTML comment in Base for pasting an Umami script. There is no separate analytics loader or website-ID setting. Retain optional event attributes on shared links/buttons, and use `eleventy:ignore` on a future external analytics script.
-- Publish the blog with ten full posts per page, compact tag archives and the Atom feed. Preserve drafts for local previews. Keep the partial showcase unpublished.
+- Publish the blog with five full posts per page on both the main blog and tag archives under `/blog/`. Include all published posts in the Atom feed. Preserve drafts for local previews. Keep the partial showcase unpublished.
 - `static/` contains the manifest and public assets; generated output belongs in `_site/`. Do not edit `_site/` as a substitute for changing source.

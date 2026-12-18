@@ -27,17 +27,17 @@ export default class Base {
 
 					let title = data.title?.trim() || 'Unknown title';
 
-					if ( data.tag ) {
-
-						// Tag page.
-						title = `Posts tagged “${ data.tag }”`;
-					} else if ( data.pagination?.pageNumber > 0 ) {
-
-						// Blog page e.g. page 2, 3, etc.
-						title += ` – Page ${ data.pagination.pageNumber + 1 }`;
+					// Category archives use the post tag as the category name.
+					if ( data.archive?.tag ) {
+						title += ` ${ data.settings.titleSeparator } ${ data.archive.tag }`;
 					}
 
-					// Always add the standard convention to the title..
+					// Each archive starts at page 1. Only later pages need a page number.
+					if ( data.archive?.number > 1 ) {
+						title += ` ${ data.settings.titleSeparator } Page ${ data.archive.number }`;
+					}
+
+					// Always add the standard convention to the title.
 					return `${ title } ${ data.settings.titleSeparator } ${ data.schema.localBusiness.name }`;
 				},
 

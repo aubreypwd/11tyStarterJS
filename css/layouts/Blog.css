@@ -1,0 +1,18 @@
+.Blog {
+
+	padding-inline: var(--space-3);
+
+	.Blog__post {
+
+		display: flex;
+		flex-direction: column;
+		gap: var(--space-3);
+
+		padding-block: var(--space-5);
+	}
+
+	/* Allow wide code examples in Markdown to scroll independently. */
+	pre {
+		overflow-x: auto;
+	}
+}

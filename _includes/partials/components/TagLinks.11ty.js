@@ -2,12 +2,16 @@ export default class TagLinks {
 
 	render( data, options ) {
 
-		let markup = '';
+		const tags = data.functions.filterTagList( options.tags );
 
-		for ( const tag of options.tags ) {
-			markup += /* html */ `<li><a href="/tags/${ options.slugify( tag ) }/">${ data.functions.escHtml( tag ) }</a></li>`;
+		if ( 0 === tags.length ) {
+			return '';
 		}
 
-		return markup;
+		const links = tags.map( tag => {
+			return /* html */ `<a href="/blog/${ options.slugify( tag ) }/">${ data.functions.escHtml( tag ) }</a>`;
+		} ).join( ', ' );
+
+		return /* html */ `<p class="Hero__categories">${ 1 === tags.length ? 'Category' : 'Categories' }: ${ links }</p>`;
 	}
 }
