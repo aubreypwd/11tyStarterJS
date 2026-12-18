@@ -37,7 +37,20 @@ export default {
 		return 'production' === process.env.CONTEXT;
 	},
 
-	sanitizeEntities( content ) {
+	sanitizeAttribute( content, base = '"' ) {
+
+		if ( '"' === base ) {
+			return content.replace( /"/g, '&quot;' );
+		}
+
+		if ( "'" === base ) {
+			return content.replace( /'/g, '&#39;' );
+		}
+
+		throw new TypeError( 'Attribute base must be a single or double quote.' );
+	},
+
+	sanitizeEntities( content, otherEntities = {} ) {
 
 		const entities = {
 			'\u00a0': '&nbsp;',
@@ -74,6 +87,7 @@ export default {
 			'\u2026': '&hellip;',
 			'\u20ac': '&euro;',
 			'\u2122': '&trade;',
+			...otherEntities,
 		};
 
 		// Keep existing entities and common ampersand operators intact.
