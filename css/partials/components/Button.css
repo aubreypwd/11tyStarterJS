@@ -3,19 +3,12 @@
 	align-items: center;
 	display: flex;
 	flex-direction: row;
-	gap: var(--space-1);
 
 	width: max-content;
 	white-space: nowrap;
 
-	padding: var(--space-2) var(--space-3);
-
 	&.Button--centered {
 		justify-content: center;
-	}
-
-	&.Button--thin {
-		padding: var(--space-1) var(--space-4);
 	}
 
 	svg {

@@ -1,21 +1,16 @@
 .Contact {
 
-	padding: var(--space-6);
-
 	.Section__content {
 
 		flex-direction: row;
-		gap: var(--space-5);
 		justify-content: space-between;
 	}
 
 	.Contact__left,
 	.Contact__right {
 
-		gap: var(--space-4);
-
 		min-width: 0;
-		width: calc(50% - var(--space-5));
+		width: 50%;
 	}
 
 	.SectionHeader__heading:not(.Eyebrow) {
@@ -33,7 +28,6 @@
 	.Contact__right-buttons {
 
 		flex-direction: row;
-		gap: var(--space-2);
 
 		.Button {
 			flex-grow: 1;
@@ -44,26 +38,15 @@
 	.Contact__right-info {
 
 		flex-direction: row;
-		gap: var(--space-4);
 	}
 
 	.Contact__right-info-column {
 
 		min-width: 0;
-		width: calc(50% - var(--space-4) / 2);
-	}
-
-	.Contact__right-info-block {
-		gap: var(--space-3);
-	}
-
-	.Contact__right-info-content {
-		gap: var(--space-1);
+		width: 50%;
 	}
 
 	.Contact__right-info-address {
-
-		gap: var(--space-4);
 
 		.BusinessHours {
 
@@ -74,33 +57,17 @@
 				min-width: 92px;
 			}
 		}
-
-		.Address {
-			gap: var(--space-0);
-		}
-	}
-
-	.Contact__right-info-hours {
-		.Contact__right-info-block {
-			padding: var(--space-3);
-		}
-	}
-
-	.Contact__form {
-		gap: var(--space-4);
 	}
 
 	.Contact__form-area {
 
 		flex-direction: row;
-		gap: var(--space-4);
 	}
 
 	.Contact__form-group {
 
 		display: flex;
 		flex-direction: column;
-		gap: var(--space-1);
 
 		width: 100%;
 
@@ -121,31 +88,11 @@
 		}
 	}
 
-	@media(--below-highres) {
-
-		.Section__content {
-			gap: var(--space-4);
-		}
-
-		.Contact__left,
-		.Contact__right {
-			gap: var(--space-4);
-		}
-	}
-
-	@media(--lowres) {
-		.Contact__left,
-		.Contact__right {
-			width: calc(50% - var(--space-4));
-		}
-	}
-
 	@media(--tablet), (--mobile) {
 
 		.Section__content {
 
 			flex-direction: column;
-			gap: var(--space-5);
 		}
 
 		.Contact__left,
@@ -158,11 +105,7 @@
 		}
 
 		.Contact__right-info-column {
-			width: calc(50% - var(--space-4) / 2);
-		}
-
-		.Contact__form {
-			gap: var(--space-3);
+			width: 50%;
 		}
 	}
 

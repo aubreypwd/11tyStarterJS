@@ -1,16 +1,13 @@
 .ServiceAreas {
 
-	padding: var(--space-6);
-
 	.Section__content {
 
 		flex-direction: row;
-		gap: var(--space-6);
 	}
 
 	.ServiceAreas__google-map,
 	.ServiceAreas__content {
-		width: calc(50% - var(--space-5));
+		width: 50%;
 	}
 
 	.ServiceAreas__google-map {
@@ -22,16 +19,9 @@
 			height: 100%;
 			width: 100%;
 		}
-
-	}
-
-	.ServiceAreas__content {
-		gap: var(--space-4);
 	}
 
 	.ServiceAreas__header {
-
-		gap: var(--space-4);
 
 		text-align: left;
 	}
@@ -54,12 +44,9 @@
 		align-items: flex-start;
 		display: flex;
 		flex-direction: row;
-		gap: var(--space-1);
 
 		max-width: 329px;
 		width: 50%;
-
-		padding: var(--space-1) var(--space-1) var(--space-1) 0;
 	}
 
 	.ServiceAreas__map {
@@ -77,7 +64,6 @@
 		.Section__content {
 
 			flex-direction: column-reverse;
-			gap: var(--space-4);
 		}
 
 		.ServiceAreas__google-map,

@@ -1,14 +1,5 @@
 .Testimonials {
 
-	padding: var(--space-1) var(--space-5);
-
-	.Section__content {
-
-		gap: var(--space-5);
-
-		padding: var(--space-6) var(--space-5);
-	}
-
 	.Testimonials__sample-note,
 	.Testimonials__header {
 		text-align: center;
@@ -23,7 +14,6 @@
 		align-items: stretch;
 		flex-direction: row;
 		flex-wrap: wrap;
-		gap: var(--space-4);
 		justify-content: center;
 
 		list-style-type: none;
@@ -39,13 +29,9 @@
 		min-width: 254px;
 
 		margin: 0;
-		padding: var(--space-4);
 	}
 
 	.Testimonials__figure {
-
-		gap: var(--space-3);
-
 		height: 100%;
 	}
 
@@ -74,7 +60,7 @@
 	@media(--mobile) {
 		.Testimonials__item {
 
-			flex-basis: calc(25% - var(--space-4));
+			flex-basis: 25%;
 
 			max-width: none;
 		}

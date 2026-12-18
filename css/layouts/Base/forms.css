@@ -12,7 +12,6 @@ form :where(
 	text-align: inherit;
 
 	margin: 0;
-	padding: var(--space-1);
 }
 
 form :where(

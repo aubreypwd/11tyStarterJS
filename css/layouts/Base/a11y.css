@@ -12,11 +12,6 @@
 	white-space: nowrap;
 }
 
-.SkipLink {
-
-	padding: var(--space-1);
-}
-
 /* Prevent visually-hidden skip link from pushing content around when focused */
 #skip-link.VisuallyHidden:focus {
 

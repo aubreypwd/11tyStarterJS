@@ -1,12 +1,9 @@
 .TrustBar {
 
-	padding: var(--space-5);
-
 	.TrustBar__proofs {
 
 		display: flex;
 		flex-direction: row;
-		gap: var(--space-4);
 		justify-content: space-between;
 
 		list-style-type: none;
@@ -21,7 +18,6 @@
 		display: flex;
 		flex: 1 1 0;
 		flex-direction: row;
-		gap: var(--space-3);
 
 		min-width: 0;
 
@@ -58,7 +54,6 @@
 		display: flex;
 		flex: 1;
 		flex-direction: column;
-		gap: var(--space-1);
 	}
 
 	@media(--tablet) {

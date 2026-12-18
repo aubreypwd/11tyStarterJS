@@ -1,20 +1,15 @@
 .Content__photo {
 
-	--gap: var(--space-4);
-
 	align-items: center;
 	display: flex;
 	flex-direction: row;
-	gap: var(--gap);
 	justify-content: space-between;
 
 	width: 100%;
 
 	.Content__photo-block {
 
-		gap: var(--space-3);
-
-		width: calc(50% - var(--gap));
+		width: 50%;
 	}
 
 	.Content__photo-placeholder {
@@ -37,7 +32,6 @@
 	@media(--mobile) {
 
 		flex-direction: column;
-		gap: var(--space-4);
 
 		.Content__photo-block {
 

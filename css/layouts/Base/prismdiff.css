@@ -30,9 +30,6 @@ pre[class*="language-diff-"] {
 	flex-wrap: nowrap;
 	justify-content: center;
 
-	padding-bottom: 2px;
-	padding-top: 2px;
-
 	-webkit-user-select: none;
 	user-select: none;
 }

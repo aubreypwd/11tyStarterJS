@@ -13,7 +13,6 @@
 
 		display: flex;
 		flex-direction: column;
-		gap: var(--space-3);
 
 		> h2:not(:first-child),
 		> h3:not(:first-child) {
@@ -25,27 +24,9 @@
 			margin-top: var(--space-2);
 		}
 
-		ul,
-		ol {
-			padding-left: var(--space-4);
-		}
-
 		blockquote {
 
 			margin: var(--space-3) 0 var(--space-3) var(--space-2);
-			padding-left: var(--space-4);
-		}
-	}
-
-	&.Content--variation-category {
-
-		.Content__container-content {
-
-			gap: var(--space-6);
-
-			> .Content__apply {
-				gap: var(--space-6);
-			}
 		}
 	}
 
@@ -72,7 +53,6 @@
 
 			display: flex;
 			flex-direction: row;
-			gap: var(--space-4);
 			justify-content: space-between;
 		}
 
@@ -80,17 +60,6 @@
 
 			max-width: 350px;
 			min-width: 350px;
-		}
-
-		.Content__aside-faq {
-			gap: var(--space-4);
-
-			> dl,
-			> details {
-
-				gap: var(--space-2);
-				padding: var(--space-2);
-			}
 		}
 	}
 
@@ -111,18 +80,12 @@
 			.Content__container-content {
 
 				flex-direction: column;
-				gap: var(--space-5);
 			}
 
 			.Content__aside {
 
 				max-width: 100%;
 				min-width: 100%;
-			}
-
-			.Content__aside-faq > dl,
-			.Content__aside-faq > details {
-				padding: var(--space-4);
 			}
 		}
 	}
@@ -137,12 +100,7 @@
 			.Content__container-content {
 
 				align-items: center;
-				gap: var(--space-5);
 				text-align: center;
-
-				> .Content__apply {
-					gap: var(--space-5);
-				}
 			}
 		}
 
@@ -151,18 +109,12 @@
 			.Content__container-content {
 
 				flex-direction: column;
-				gap: var(--space-5);
 			}
 
 			.Content__aside {
 
 				max-width: 100%;
 				min-width: 100%;
-			}
-
-			.Content__aside-faq > dl,
-			.Content__aside-faq > details {
-				padding: var(--space-4);
 			}
 		}
 	}

@@ -1,12 +1,9 @@
 .About {
 
-	padding: var(--space-6);
-
 	.Section__content {
 
 		align-items: center;
 		flex-direction: row;
-		gap: var(--space-6);
 	}
 
 	.About__photo {
@@ -37,13 +34,8 @@
 	.About__info {
 
 		flex: 1;
-		gap: var(--space-3);
 
 		min-width: 0;
-	}
-
-	.About__header {
-		gap: var(--space-3);
 	}
 
 	.About__info-heading {
@@ -54,7 +46,6 @@
 
 		align-content: center;
 		flex-direction: column;
-		gap: var(--space-3);
 	}
 
 	@media(--tablet), (--mobile) {
@@ -65,18 +56,6 @@
 
 		.About__photo {
 			flex-basis: auto;
-		}
-	}
-
-	@media(--tablet) {
-		.Section__content {
-			gap: var(--space-5);
-		}
-	}
-
-	@media(--mobile) {
-		.Section__content {
-			gap: var(--space-3);
 		}
 	}
 }
