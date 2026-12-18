@@ -145,23 +145,6 @@
 		}
 	}
 
-	.Contact__form-group-input--select {
-
-		/* Inset the native control so its OS arrow clears the visible field edge. */
-		display: block;
-
-		background-color: white;
-
-		border: 1px solid var(--color-sky);
-		border-radius: 0;
-
-		padding-inline-end: var(--space-1);
-
-		.Contact__form-select {
-			border: 0;
-		}
-	}
-
 	/* Breakpoints below preserve the form's column changes and its narrow info layout. */
 	@media(max-width: 1391px) {
 		.Contact__left {

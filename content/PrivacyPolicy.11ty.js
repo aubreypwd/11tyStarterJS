@@ -1,24 +1,25 @@
 export default class PrivacyPolicy {
 
 	data() {
+
+		const description = 'Learn how Northline & Co. uses information you provide when you contact us.';
+
 		return {
 
 			layout: 'layouts/Page.11ty.js',
-			permalink: '/privacy-policy/',
 			title: 'Privacy Policy',
-			description: 'Learn how Northline & Co. uses information you provide when you contact us.',
+			permalink: '/privacy-policy/',
+			description,
 
-			sections: {
-
-				Hero: {
-					heading: 'Privacy Policy',
-					description: 'Learn how Northline & Co. uses information you provide when you contact us.',
-				},
+			Hero: {
+				heading: 'Privacy Policy',
+				description,
+				showCallsToAction: false,
 			},
 		};
 	}
 
 	render( data ) {
-		return data.functions.printFile( 'md/PrivacyPolicy.md', data );
+		return data.functions.printFile( 'md/PrivacyPolicy.md' );
 	}
 }

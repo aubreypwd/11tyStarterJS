@@ -2,9 +2,49 @@ import { defineLocalBusiness, defineWebPage } from '@unhead/schema-org';
 
 export default class Base {
 
+	// Global defaults load before components (using 0.x numbering).
+	static styles = {
+		0.1: 'css/layouts/Base/colors.css',
+		0.2: 'css/layouts/Base/breakpoints.css',
+		0.3: 'css/layouts/Base/responsive.css',
+		0.4: 'css/layouts/Base/fonts.css',
+		0.5: 'css/layouts/Base/prismdiff.css',
+		0.6: 'css/layouts/Base.css',
+		0.7: 'css/layouts/Base/forms.css',
+		0.8: 'css/layouts/Base/smoothscrolling.css',
+		0.9: 'css/layouts/Base/a11y.css',
+	};
+
+	static scripts = {
+		// 20: 'node_modules/@zachleat/heading-anchors/heading-anchors.js', // Enable if a layout uses the <heading-anchors> custom element.
+	};
+
 	data() {
 		return {
 			eleventyComputed: {
+
+				title( data ) {
+
+					let title = data.title?.trim() || 'Unknown title';
+
+					if ( data.tag ) {
+
+						// Tag page.
+						title = `Posts tagged “${ data.tag }”`;
+					} else if ( data.pagination?.pageNumber > 0 ) {
+
+						// Blog page e.g. page 2, 3, etc.
+						title += ` – Page ${ data.pagination.pageNumber + 1 }`;
+					}
+
+					// Always add the standard convention to the title..
+					return `${ title } ${ data.settings.titleSeparator } ${ data.schema.localBusiness.name }`;
+				},
+
+				description( data ) {
+					return data.description || data.schema.localBusiness.description;
+				},
+
 				pageSchema( data ) {
 
 					const schema = {
@@ -43,48 +83,32 @@ export default class Base {
 		};
 	}
 
-	// Negative priorities load global defaults before components.
-	static styles = {
-		'-8': 'css/layouts/Base/colors.css',
-		'-7': 'css/layouts/Base/breakpoints.css',
-		'-6': 'css/layouts/Base/responsive.css',
-		'-5': 'css/layouts/Base/fonts.css',
-		'-4': 'css/layouts/Base.css',
-		'-3': 'css/layouts/Base/forms.css',
-		'-2': 'css/layouts/Base/smoothscrolling.css',
-		'-1': 'css/layouts/Base/a11y.css',
-	};
-
-	static scripts = {
-		20: 'node_modules/@zachleat/heading-anchors/heading-anchors.js',
-	};
-
-	async render( data ) {
+	render( data ) {
 
 		return /* html */ `
 			<!doctype html>
 
-			<html lang="${ data.functions.escHtml( data.metadata.language ) }">
+			<html lang="${ data.metadata.language }">
 				<head>
-					<title>${ data.functions.escHtml( data.title || data.schema?.localBusiness?.name ) }</title>
+					<title>${ data.functions.escHtml( data.title ) }</title>
 
 					<!-- Meta -->
 					<meta charset="utf-8">
 					<meta name="viewport" content="width=device-width, initial-scale=1.0">
-					<meta name="description" content="${ data.functions.escHtml( data.description || data.schema.localBusiness.description ) }">
-					${ data.robots ? /* html */ `<meta name="robots" content="${ data.functions.escHtml( data.robots ) }">` : '' }
-					<link rel="canonical" href="${ data.functions.escHtml( new URL( data.page.url, data.metadata.url ).href ) }">
+					<meta name="description" content="${ data.functions.escHtml( data.description ) }">
+					${ data.robots ? /* html */ `<meta name="robots" content="${ data.robots }">` : '' }
+					<link rel="canonical" href="${ new URL( data.page.url, data.metadata.url ).href }">
 
 					<!-- Open Graph -->
-					<meta property="og:title" content="${ data.functions.escHtml( data.title || data.schema.localBusiness.name ) }">
-					<meta property="og:description" content="${ data.functions.escHtml( data.description || data.schema.localBusiness.description ) }">
-					<meta property="og:type" content="${ data.page?.inputPath?.includes( '/blog' ) ? 'article' : 'website' }">
+					<meta property="og:title" content="${ data.functions.escHtml( data.title ) }">
+					<meta property="og:description" content="${ data.functions.escHtml( data.description ) }">
+					<meta property="og:type" content="${ data.layoutSchema?.Article ? 'article' : 'website' }">
 					<meta property="og:site_name" content="${ data.functions.escHtml( data.schema.localBusiness.name ) }">
-					<meta property="og:url" content="${ data.functions.escHtml( new URL( data.page.url, data.metadata.url ).href ) }">
+					<meta property="og:url" content="${ new URL( data.page.url, data.metadata.url ).href }">
 
 					<!--
 						Enable after adding /img/social.webp. Update dimensions and descriptions to match the image.
-						<meta property="og:image" content="${ data.functions.escHtml( new URL( '/img/social.webp', data.metadata.url ).href ) }">
+						<meta property="og:image" content="${ new URL( '/img/social.webp', data.metadata.url ).href }">
 						<meta property="og:image:width" content="1200">
 						<meta property="og:image:height" content="630">
 						<meta property="og:image:type" content="image/webp">
@@ -93,12 +117,12 @@ export default class Base {
 
 					<!-- Twitter -->
 					<meta name="twitter:card" content="summary_large_image">
-					<meta name="twitter:title" content="${ data.functions.escHtml( data.title || data.schema.localBusiness.name ) }">
-					<meta name="twitter:description" content="${ data.functions.escHtml( data.description || data.schema.localBusiness.description ) }">
+					<meta name="twitter:title" content="${ data.functions.escHtml( data.title ) }">
+					<meta name="twitter:description" content="${ data.functions.escHtml( data.description ) }">
 
 					<!--
 						Enable with the Open Graph image tags above.
-						<meta name="twitter:image" content="${ data.functions.escHtml( new URL( '/img/social.webp', data.metadata.url ).href ) }">
+						<meta name="twitter:image" content="${ new URL( '/img/social.webp', data.metadata.url ).href }">
 						<meta name="twitter:image:alt" content="Northline &amp; Co. Primary Business Category in Example City, EX.">
 					-->
 
@@ -107,13 +131,13 @@ export default class Base {
 					<link rel="icon" type="image/svg+xml" href="/favicon.svg">
 					<link rel="shortcut icon" href="/favicon.ico">
 					<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-					<meta name="apple-mobile-web-app-title" content="Northline & Co.">
+					<meta name="apple-mobile-web-app-title" content="${ data.functions.escHtml( data.schema.localBusiness.name ) }">
 					<link rel="manifest" href="/site.webmanifest">
 
 					<link rel="alternate" href="/feed/feed.xml" type="application/atom+xml" title="${ data.functions.escHtml( data.schema.localBusiness.name ) }">
 
 					<!-- Styles -->
-					${ await data.functions.renderStyles( data ) }
+					<style>${ data.enqueue.styles }</style>
 					<style>${ this.getBundle( 'css' ) }</style>
 
 					${ data.partials.Schema.render( data ) }
@@ -124,20 +148,22 @@ export default class Base {
 					<a href="#main" id="skip-link" class="SkipLink VisuallyHidden Button">Skip to main content</a>
 
 					<!-- Header -->
-					${ data.partials.Header.render( data, data.sections?.Header ?? {} ) }
+					${ data.partials.Header.render( data, data.Header ?? {} ) }
 
 					<main id="main" class="Site__main">
 						${ data.content }
 					</main>
 
 					<!-- Footer -->
-					${ data.partials.Footer.render( data, data.sections?.Footer ?? {} ) }
+					${ data.partials.Footer.render( data, data.Footer ?? {} ) }
 
 					<!-- Scripts -->
-					${ await data.functions.renderScripts( data ) }
+					<script type="module">
+						${ data.enqueue.scripts }
+					</script>
 					<script type="module" src="${ this.getBundleFileUrl( 'js' ) }"></script>
-			</body>
-		</html>
+				</body>
+			</html>
 		`.trimStart(); // Trim the start so we get <doctype> right away.
 	}
 }

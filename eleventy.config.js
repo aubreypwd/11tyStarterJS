@@ -12,10 +12,15 @@ import postcssCustomMedia from 'postcss-custom-media';
 import { PurgeCSS } from 'purgecss';
 import metadata from './_data/metadata.js';
 import schema from './_data/schema.js';
+import { getPartials } from './_includes/utils/partials.js';
 
 export default function ( eleventyConfig ) {
 
 	const business = schema.localBusiness;
+
+	// Load partials once so enqueue.js can reuse their style and script registrations.
+	eleventyConfig.addGlobalData( 'partials', getPartials );
+	eleventyConfig.addWatchTarget( '_includes/partials/' );
 
 	// Validate drafts before filtering them. Even the string "false" is truthy.
 	eleventyConfig.addPreprocessor( 'drafts', '*', ( data ) => {
@@ -51,90 +56,14 @@ export default function ( eleventyConfig ) {
 
 	eleventyConfig.addBundle( 'js', {
 		toFileDirectory: 'dist',
-		transforms: [
-			async function ( content ) {
-
-				if ( 'string' !== typeof content ) {
-					return content;
-				}
-
-				return ( await esbuildTransform( content, {
-					format: 'esm',
-					minify: true,
-					target: 'es2022',
-				} ) ).code;
-			},
-		],
 		bundleHtmlContentFromSelector: 'script',
+		transforms: [ minifyScript ],
 	} );
 
-	// Process the final bundle so custom media definitions are shared across component styles.
-	eleventyConfig.addPlugin( ( config ) => {
-		config.addTransform( 'process-inline-css', async function ( content ) {
-
-			if (
-				'string' !== typeof this.page?.outputPath ||
-				false === this.page.outputPath.endsWith( '.html' ) ||
-				'string' !== typeof content
-			) {
-				return content;
-			}
-
-			const stylePattern = /<style>([\s\S]*?)<\/style>/;
-			const styleMatch = stylePattern.exec( content );
-
-			if ( null === styleMatch ) {
-				return content;
-			}
-
-			const postCSSResult = await postcss( [ postcssCustomMedia() ] ).process( styleMatch[ 1 ], {
-				from: 'eleventy-inline.css',
-			} );
-
-			const purgeCSSResults = await new PurgeCSS().purge( {
-				content: [
-					{
-						extension: 'html',
-						raw: content.replace( /<style[\s\S]*?<\/style>/g, '' ),
-					},
-				],
-				css: [
-					{
-						raw: postCSSResult.css,
-					},
-				],
-				variables: false,
-				safelist: {
-					// Keep pseudo-state and runtime selectors missing from page markup.
-					standard: [ /^:/, 'Header--mobile-active', 'Header--navigation-ready' ],
-				},
-			} );
-
-			if (
-				0 === purgeCSSResults.length ||
-				'string' !== typeof purgeCSSResults[ 0 ].css
-			) {
-				return content;
-			}
-
-			const minifiedCSS = await esbuildTransform( purgeCSSResults[ 0 ].css, {
-				loader: 'css',
-				minify: true,
-			} );
-
-			return content.replace(
-				stylePattern,
-				`<style>${ minifiedCSS.code }</style>`
-			);
-		} );
-	} );
-
-	// Official plugins.
 	eleventyConfig.addPlugin( pluginSyntaxHighlight, { preAttributes: { tabindex: 0 } } );
 	eleventyConfig.addPlugin( HtmlBasePlugin );
 	eleventyConfig.addPlugin( InputPathToUrlTransformPlugin );
 
-	// Feed plugin.
 	eleventyConfig.addPlugin( feedPlugin, {
 		type: 'atom',
 		outputPath: '/feed/feed.xml',
@@ -153,28 +82,69 @@ export default function ( eleventyConfig ) {
 	} );
 	eleventyConfig.addPlugin( IdAttributePlugin );
 
-	// Minify completed pages after other plugins have transformed their HTML.
+	// Run after Eleventy has collected bundles and assigned heading IDs.
 	eleventyConfig.addPlugin( ( config ) => {
-		config.addTransform( 'minify-html', function ( content ) {
-
-			if (
-				'string' !== typeof this.page?.outputPath ||
-				false === this.page.outputPath.endsWith( '.html' ) ||
-				'string' !== typeof content
-			) {
-				return content;
-			}
-
-			return minifyHtml( content, {
-				collapseWhitespace: true,
-				minifyCSS: false,
-				minifyJS: false,
-				processScripts: [ 'application/ld+json' ],
-				removeComments: true,
-				useShortDoctype: true,
-			} );
-		} );
+		config.addTransform( 'finish-html', finishPage );
 	} );
+}
+
+async function minifyScript( content ) {
+
+	const result = await esbuildTransform( content, {
+		format: 'esm',
+		minify: true,
+		target: 'es2022',
+	} );
+
+	return result.code;
+}
+
+async function finishPage( content ) {
+
+	if ( 'string' !== typeof content || ! this.page?.outputPath?.endsWith( '.html' ) ) {
+		return content;
+	}
+
+	// Base emits one combined stylesheet, so component rules can share custom media.
+	const style = content.match( /<style>([\s\S]*?)<\/style>/ );
+
+	if ( style ) {
+		const css = await prepareStyles( style[ 1 ], content.replace( style[ 0 ], '' ) );
+		content = content.replace( style[ 0 ], () => `<style>${ css }</style>` );
+	}
+
+	return minifyHtml( content, {
+		collapseWhitespace: true,
+		minifyCSS: false,
+		minifyJS: false,
+		processScripts: [ 'application/ld+json' ],
+		removeComments: true,
+		useShortDoctype: true,
+	} );
+}
+
+async function prepareStyles( css, html ) {
+
+	const expanded = await postcss( [ postcssCustomMedia() ] ).process( css, {
+		from: 'eleventy-inline.css',
+	} );
+
+	const [ used ] = await new PurgeCSS().purge( {
+		content: [ { extension: 'html', raw: html } ],
+		css: [ { raw: expanded.css } ],
+		variables: false,
+		safelist: {
+			// The browser adds these states after the page loads.
+			standard: [ /^:/, 'Header--mobile-active', 'Header--navigation-ready' ],
+		},
+	} );
+
+	const result = await esbuildTransform( used.css, {
+		loader: 'css',
+		minify: true,
+	} );
+
+	return result.code;
 }
 
 export const config = {

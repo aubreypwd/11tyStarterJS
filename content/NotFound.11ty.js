@@ -1,21 +1,23 @@
 export default class NotFound {
 
 	data() {
+
+		const description = 'This page could not be found. Return to Northline & Co. homepage to explore services or contact Alex Morgan.';
+
 		return {
 
 			layout: 'layouts/Page.11ty.js',
+			title: 'Page not found',
 			permalink: '404.html',
 			eleventyExcludeFromCollections: true,
 
-			title: 'Page not found',
-			description: 'This page could not be found. Return to Northline & Co. homepage to explore services or contact Alex Morgan.',
+			description,
 			robots: 'noindex, follow',
 
-			sections: {
-
-				Hero: {
-					description: 'This page could not be found. Return to Northline & Co. homepage to explore services or contact Alex Morgan.',
-				},
+			Hero: {
+				heading: 'Page not found',
+				description,
+				showCallsToAction: false,
 			},
 		};
 	}

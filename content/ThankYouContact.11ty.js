@@ -4,33 +4,31 @@ export default class ThankYouContact {
 		return {
 
 			layout: 'layouts/Page.11ty.js',
-			permalink: '/thank-you-for-contacting-us/',
 			title: 'Thank You',
+			permalink: '/thank-you-for-contacting-us/',
 			description: 'Thanks for contacting Northline & Co. Alex will be in touch shortly to hear what you’d like to discuss and answer your questions.',
 			robots: 'noindex, nofollow',
 
-			sections: {
+			Header: {
+				showPrimaryCTA: false,
+			},
 
-				Header: {
-					showPrimaryCTA: false,
-				},
+			Hero: {
+				heading: 'Thank You',
+				subheading: 'Alex will be in touch shortly.',
+				showCallsToAction: false,
+			},
 
-				Hero: {
-					subheading: 'Alex will be in touch shortly.',
-					description: false,
-				},
+			Contact: {
+				render: false,
+			},
 
-				Contact: {
-					render: false,
-				},
+			Testimonials: {
+				render: false,
+			},
 
-				Testimonials: {
-					render: false,
-				},
-
-				PageContent: {
-					contentVariation: 'thank-you',
-				},
+			PageContent: {
+				contentVariation: 'thank-you',
 			},
 		};
 	}

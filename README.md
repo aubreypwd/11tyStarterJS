@@ -34,7 +34,7 @@ The normal build runs output cleanup through npm's prebuild lifecycle. The alter
 | `/404.html` | [NotFound.11ty.js](content/NotFound.11ty.js) |
 | `/sitemap.xml` | [Sitemap.xml.11ty.js](content/Sitemap.xml.11ty.js) |
 
-The homepage and category pages share `layouts/Category.11ty.js`: each renders Hero, the TrustBar, a category content section with service rows, About, Testimonials, Contact, and ServiceAreas, with shared Header and Footer. The `Page` layout also places the TrustBar after Hero when Hero is enabled. The homepage rows link to the three category pages; category-page rows show individual services. There is one contact form and one contact confirmation page. The confirmation and 404 pages retain robots directives; the sitemap includes pages with a published URL unless their robots metadata contains `noindex`.
+Home places Services after About and Testimonials. Category places Services before them. Both layouts and Page put TrustBar immediately after an enabled Hero. The homepage rows link to the three category pages; category-page rows show individual services. There is one contact form and one contact confirmation page. The confirmation and 404 pages retain robots directives; the sitemap includes pages with a published URL unless their robots metadata contains `noindex`.
 
 The published routes and passthrough assets are listed above. Rendered browser appearance and live reload across every watch target have not been exhaustively checked.
 
@@ -42,40 +42,49 @@ The published routes and passthrough assets are listed above. Rendered browser a
 
 | Location | Responsibility |
 | --- | --- |
-| `content/` | Page templates, sitemap, and blog posts. |
-| `_includes/layouts/` | Base document, Category composition, Page content, Post layout, and a scaffold. |
-| `_includes/partials/sections/` | Header, Footer, Hero, TrustBar, About, Testimonials, Contact, and ServiceAreas. |
+| `content/` | Pages, sitemap, and blog posts. |
+| `_includes/layouts/` | Base document, Home and Category compositions, Page content, Blog and Post layouts. |
+| `_includes/partials/sections/` | Header, Footer, Hero, Services, TrustBar, About, Testimonials, Contact, and ServiceAreas. |
 | `_includes/partials/components/` | Section wrappers, content rendering, links, buttons, branding placeholders, navigation, address, hours, schema, eyebrows, and post lists. |
 | `_includes/utils/UnheadSchema.11ty.js` | JSON-LD graph rendering. |
-| `_data/` | Business data, metadata, settings, testimonials, events, helpers, and the partial registry. |
+| `_data/` | Business data, metadata, settings, testimonials, events, helpers, and the style and script queue. |
 | `css/layouts/` | Layout styles; Base's supporting styles are grouped under `css/layouts/Base/`. |
 | `css/partials/` and `js/partials/` | Assets grouped by the section or component that owns them. |
-| `md/` | Markdown read by its owning page template. |
+| `md/` | Markdown read by its owning page. |
 | `static/` | Files copied to the output root, including images and the web manifest. |
 | `_site/` | Generated output, recreated by the normal full build. |
 
-The partial registry discovers nested class templates and exposes unique filename-based keys through `data.partials`.
+The [partial registry](_includes/utils/partials.js) makes components and sections available through `data.partials` by filename. Layouts are special partials that Eleventy renders directly. The enqueue function reads their asset registrations without adding them to `data.partials`.
 
-Page-specific section settings live under `sections`, keyed by the exact section slot name that the layout renders. Nested objects let a page override one option without restating the section's other settings. A page can tune a section header or skip a section like this:
+Declare `static styles` and `static scripts` on the partial or layout that owns the files. Each numeric key sets the loading priority for one path relative to the project root. Lower numbers load first. See [Header](_includes/partials/sections/Header.11ty.js) for both kinds of asset and [Base](_includes/layouts/Base.11ty.js) for global defaults.
+
+[The enqueue function](_data/enqueue.js) reads each distinct path once per build, even when multiple classes register it. The lowest priority wins. Equal priorities follow path order within partials, then layouts. Base passes `data.enqueue.styles` and `data.enqueue.scripts` to Eleventy’s bundle plugin, and PurgeCSS filters styles for each page.
+
+Edit shared navigation in [NavigationLinks.11ty.js](_includes/partials/components/NavigationLinks.11ty.js). Footer adds its legal links through `additionalLinks`, using each label as the key and its destination as the value.
+
+Set `title` in page data. Base’s `eleventyComputed.title` adds the configured separator and business name. This also applies to blog headings, post links, and feed entries. A missing or blank title becomes “Unknown title”. Set `Hero.heading` independently for the visible H1.
+
+Place options at the top level of page data under the partial’s class name. For example, a Page can use these settings.
 
 ```js
-sections: {
-	Testimonials: {
-		sectionHeader: {
-			heading: 'What Customers Say',
-		},
-	},
-	Contact: {
-		render: false,
-	},
+title: 'Privacy Policy',
+Hero: {
+	heading: 'How we use your information',
+},
+Contact: {
+	render: false,
 },
 ```
 
-The layout keeps responsibility for which sections exist and their order; a missing section entry uses that section's defaults. The root `description` stays the SEO meta description, while visible Hero copy belongs under `sections.Hero`. `Category.layoutVariation` selects the home or category composition; `sections.Hero.headingLayout` describes the Hero's heading structure. Repeatable components receive options at each render call from their owning section, so each instance stays independently configurable.
+Home and Page use the `default` Hero with a large H1. Category selects `lab` (Local Area Blueprint), which displays the H1 as an eyebrow and `Hero.headline` as a prominent paragraph. A page can set `Hero.variation` explicitly. Direct calls to Hero accept the same options.
+
+Only `Hero.heading` is required for the default variation. LAB also requires `Hero.headline`. Set `Hero.showLocation` or `Hero.showOwnerIntroduction` to true to include them. Supply `Hero.subheading` and `Hero.description` only when needed. Calls to action appear unless `Hero.showCallsToAction` is false.
+
+Home and Category pass `Services` to the shared [Services partial](_includes/partials/sections/Services.11ty.js). Edit `Services.sectionHeader` and `Services.items` on each page.
 
 Partials use a consistent `render( data, options )` call when they need caller options; partials without options use `render( data )`. Put rendered child HTML in the named `content` option. The Section wrapper uses it for its child markup, while Content uses its own `content`, `renderMarkdown`, `contentVariation`, and optional `aside` settings.
 
-Layouts receive child output through `data.content`. Shared file, Markdown, escaping, date, element, and asset-registry helpers live in [_data/functions.js](_data/functions.js). The title separator lives in [_data/settings.js](_data/settings.js).
+Layouts receive child output through `data.content`. Shared file, Markdown, escaping, date, and element helpers live in [_data/functions.js](_data/functions.js). The title separator lives in [_data/settings.js](_data/settings.js).
 
 ## Current visual direction
 
@@ -108,13 +117,11 @@ No analytics script or client identifier is included. Paste your Umami script in
 
 ## Blog
 
-Add a Markdown file under `content/blog/` with a title, date, description and optional tags. The shared folder data assigns the Post layout and posts collection. Use `draft: true` for local previews only. The index lists three posts per page, newest first. Individual posts link to their chronological neighbors. The Blog layout passes rendered HTML to Content without processing Markdown twice.
+Add a Markdown file under `content/blog/` with a title, date, description and optional tags. The shared folder data assigns the Post layout and posts collection. Use `draft: true` for local previews only. The Blog layout supplies the default title. Only the blog index paginates posts, ten per page, newest first. Base includes the page number after the first page and uses the tag name for tag archives. Tag archives use compact lists. Individual posts link to their chronological neighbors. The Blog layout passes rendered HTML to Content without processing Markdown twice.
 
 ## Retained, disabled features
 
-The partial showcase, page scaffold, and generic class templates remain unpublished.
-
-These are retained starting points, not active site features. Re-enable their routes, collections, and asset registrations together when a project needs them. `css/Starter.css` remains inactive legacy CSS.
+The partial showcase remains unpublished. `css/Starter.css` remains inactive legacy CSS.
 
 ## Adapting the starter
 

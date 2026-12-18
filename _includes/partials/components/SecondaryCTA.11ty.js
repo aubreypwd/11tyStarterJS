@@ -1,31 +1,20 @@
 export default class SecondaryCTA {
+
 	render( data, options = {} ) {
 
-		options = {
-			analyticsLocation: 'Unknown',
-			className: '',
+		const phone = data.functions.formatPhone( data.schema.localBusiness.telephone );
 
-			...options,
-		};
-
-		const phoneFormatted = data.functions.formatPhone( data.schema.localBusiness.telephone );
-
-		return /* html */ `
-			${ data.partials.Link.render(
-				data,
-				{
-					content: phoneFormatted,
-					attributes: {
-						href: `tel:${ data.schema.localBusiness.telephone }`,
-						title: `Call ${ phoneFormatted }`,
-						class: `SecondaryCTA Button Button--alt ${ options.className }`,
-					},
-					umami: {
-						event: data.events.callButton,
-						location: options.analyticsLocation,
-					},
-				},
-			) }
-		`;
+		return data.partials.Link.render( data, {
+			content: phone,
+			attributes: {
+				href: `tel:${ data.schema.localBusiness.telephone }`,
+				title: `Call ${ phone }`,
+				class: `SecondaryCTA Button Button--alt ${ options.className ?? '' }`.trim(),
+			},
+			umami: {
+				event: data.events.callButton,
+				location: options.analyticsLocation ?? 'Unknown',
+			},
+		} );
 	}
 }

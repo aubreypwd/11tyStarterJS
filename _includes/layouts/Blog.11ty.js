@@ -7,6 +7,7 @@ export default class Blog {
 	data() {
 		return {
 			layout: 'layouts/Base.11ty.js',
+			title: 'Blog',
 		};
 	}
 

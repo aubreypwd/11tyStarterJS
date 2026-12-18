@@ -57,7 +57,7 @@
 		min-width: calc(25% - var(--space-4));
 		width: calc(25% - var(--space-4));
 
-		&.Footer__column-0 {
+		&.Footer__column--brand {
 			justify-content: center;
 
 			.Footer__column-content {
@@ -65,7 +65,7 @@
 			}
 		}
 
-		&.Footer__column-2 {
+		&.Footer__column--hours {
 			min-width: 233px;
 		}
 	}
@@ -203,14 +203,14 @@
 		.Footer__column {
 			width: 100%;
 
-			&.Footer__column-2 {
+			&.Footer__column--hours {
 				min-width: 0;
 			}
 		}
 	}
 
 	@media(--mobile) {
-		.Footer__column-0 {
+		.Footer__column--brand {
 			margin-top: var(--space-5);
 		}
 	}

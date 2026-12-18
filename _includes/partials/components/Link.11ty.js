@@ -2,35 +2,26 @@ export default class Link {
 
 	render( data, options = {} ) {
 
-		options = {
-			attributes: {},
-			...options,
-		};
+		const attributes = { ...options.attributes };
 
-		// Mark the current page for screen readers. Queries and fragments point to more specific destinations.
+		// Only an exact page link is current. Section and query links have different destinations.
 		if (
-			'string' === typeof options.attributes.href
-				&& options.attributes.href.startsWith( '/' )
-				&& false === /[?#]/.test( options.attributes.href )
-				&& options.attributes.href === data.page?.url
+			'string' === typeof attributes.href
+				&& attributes.href.startsWith( '/' )
+				&& false === /[?#]/.test( attributes.href )
+				&& attributes.href === data.page?.url
 		) {
-
-			options.attributes = {
-				...options.attributes,
-				'aria-current': 'page',
-			};
+			attributes[ 'aria-current' ] = 'page';
 		}
 
-		if ( options.hasOwnProperty( 'umami' ) ) {
-
-			// Set default event.
-			options.umami.event = options.umami.event || 'Link';
+		if ( options.umami && ! options.umami.event ) {
+			options = { ...options, umami: { ...options.umami, event: 'Link' } };
 		}
 
 		return data.functions.createElement(
 			'a',
 			options.content,
-			options.attributes,
+			attributes,
 			options,
 		);
 	}

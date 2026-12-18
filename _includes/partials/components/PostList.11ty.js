@@ -17,9 +17,7 @@ export default class PostList {
 				<li class="PostList__item">
 					<a class="PostList__link" href="${ data.functions.escHtml( post.url ) }">${ data.functions.escHtml( post.data.title ) }</a>
 
-					<time datetime="${ data.functions.dateToFormat( post.date, 'yyyy-LL-dd' ) }">
-						${ data.functions.dateToFormat( post.date, 'LLLL d, yyyy' ) }
-					</time>
+					${ data.partials.PostDate.render( data, { date: post.date } ) }
 				</li>
 			`;
 		}

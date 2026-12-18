@@ -34,6 +34,6 @@ These checks remain to be run after source changes, subject to the repository's 
 
 ## Optional retained features
 
-The partial showcase and page scaffold are intentionally unpublished. Keep them available for future work.
+The partial showcase remains unpublished.
 
 Membership, its second form/thank-you flow, Products navigation, the About signature, building directions, quote decorations, custom fonts, rounded styling, and shadows were deliberately removed. Do not restore them as pending tasks.

@@ -46,6 +46,8 @@
 - Group page compositions under `_includes/partials/sections/` and reusable or technical pieces under `_includes/partials/components/`. Header and Footer are sections; Schema is a component.
 - Mirror partial ownership under `css/partials/` and `js/partials/`. Group layout-loaded styles under `css/layouts/` and layout-loaded scripts under `js/layouts/`; keep package assets in `node_modules`.
 - Keep the partial registry recursive with keys derived from unique class filenames.
+- Keep shared render methods or partials for repeated markup such as form fields. Define each field once and keep its label, ID, and required state in sync. Prefer one place to change a pattern even when inline HTML takes fewer lines.
+- Register CSS and JavaScript in the owning partial or layout using `static styles` and `static scripts`. Use numeric priorities and project-relative paths. Keep `_data/enqueue.js` independent of specific filenames and read each asset once per build.
 - Render partials with data and an optional options object. Preserve existing defaults and caller overrides.
 - Header and Footer default to rendering. Base passes their page-level options.
 - Section receives HTML through options.content. Content renders options.content as Markdown unless renderMarkdown is false.
@@ -54,7 +56,6 @@
 - Put template-owned Markdown under root `md/`, read it in the owning page through `data.functions.printFile()`, and pass layout children through `data.content`. Blog posts remain Markdown in `content/blog/`.
 - Keep FAQ arrays shared between visible questions/answers and Base's computed FAQ schema.
 - Put local images under `static/img/` and icons directly under `static/`. Serve these files unchanged.
-- Keep generic scaffold templates free of site-specific assets and content.
 
 ## Template Style
 
@@ -62,6 +63,7 @@
 - Use PascalCase filenames for class-based `*.11ty.js` files so the filename matches the exported class name. Keep any output extension such as `.xml` in the filename when the template needs it.
 - Keep templates readable and template-first: when possible, have `render()` directly return the HTML template literal.
 - Use `data()` in `*.11ty.js` files for template data such as `layout`, `permalink`, and section settings.
+- Follow existing page data names through the layouts. Avoid aliases and wrapper objects for the same values. Use `eleventyComputed` for shared derived data. Base computes `title` directly. Layouts supply plain defaults. Keep pagination on the listing page so individual posts never paginate their own collection.
 - Put repeated formatting, tag, and markdown helpers in `_data/functions.js` only when this project actually uses them.
 - Before adding a helper, check for a real current call site or an immediate near-term need in this project.
 - Do not add more helpers from other projects without a current need. Preserve the helpers already ported with the reference implementation unless their removal is part of the requested work.
@@ -171,5 +173,5 @@
 - Keep the complete Open Graph and Twitter image tags commented in Base until `static/img/social.webp` exists. Update the dimensions, type, and alternatives for the actual image before enabling them. Do not delete this metadata scaffolding.
 - Business schema retains logo/portrait placeholders and owner/founder relationships. Keep optional geographic configuration available for a real business location rather than copying the reference client's coordinates.
 - Keep the HTML comment in Base for pasting an Umami script. There is no separate analytics loader or website-ID setting. Retain optional event attributes on shared links/buttons, and use `eleventy:ignore` on a future external analytics script.
-- Publish the blog, tags and Atom feed. Preserve drafts for local previews. Keep the partial showcase, PageTemplate and generic scaffolds unpublished.
+- Publish the blog with ten full posts per page, compact tag archives and the Atom feed. Preserve drafts for local previews. Keep the partial showcase unpublished.
 - `static/` contains the manifest and public assets; generated output belongs in `_site/`. Do not edit `_site/` as a substitute for changing source.

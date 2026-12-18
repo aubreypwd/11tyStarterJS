@@ -5,78 +5,73 @@ export default class SecondaryCategoryB {
 
 			permalink: '/secondary-category-b/',
 			layout: 'layouts/Category.11ty.js',
+			title: 'Secondary Category B in Example City, EX',
 			description: 'Find one-to-one guidance and ongoing project support through Secondary Category B at Northline & Co.',
 
-			Category: {
-				name: 'Secondary Category B',
+			Hero: {
+				showLocation: true,
+				showOwnerIntroduction: true,
+				heading: 'Secondary Category B',
+				headline: 'Keep Useful Support Within Reach',
+				subheading: 'A second look when your project needs one',
+				description: 'You may only need help with one decision. Northline & Co. offers support options that let you pick up the conversation where you left it.',
 			},
 
-			sections: {
-
-				Hero: {
-					headline: 'Keep Useful Support Within Reach',
-					subheading: 'A second look when your project needs one',
-					description: 'You may only need help with one decision. Northline & Co. offers support options that let you pick up the conversation where you left it.',
+			Services: {
+				sectionHeader: {
+					eyebrow: 'Secondary Category B',
+					heading: 'Advice You Can Return To',
+					description: 'Secondary Category B offers ongoing project support. You can bring a question from an existing project, ask for a second look at your notes, or prepare for the next phase. You keep a written summary after each session, so advice does not depend on remembering every detail of the conversation.',
+					eyebrowTag: 'h2',
+					headingTag: 'span',
 				},
+				items: [
+					{
+						image: 'https://placehold.co/800x600/c4d9f1/102b49?text=Service+Image',
+						alt: '',
+						reverse: true,
+						heading: 'One-to-One Guidance',
+						content: `Start with the decision in front of you. You can bring a draft, a question, or a choice you have been putting off.
 
-				Services: {
-					sectionName: 'Category__section',
-					sectionHeader: {
-						sectionName: 'Category',
-						eyebrow: 'Secondary Category B',
-						heading: 'Advice You Can Return To',
-						description: 'Secondary Category B offers ongoing project support. You can bring a question from an existing project, ask for a second look at your notes, or prepare for the next phase. You keep a written summary after each session, so advice does not depend on remembering every detail of the conversation.',
-						eyebrowTag: 'h2',
-						headingTag: 'span',
+							Your session ends with a written next step and any information you still need to gather.`,
 					},
-					items: [
-						{
-							image: 'https://placehold.co/800x600/c4d9f1/102b49?text=Service+Image',
-							alt: '',
-							reverse: true,
-							heading: 'One-to-One Guidance',
-							content: `Start with the decision in front of you. You can bring a draft, a question, or a choice you have been putting off.
+					{
+						image: 'https://placehold.co/800x600/c4d9f1/102b49?text=Service+Image',
+						alt: '',
+						reverse: false,
+						heading: 'Independent Review',
+						content: `A fresh reading can help you find assumptions that have become easy to miss. This review checks your plan against your stated priorities.
 
-								Your session ends with a written next step and any information you still need to gather.`,
-						},
-						{
-							image: 'https://placehold.co/800x600/c4d9f1/102b49?text=Service+Image',
-							alt: '',
-							reverse: false,
-							heading: 'Independent Review',
-							content: `A fresh reading can help you find assumptions that have become easy to miss. This review checks your plan against your stated priorities.
+							You receive a short list of questions and suggested revisions to consider before proceeding.`,
+					},
+					{
+						image: 'https://placehold.co/800x600/c4d9f1/102b49?text=Service+Image',
+						alt: '',
+						reverse: true,
+						heading: 'Ongoing Support',
+						content: `Keep one place for questions that come up as your project develops. Example support sessions can be scheduled around agreed review points.
 
-								You receive a short list of questions and suggested revisions to consider before proceeding.`,
-						},
-						{
-							image: 'https://placehold.co/800x600/c4d9f1/102b49?text=Service+Image',
-							alt: '',
-							reverse: true,
-							heading: 'Ongoing Support',
-							content: `Keep one place for questions that come up as your project develops. Example support sessions can be scheduled around agreed review points.
+							The notes carry forward, so each conversation starts with what changed rather than repeating the entire project history.`,
+					},
+					{
+						image: 'https://placehold.co/800x600/c4d9f1/102b49?text=Service+Image',
+						alt: '',
+						reverse: false,
+						heading: 'Project Records',
+						content: `Your decisions, scope, and open items belong together. This service organizes them into a set of records you can use later.
 
-								The notes carry forward, so each conversation starts with what changed rather than repeating the entire project history.`,
-						},
-						{
-							image: 'https://placehold.co/800x600/c4d9f1/102b49?text=Service+Image',
-							alt: '',
-							reverse: false,
-							heading: 'Project Records',
-							content: `Your decisions, scope, and open items belong together. This service organizes them into a set of records you can use later.
+							A simple handover explains what each document covers and which version to refer to.`,
+					},
+					{
+						image: 'https://placehold.co/800x600/c4d9f1/102b49?text=Service+Image',
+						alt: '',
+						reverse: true,
+						heading: 'Next-Step Planning',
+						content: `When one phase ends, you can decide what deserves attention next. You review the remaining work against your current priorities and budget.
 
-								A simple handover explains what each document covers and which version to refer to.`,
-						},
-						{
-							image: 'https://placehold.co/800x600/c4d9f1/102b49?text=Service+Image',
-							alt: '',
-							reverse: true,
-							heading: 'Next-Step Planning',
-							content: `When one phase ends, you can decide what deserves attention next. You review the remaining work against your current priorities and budget.
-
-								The plan makes room to pause, reduce the scope, or schedule a further stage.`,
-						},
-					],
-				},
+							The plan makes room to pause, reduce the scope, or schedule a further stage.`,
+					},
+				],
 			},
 		};
 	}

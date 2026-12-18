@@ -13,11 +13,6 @@ export default class TagPages {
 			permalink( data ) {
 				return `/tags/${ this.slugify( data.tag ) }/`;
 			},
-			eleventyComputed: {
-				title( data ) {
-					return `Posts tagged “${ data.tag }”`;
-				},
-			},
 		};
 	}
 

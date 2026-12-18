@@ -1,7 +1,3 @@
-:root {
-	--eleventy-code-padding: 1.25em;
-}
-
 html {
 
 	*,
@@ -154,61 +150,6 @@ pre:not([class*="language-"]) {
 }
 code {
 	word-break: break-all;
-}
-
-/* Diff syntax */
-pre[class*="language-diff-"] {
-
-	padding-left: var(--eleventy-code-padding);
-	padding-right: var(--eleventy-code-padding);
-}
-.token.deleted {
-
-	background-color: hsl(0, 51%, 37%);
-	color: inherit;
-}
-.token.inserted {
-
-	background-color: hsl(126, 31%, 39%);
-	color: inherit;
-}
-
-/* Make the + and - characters unselectable for copy/paste */
-.token.prefix.unchanged,
-.token.prefix.inserted,
-.token.prefix.deleted {
-
-	align-items: center;
-	display: inline-flex;
-	flex-wrap: nowrap;
-	justify-content: center;
-
-	padding-bottom: 2px;
-	padding-top: 2px;
-
-	-webkit-user-select: none;
-	user-select: none;
-}
-.token.prefix.inserted,
-.token.prefix.deleted {
-
-	width: var(--eleventy-code-padding);
-
-	background-color: rgba(0, 0, 0, 0.2);
-}
-
-/* Optional: full-width background color */
-.token.inserted:not(.prefix),
-.token.deleted:not(.prefix) {
-
-	display: block;
-
-	text-decoration: none;
-
-	color: inherit;
-
-	margin-left: calc(-1 * var(--eleventy-code-padding));
-	margin-right: calc(-1 * var(--eleventy-code-padding));
 }
 
 main > section {

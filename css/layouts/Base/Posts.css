@@ -11,6 +11,17 @@
 		color: var(--color-ink);
 	}
 
+	.Blog__post {
+
+		display: flex;
+		flex-direction: column;
+		gap: var(--space-3);
+
+		border-top: 1px solid var(--color-steel);
+
+		padding-block: var(--space-5);
+	}
+
 	/* Allow wide code examples in Markdown to scroll independently. */
 	pre {
 		overflow-x: auto;

@@ -68,13 +68,11 @@ export default class BusinessHours {
 
 	formatBusinessHour( time ) {
 
-		// Keep schema times independent of the build machine's timezone.
+		// Opening hours are local clock times, independent of the build machine’s timezone.
 		return new Intl.DateTimeFormat( 'en-US', {
 			hour: 'numeric',
 			minute: '2-digit',
 			timeZone: 'UTC',
-		} ).format(
-			new Date( Date.UTC( 1970, 0, 1, Number( time.slice( 0, 2 ) ), Number( time.slice( 3, 5 ) ) ) )
-		);
+		} ).format( new Date( `1970-01-01T${ time }Z` ) );
 	}
 }

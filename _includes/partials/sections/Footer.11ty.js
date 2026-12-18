@@ -38,7 +38,7 @@ export default class Footer {
 
 		return /* html */ `
 
-			<div class="Footer__column Footer__column-1">
+			<div class="Footer__column">
 
 				<span class="Footer__column-heading">Contact</span>
 
@@ -47,7 +47,7 @@ export default class Footer {
 				</div>
 			</div>
 
-			<div class="Footer__column Footer__column-3">
+			<div class="Footer__column">
 
 				<span class="Footer__column-heading">Explore</span>
 
@@ -56,36 +56,16 @@ export default class Footer {
 						${ data.partials.NavigationLinks.render( data, {
 							analyticsLocation: 'Footer',
 							itemClassName: 'Footer__column-links-link',
-							additionalLinks: [
-								{
-									content: 'Privacy Policy',
-									attributes: {
-										href: '/privacy-policy/',
-									},
-									umami: {
-										event: data.events.navigation,
-										location: 'Footer',
-										context: 'Privacy Policy',
-									},
-								},
-								{
-									content: 'Terms of Service',
-									attributes: {
-										href: '/terms-of-service/',
-									},
-									umami: {
-										event: data.events.navigation,
-										location: 'Footer',
-										context: 'Terms of Service',
-									},
-								}
-							]
+							additionalLinks: {
+								'Privacy Policy': '/privacy-policy/',
+								'Terms of Service': '/terms-of-service/',
+							},
 						} ) }
 					</ul>
 				</div>
 			</div>
 
-			<div class="Footer__column Footer__column-2">
+			<div class="Footer__column Footer__column--hours">
 
 				<span class="Footer__column-heading">Hours</span>
 
@@ -94,7 +74,7 @@ export default class Footer {
 				</div>
 			</div>
 
-			<div class="Footer__column Footer__column-0">
+			<div class="Footer__column Footer__column--brand">
 				<div class="Footer__column-content">
 
 					<div class="Footer__column-mark">

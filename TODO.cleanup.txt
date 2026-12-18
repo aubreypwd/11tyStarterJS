@@ -6,5 +6,5 @@ Cleanup TODO
     Forms.css → forms.css
     Posts.css → posts.css
     SmoothScrolling.css → smoothscrolling.css
-[ ] We forgot PrismDiff.css which isn't associated with a partial
-[ ] The blog should actually show blog posts on a page as you scroll down it shows blog posts and after 10 you get a next/previous etc
+[x] Consolidate Prism diff styles in css/layouts/Base/prismdiff.css.
+[x] Show full blog posts, ten per page, with previous and next links.

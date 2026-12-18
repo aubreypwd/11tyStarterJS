@@ -10,11 +10,10 @@ export default class Tags {
 
 	render( data ) {
 
-		let markup = '';
-
-		for ( const tag of data.functions.filterTagList( Object.keys( data.collections ) ).sort() ) {
-			markup += /* html */ `<li><a href="/tags/${ this.slugify( tag ) }/">${ data.functions.escHtml( tag ) }</a></li>`;
-		}
+		const markup = data.partials.TagLinks.render( data, {
+			tags: data.functions.filterTagList( Object.keys( data.collections ) ).sort(),
+			slugify: this.slugify,
+		} );
 
 		if ( '' === markup ) {
 			return /* html */ `<p>No tags yet.</p>`;

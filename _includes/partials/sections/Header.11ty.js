@@ -1,11 +1,11 @@
 export default class Header {
 
-	static styles = {
-		10: 'css/partials/sections/Header.css',
-	};
-
 	static scripts = {
 		10: 'js/partials/sections/Header.js',
+	};
+
+	static styles = {
+		10: 'css/partials/sections/Header.css',
 	};
 
 	render( data, options = {} ) {

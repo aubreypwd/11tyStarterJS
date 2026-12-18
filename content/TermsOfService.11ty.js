@@ -1,24 +1,25 @@
 export default class TermsOfService {
 
 	data() {
+
+		const description = 'Read the terms for using the Northline & Co. website and sending a project inquiry.';
+
 		return {
 
 			layout: 'layouts/Page.11ty.js',
-			permalink: '/terms-of-service/',
 			title: 'Terms of Service',
-			description: 'Read the terms for using the Northline & Co. website and sending a project inquiry.',
+			permalink: '/terms-of-service/',
+			description,
 
-			sections: {
-
-				Hero: {
-					heading: 'Terms of Service',
-					description: 'Read the terms for using the Northline & Co. website and sending a project inquiry.',
-				},
+			Hero: {
+				heading: 'Terms of Service',
+				description,
+				showCallsToAction: false,
 			},
 		};
 	}
 
 	render( data ) {
-		return data.functions.printFile( 'md/TermsOfService.md', data );
+		return data.functions.printFile( 'md/TermsOfService.md' );
 	}
 }

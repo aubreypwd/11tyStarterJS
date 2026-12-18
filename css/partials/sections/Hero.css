@@ -21,7 +21,7 @@
 
 		padding: var(--space-5);
 
-		&.Hero__content--single-heading {
+		&.Hero__content--default {
 
 			.Hero__title {
 

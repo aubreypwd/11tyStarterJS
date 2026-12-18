@@ -6,24 +6,18 @@ export default class Button {
 
 	render( data, options = {} ) {
 
-		options = {
-			attributes: {},
-			...options,
-		};
+		// Callers can reuse their original attributes across multiple buttons.
+		const attributes = { ...options.attributes };
+		attributes.class = `Button ${ attributes.class ?? '' }`.trim();
 
-		if ( options.hasOwnProperty( 'umami' ) ) {
-
-			// Set default event.
-			options.umami.event = options.umami.event || 'Button';
+		if ( options.umami && ! options.umami.event ) {
+			options = { ...options, umami: { ...options.umami, event: 'Button' } };
 		}
-
-		// Always add the Button class.
-		options.attributes.class = `Button ${ options.attributes.class ?? '' }`;
 
 		return data.functions.createElement(
 			'button',
 			options.content,
-			options.attributes,
+			attributes,
 			options,
 		);
 	}

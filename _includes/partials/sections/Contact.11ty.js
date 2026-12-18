@@ -109,8 +109,6 @@ export default class Contact {
 
 	renderContactForm( data, options ) {
 
-		// Normal contact form.
-
 		return /* html */ `
 
 			${ data.partials.SectionHeader.render( data, {
@@ -128,52 +126,37 @@ export default class Contact {
 				<div class="Contact__form-area">
 
 					${ this.renderInputGroup( data, {
-						prefix: 'Contact__form',
-						attributes: {
-							name: 'Name',
-							autocomplete: 'name',
-							required: 'required',
-						},
+						name: 'Name',
+						autocomplete: 'name',
+						required: true,
 					} ) }
 
 					${ this.renderInputGroup( data, {
-						prefix: 'Contact__form',
-						attributes: {
-							name: 'Email',
-							autocomplete: 'email',
-							required: 'required',
-							type: 'email',
-						},
+						name: 'Email',
+						type: 'email',
+						autocomplete: 'email',
+						required: true,
 					} ) }
 				</div>
 
 				<div class="Contact__form-area">
-
 					${ this.renderInputGroup( data, {
-						prefix: 'Contact__form',
-						attributes: {
-							name: 'Phone',
-							type: 'tel',
-							autocomplete: 'tel',
-							required: 'required',
-						},
+						name: 'Phone',
+						type: 'tel',
+						autocomplete: 'tel',
+						required: true,
 					} ) }
 				</div>
 
 				<div class="Contact__form-area">
-
 					${ this.renderInputGroup( data, {
-						prefix: 'Contact__form',
+						name: 'Message',
 						type: 'textarea',
-						attributes: {
-							name: 'Message',
-							required: 'required',
-						},
+						required: true,
 					} ) }
 				</div>
 
 				<div class="Contact__form-area">
-
 					${ data.partials.Button.render( data, {
 						content: 'Send to Alex',
 						attributes: {
@@ -190,57 +173,38 @@ export default class Contact {
 		`;
 	}
 
-	renderInputGroup( data, options = {} ) {
+	renderInputGroup( data, field ) {
 
-		if ( 'undefined' === typeof options.prefix ) {
-			throw new TypeError( 'options.prefix must be set.' );
+		if ( ! field.name?.trim() ) {
+			throw new TypeError( 'A contact field needs a name.' );
 		}
 
-		return /* html */ `
+		const id = field.id ?? data.functions.escStringToDashes( `Contact__form-${ field.name }` );
 
-			<label class="Contact__form-group" for="${ data.functions.escStringToDashes( `${ options.prefix }-${ options.attributes?.name || 'Unknown' }` ) }">
-				<span class="Contact__form-group-title">${ options.attributes?.name || 'Unknown' } ${ this.renderRequired( options ) }</span>
-				<span class="Contact__form-group-input">
-					${ this.renderInput( data, options ) }
-				</span>
+		return /* html */ `
+			<label class="Contact__form-group" for="${ data.functions.escHtml( id ) }">
+				<span class="Contact__form-group-title">${ data.functions.escHtml( field.name ) }${ true === field.required ? ' (Required)' : '' }</span>
+				${ this.renderInput( data, field, id ) }
 			</label>
 		`;
 	}
 
-	renderRequired( options ) {
+	renderInput( data, field, id ) {
 
-		if ( 'required' !== ( options.attributes?.required || false ) ) {
-			return ``;
+		const attributes = { id, ...field };
+
+		if ( true === field.required ) {
+			attributes.required = '';
+		} else {
+			delete attributes.required;
 		}
 
-		return /* html */ `<span class="Contact__form-group-title-required">(Required)</span>`;
-	}
+		if ( 'textarea' === field.type ) {
+			delete attributes.type;
 
-	renderInput( data, options ) {
-
-		options.attributes = {
-			autocomplete: 'on',
-			id: data.functions.escStringToDashes( `${ options.prefix }-${ options.attributes?.name ?? 'Unknown' }` ),
-			class: `${ options.prefix }-${ options.attributes?.type ?? 'input' }`,
-			...( options.attributes ?? {} ),
-		};
-
-		if ( 'textarea' === ( options.type || '' ) ) {
-
-			return data.functions.createElement(
-				'textarea',
-				'',
-				options.attributes,
-				options,
-			);
+			return data.functions.createElement( 'textarea', '', attributes );
 		}
 
-		// Default
-		return data.functions.createElement(
-			'input',
-			'',
-			options.attributes,
-			options,
-		);
+		return data.functions.createElement( 'input', '', attributes );
 	}
 }

@@ -32,29 +32,19 @@ export default class Post {
 
 			<ul class="PostMetadata">
 				<li>
-					<time datetime="${ data.functions.dateToFormat( data.page.date, 'yyyy-LL-dd' ) }">
-						${ data.functions.dateToFormat( data.page.date, 'LLLL dd, yyyy' ) }
-					</time>
+					${ data.partials.PostDate.render( data, { date: data.page.date, format: 'LLLL dd, yyyy' } ) }
 				</li>
 
-				${ this.renderTagsList( data, data.functions.filterTagList( data.tags || [] ) ) }
+				${ data.partials.TagLinks.render( data, {
+					tags: data.functions.filterTagList( data.tags || [] ),
+					slugify: this.slugify,
+				} ) }
 			</ul>
 
 			${ data.content }
 
 			${ this.renderPreviousNextLinks( data ) }
 		`;
-	}
-
-	renderTagsList( data, tags ) {
-
-		let markup = '';
-
-		for ( const tag of tags ) {
-			markup += /* html */ `<li><a href="/tags/${ this.slugify( tag ) }/">${ data.functions.escHtml( tag ) }</a></li>`;
-		}
-
-		return markup;
 	}
 
 	renderPreviousNextLinks( data ) {
