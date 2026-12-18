@@ -66,9 +66,11 @@ Set `title` in page data. Base’s `eleventyComputed.title` adds the configured 
 
 ### Writing pages
 
-Pages and posts in `content/` extend [mdContent](_includes/global/mdContent.js). Set `mdContent` in `data()` to a Markdown file under `md/`, without front matter. For example, [ThankYouContact.11ty.js](content/ThankYouContact.11ty.js) sets `mdContent: 'md/ThankYouContact.md'`. Omit it for a page built entirely from sections.
+Pages with external Markdown extend [mdContent](_includes/global/mdContent.js). Pass the Markdown path as `mdContent` to `super.data( data )` so the class can read the file. We usually put configuration in JavaScript and editable copy in Markdown. Other page fields can come from either file. Pages composed entirely of sections can use a plain class.
 
-`mdContent` passes the file and page data to Eleventy’s RenderPlugin. Override `render( data )` for custom output. In an async override, use `await super.render( data )` to include the Markdown body.
+[ThankYouContact.md](md/ThankYouContact.md) holds the title, description, Hero copy and body. [ThankYouContact.11ty.js](content/ThankYouContact.11ty.js) controls the URL, indexing and which sections appear. Indent YAML with spaces. Eleventy’s merge combines nested fields such as `Hero.heading` and `Hero.showCallsToAction`. JavaScript wins for overlapping text and boolean settings. Arrays combine, so keep each list in one file.
+
+`mdContent` passes the body without front matter and the merged page data to Eleventy’s RenderPlugin. Override `render( data )` for custom output. In an async override, use `await super.render( data )` to include the Markdown body.
 
 Eleventy registers each named default class exported by a JavaScript file under `_includes/global/` on `globalThis` before loading pages. Use a unique class name matching the filename. Pages can extend the class without an import.
 
@@ -125,7 +127,7 @@ No analytics script or client identifier is included. Paste your Umami script in
 
 ## Blog
 
-Add a class in `content/blog/` and put its prose in `md/blog/`. See [FirstPost.11ty.js](content/blog/FirstPost.11ty.js) and [FirstPost.md](md/blog/FirstPost.md). Set the permalink, Markdown path, title, date, description, and optional tags in `data()`. The [folder data](content/blog/blog.11tydata.js) supplies the Post layout and posts collection. Use `draft: true` for local previews.
+Add a class in `content/blog/` and put its prose in `md/blog/`. See [FirstPost.11ty.js](content/blog/FirstPost.11ty.js) and [FirstPost.md](md/blog/FirstPost.md). Put the title and description in Markdown front matter. Set the permalink, Markdown path, date and optional tags in JavaScript. The [folder data](content/blog/blog.11tydata.js) supplies the Post layout and posts collection. Use `draft: true` for local previews.
 
 [Blog.11ty.js](content/Blog.11ty.js) displays five full posts per page, newest first. Eleventy calls `pagination.before` to prepare the main blog and each category. Each item it returns represents one page with its own previous and next links. Categories and posts share `/blog/`, so choose distinct slugs. The Atom feed includes every published post and is discoverable through the alternate link in Base.
 

@@ -1,3 +1,8 @@
+---
+title: 'A weekly update in three lines'
+description: 'Put the decision you need at the top of the update.'
+---
+
 Put the decision you need at the top of the update.
 
 1. Please choose the shelf finish by Thursday.

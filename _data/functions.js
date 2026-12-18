@@ -1,3 +1,4 @@
+import { Merge } from '@11ty/eleventy-utils';
 import { DateTime } from 'luxon';
 import markdownIt from 'markdown-it';
 import markdownItAnchor from 'markdown-it-anchor';
@@ -17,6 +18,10 @@ const markdownLibrary = markdownIt( {
 const templateDocument = new JSDOM().window.document;
 
 export default {
+
+	deepMerge( ...objects ) {
+		return Merge( {}, ...objects );
+	},
 
 	dateToFormat( date, format ) {
 		return DateTime.fromJSDate( date, { zone: 'utc' } ).toFormat(

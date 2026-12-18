@@ -1,13 +1,11 @@
 export default class ThankYouContact extends mdContent {
 
 	data() {
-		return {
+		return super.data( {
 
 			layout: 'layouts/Page.11ty.js',
-			title: 'Thank You',
 			permalink: '/thank-you-for-contacting-us/',
 			mdContent: 'md/ThankYouContact.md',
-			description: 'Thanks for contacting Northline & Co. Alex will be in touch shortly to hear what you’d like to discuss and answer your questions.',
 			robots: 'noindex, nofollow',
 
 			Header: {
@@ -15,8 +13,6 @@ export default class ThankYouContact extends mdContent {
 			},
 
 			Hero: {
-				heading: 'Thank You',
-				subheading: 'Alex will be in touch shortly.',
 				showCallsToAction: false,
 			},
 
@@ -31,6 +27,6 @@ export default class ThankYouContact extends mdContent {
 			PageContent: {
 				contentVariation: 'thank-you',
 			},
-		};
+		} );
 	}
 }

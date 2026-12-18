@@ -1,3 +1,12 @@
+---
+title: 'Privacy Policy'
+description: 'Learn how Northline & Co. uses information you provide when you contact us.'
+
+Hero:
+  heading: 'Privacy Policy'
+  description: 'Learn how Northline & Co. uses information you provide when you contact us.'
+---
+
 ## Contact information
 
 When you send an inquiry, the form asks for your name, email address, phone number, and message. Northline & Co. uses those details to respond to your questions. Please leave payment information out of your message.

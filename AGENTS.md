@@ -52,7 +52,8 @@
 - Section receives HTML through options.content. Content renders options.content as Markdown unless renderMarkdown is false.
 - Section requires a non-empty name. Supply meaningful names/content when calling SectionHeader, while preserving its current reference-derived defaults and validation. Use descriptive variation names with `default`, never numbered variations.
 - Use the Section wrapper for shared full-width sections and their centered, capped content shell. Put spacing in the owning section or component stylesheet; Section has no generic container or spacing variation API. Only add modifiers for actual variations.
-- Pages and posts in `content/` extend `mdContent`. Set `mdContent` to the optional Markdown path under `md/`. Override render only for custom output. Preserve Nunjucks expressions and partials. Leave `data.content` for Eleventy’s rendered HTML.
+- Only classes loading external Markdown extend `mdContent`. Pass the file path as `mdContent` to `super.data( data )`. Preserve Nunjucks expressions, partials and Eleventy’s rendered `data.content`.
+- By default, keep configuration in JavaScript and editable copy in Markdown. Either file can supply page data when useful. Respect the developer’s choice. Nested objects merge, JavaScript wins for matching scalar fields, and arrays concatenate. Prefer defining each list in one file.
 - Put shared global classes under `_includes/global/` as named default exports matching their filenames. Eleventy registers them by class name before loading pages.
 - Keep FAQ arrays shared between visible questions/answers and Base's computed FAQ schema.
 - Put local images under `static/img/` and icons directly under `static/`. Serve these files unchanged.
@@ -72,7 +73,7 @@
 - When a requested conversion makes support code obsolete, remove that support code within the conversion's scope. Do not prune intentionally retained examples, helpers, or asset-dependent scaffolding merely because they are currently disabled.
 - When converting a Nunjucks file to `*.11ty.js`, remove the old file and any support code that becomes unused.
 - Use `*.11tydata.js` for shared folder-level post metadata such as tags and layout when several posts share it.
-- Put post classes in `content/blog/` and their Markdown bodies in `md/blog/` without front matter. The folder data supplies the Post layout and posts collection.
+- Put post classes in `content/blog/` and their Markdown bodies in `md/blog/` with YAML front matter. The folder data supplies the Post layout and posts collection.
 - When `data.functions.markdown` renders fenced code blocks, wire markdown-it to the syntaxhighlight plugin’s Markdown highlighter so ` ```lang ` fences become Prism HTML automatically.
 - In `*.11ty.js` layouts, add CSS and JS with literal `<style>` and `<script>` blocks in the returned HTML so the bundle plugin can collect them, and emit the collected output with `this.getBundle()` or `this.getBundleFileUrl()`.
 - Use the existing `Schema.11ty.js` component and `UnheadSchema.11ty.js` utility for JSON-LD output.
