@@ -9,18 +9,14 @@
 	.BusinessHours__row {
 
 		display: flex;
-	flex-direction: row;
-	flex-wrap: wrap;
-	gap: var(--space-2);
+		flex-direction: row;
+		flex-wrap: wrap;
+		gap: var(--space-2);
 	}
 
 	.BusinessHours__day {
 
 		min-width: 78px;
-
-		font-weight: 700;
-
-		color: var(--color-ink);
 	}
 
 	.BusinessHours__value {

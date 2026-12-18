@@ -1,7 +1,5 @@
 .Contact {
 
-	color: var(--color-navy);
-
 	padding: var(--space-6);
 
 	.Section__content {
@@ -21,15 +19,13 @@
 	}
 
 	.SectionHeader__heading:not(.Eyebrow) {
-
 		text-align: left;
-
-		color: var(--color-navy);
 	}
 
 	.Contact__right {
 
-		.SectionHeader__heading {
+		.SectionHeader__heading,
+		.Contact__right-heading {
 			text-align: left;
 		}
 	}
@@ -40,8 +36,6 @@
 		gap: var(--space-2);
 
 		.Button {
-
-			align-items: center;
 			flex-grow: 1;
 			justify-content: center;
 		}
@@ -67,10 +61,6 @@
 		gap: var(--space-1);
 	}
 
-	.Contact__right-info-heading {
-		font-weight: 600;
-	}
-
 	.Contact__right-info-address {
 
 		gap: var(--space-4);
@@ -92,18 +82,7 @@
 
 	.Contact__right-info-hours {
 		.Contact__right-info-block {
-
-			background-color: var(--color-sky);
-
-			border-radius: 0;
-
 			padding: var(--space-3);
-		}
-	}
-
-	.Contact__right {
-		.Contact__right-heading {
-			text-align: left;
 		}
 	}
 
@@ -125,35 +104,12 @@
 
 		width: 100%;
 
-		.Contact__form-group-title {
-
-			font-size: var(--type--2);
-			font-weight: bold;
-			letter-spacing: 1px;
-			text-transform: uppercase;
-		}
-
-		/* Native controls share the form group's border treatment. */
-		input:not([type="button"]):not([type="submit"]):not([type="reset"]):not([type="image"]):not([type="hidden"]),
-		textarea,
-		select {
-			border: 1px solid var(--color-sky);
-		}
-
 		textarea {
 			min-height: 150px;
 		}
 	}
 
-	/* Breakpoints below preserve the form's column changes and its narrow info layout. */
-	@media(max-width: 1391px) {
-		.Contact__left {
-			.Contact__left-heading {
-				font-size: var(--type-3);
-			}
-		}
-	}
-
+	/* Keep the information columns and form usable as the section narrows. */
 	@media(max-width: 1322px) {
 
 		.Contact__right-info {
@@ -205,20 +161,6 @@
 			width: calc(50% - var(--space-4) / 2);
 		}
 
-		.Contact__right {
-			.Contact__right-heading {
-
-				font-size: var(--type-0);
-				font-weight: bold;
-			}
-		}
-
-		.Contact__left {
-			.Contact__left-heading {
-				font-size: var(--type-3);
-			}
-		}
-
 		.Contact__form {
 			gap: var(--space-3);
 		}
@@ -236,18 +178,9 @@
 	}
 
 	@media(--mobile) {
-		.Contact__right {
-			.Contact__right-heading {
-				text-align: center;
-			}
-		}
-
-		.Contact__left {
-			.Contact__left-heading {
-
-				font-size: var(--type-2);
-				text-align: center;
-			}
+		.Contact__right-heading,
+		.Contact__left-heading {
+			text-align: center;
 		}
 	}
 }

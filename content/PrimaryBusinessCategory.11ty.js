@@ -27,7 +27,7 @@ export default class PrimaryBusinessCategory {
 				},
 				items: [
 					{
-						image: 'https://placehold.co/800x600/c4d9f1/102b49?text=Service+Image',
+						image: 'https://placehold.co/800x600?text=Service+Image',
 						alt: '',
 						reverse: true,
 						heading: 'Discovery Session',
@@ -38,7 +38,7 @@ export default class PrimaryBusinessCategory {
 						`,
 					},
 					{
-						image: 'https://placehold.co/800x600/c4d9f1/102b49?text=Service+Image',
+						image: 'https://placehold.co/800x600?text=Service+Image',
 						alt: '',
 						reverse: false,
 						heading: 'Project Planning',
@@ -49,7 +49,7 @@ export default class PrimaryBusinessCategory {
 						`,
 					},
 					{
-						image: 'https://placehold.co/800x600/c4d9f1/102b49?text=Service+Image',
+						image: 'https://placehold.co/800x600?text=Service+Image',
 						alt: '',
 						reverse: true,
 						heading: 'Coordinated Delivery',
@@ -60,7 +60,7 @@ export default class PrimaryBusinessCategory {
 						`,
 					},
 					{
-						image: 'https://placehold.co/800x600/c4d9f1/102b49?text=Service+Image',
+						image: 'https://placehold.co/800x600?text=Service+Image',
 						alt: '',
 						reverse: false,
 						heading: 'Project Review',

@@ -1,7 +1,5 @@
 .Content {
 
-	background-color: var(--color-ice);
-
 	.Content__container-content {
 
 		max-width: 1200px;
@@ -16,54 +14,6 @@
 		display: flex;
 		flex-direction: column;
 		gap: var(--space-3);
-
-		font-size: var(--type-0);
-		line-height: 1.5;
-
-		color: var(--color-slate);
-
-		a {
-			text-decoration-color: var(--color-steel);
-		}
-
-		b,
-		a:not(.Button) {
-			color: var(--color-ink);
-		}
-
-		h2:not(.Eyebrow),
-		h3 {
-
-			font-family: var(--font-SansSerif);
-			font-weight: 400;
-			letter-spacing: 1px;
-
-			color: var(--color-ink);
-		}
-
-		h2:not(.Eyebrow) {
-
-			font-size: var(--type-3);
-			line-height: 1.25;
-		}
-
-		h3 {
-
-			font-size: var(--type-2);
-			line-height: 1.2;
-		}
-
-		h4,
-		h5 {
-
-			font-family: var(--font-SansSerif);
-			font-size: var(--type-0);
-			font-weight: 600;
-			letter-spacing: 1px;
-			text-transform: uppercase;
-
-			color: var(--color-orange);
-		}
 
 		> h2:not(:first-child),
 		> h3:not(:first-child) {
@@ -82,14 +32,6 @@
 
 		blockquote {
 
-			font-family: var(--font-SansSerif);
-			font-size: var(--type-2);
-			font-weight: 500;
-
-			color: var(--color-muted);
-
-			border-left: 2px solid var(--color-slate);
-
 			margin: var(--space-3) 0 var(--space-3) var(--space-2);
 			padding-left: var(--space-4);
 		}
@@ -100,14 +42,6 @@
 		.Content__container-content {
 
 			gap: var(--space-6);
-
-			h2:not(.Eyebrow) {
-
-				font-size: var(--type-3);
-				line-height: 1.25;
-
-				color: var(--color-orange);
-			}
 
 			> .Content__apply {
 				gap: var(--space-6);
@@ -120,7 +54,6 @@
 		.Content__container-content {
 
 			align-items: center;
-
 			text-align: center;
 		}
 
@@ -156,38 +89,12 @@
 			> details {
 
 				gap: var(--space-2);
-
-				background-color: var(--color-ice);
-
-				border: 1px solid var(--color-sky);
-				border-radius: 0;
-
 				padding: var(--space-2);
-
-				> .Content__aside-faq-question {
-
-					font-family: var(--font-SansSerif);
-					font-size: var(--type--1);
-					font-weight: 600;
-					letter-spacing: 1px;
-					line-height: 1.25;
-					text-transform: uppercase;
-
-					color: var(--color-orange);
-				}
-
-				> dd {
-
-					font-size: calc(var(--type--1) * 1.05);
-					line-height: 1.25;
-
-					color: var(--color-ink);
-				}
 			}
 		}
 	}
 
-	/* Range-specific changes stay together so each variation can be read with its responsive behavior. */
+	/* Keep the content shell and aside layout usable at narrower widths. */
 	@media(--lowres) {
 		.Content__container-content {
 			margin: var(--space-3) auto;
@@ -197,14 +104,6 @@
 	@media(--tablet) {
 		.Content__container-content {
 			margin: var(--space-4) auto;
-		}
-
-		&.Content--variation-category {
-			.Content__container-content h2:not(.Eyebrow) {
-
-				font-size: var(--type-2);
-				line-height: 1.2;
-			}
 		}
 
 		&.Content--has-aside {
@@ -239,14 +138,7 @@
 
 				align-items: center;
 				gap: var(--space-5);
-
 				text-align: center;
-
-				h2:not(.Eyebrow) {
-
-					font-size: var(--type-2);
-					line-height: 1.2;
-				}
 
 				> .Content__apply {
 					gap: var(--space-5);

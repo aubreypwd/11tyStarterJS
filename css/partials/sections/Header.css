@@ -4,18 +4,7 @@
 	top: 0;
 	z-index: 10;
 
-	background: var(--color-ice);
-
-	border-bottom: 1px solid var(--color-sky);
-
 	padding: var(--space-4);
-
-	a:focus-visible,
-	button:focus-visible {
-
-		outline: 2px solid var(--color-navy);
-		outline-offset: 2px;
-	}
 
 	.Section__content {
 
@@ -72,20 +61,6 @@
 		padding: 0;
 	}
 
-	.Header__item {
-		font-size: var(--type--1);
-	}
-
-	.Header__link {
-
-		text-decoration: none;
-		text-transform: uppercase;
-
-		&:hover {
-			border-bottom: 1.5px solid var(--color-orange);
-		}
-	}
-
 	.Header__buttons {
 
 		display: flex;
@@ -94,17 +69,8 @@
 	}
 
 	@media(--highres) {
-
 		.Header__navigation-list {
 			justify-content: flex-end;
-		}
-
-		.Header__item {
-			font-weight: 500;
-		}
-
-		.Header__link {
-			color: var(--color-ink);
 		}
 	}
 
@@ -128,14 +94,6 @@
 			justify-content: flex-start;
 		}
 
-		.Header__item {
-			font-weight: bold;
-		}
-
-		.Header__link {
-			color: var(--color-orange);
-		}
-
 		.Header__buttons {
 
 			position: absolute;
@@ -143,12 +101,6 @@
 			top: 50%;
 
 			transform: translateY(-50%);
-		}
-	}
-
-	@media(min-width: 1024px) and (max-width: 1313px) {
-		.Header__item {
-			font-size: calc(var(--type--2) * 1.1);
 		}
 	}
 
@@ -190,10 +142,6 @@
 			padding: var(--space-5);
 		}
 
-		.Header__item {
-			font-size: var(--type-0);
-		}
-
 		.Header__item:first-child {
 			display: flex;
 		}
@@ -220,8 +168,6 @@
 
 		&:not(.Header--navigation-ready) {
 
-			position: static;
-
 			.Header__logo-menu .Header__mobile-trigger {
 				display: none;
 			}
@@ -242,6 +188,13 @@
 				flex-wrap: wrap;
 
 				transform: none;
+
+				.Button {
+
+					justify-content: center;
+
+					width: 100%;
+				}
 			}
 		}
 
@@ -266,20 +219,11 @@
 			}
 
 			.Header__logo-menu {
-
-				border-bottom: 2px solid var(--color-slate);
-
 				padding-bottom: var(--space-3);
 			}
 
 			.Header__navigation-list {
 				flex-direction: column;
-			}
-
-			.Header__item {
-
-				font-size: var(--type-4);
-				font-weight: 300;
 			}
 
 			.Header__buttons {
@@ -291,13 +235,6 @@
 				flex-direction: column;
 
 				transform: none;
-
-				.Button {
-
-					justify-content: center;
-
-					width: 100%;
-				}
 			}
 		}
 	}

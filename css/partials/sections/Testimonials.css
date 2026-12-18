@@ -1,8 +1,5 @@
 .Testimonials {
 
-	background-color: var(--color-ink);
-	color: var(--color-ice);
-
 	padding: var(--space-1) var(--space-5);
 
 	.Section__content {
@@ -12,21 +9,9 @@
 		padding: var(--space-6) var(--space-5);
 	}
 
-	.Testimonials__sample-note {
-		text-align: center;
-	}
-
+	.Testimonials__sample-note,
 	.Testimonials__header {
 		text-align: center;
-	}
-
-	.Testimonials__heading {
-
-		font-size: var(--type-5);
-		letter-spacing: 1px;
-		line-height: 1.2;
-
-		color: var(--color-ice);
 	}
 
 	.Testimonials__actions {
@@ -53,23 +38,8 @@
 		max-width: 300px;
 		min-width: 254px;
 
-		background-color: var(--color-ice);
-		color: var(--color-ink);
-
-		border-radius: 0;
-
 		margin: 0;
 		padding: var(--space-4);
-
-		transition: filter 1s ease-in-out;
-
-		&:hover {
-			filter: brightness(110%);
-		}
-	}
-
-	.Testimonials__quote {
-		font-size: var(--type-0);
 	}
 
 	.Testimonials__figure {
@@ -80,24 +50,7 @@
 	}
 
 	.Testimonials__caption {
-
-		justify-self: flex-end;
-
-		color: var(--color-orange);
-
 		margin-top: auto;
-	}
-
-	.Testimonials__name {
-
-		font-weight: 700;
-		text-decoration: none;
-
-		color: var(--color-orange);
-
-		&:hover {
-			text-decoration: underline;
-		}
 	}
 
 	.Testimonials__rating {
@@ -110,18 +63,11 @@
 
 		height: 24px;
 		width: 24px;
-
-		fill: var(--color-orange);
 	}
 
 	@media(--lowres) {
-
 		.Testimonials__item {
 			max-width: none;
-		}
-
-		.Testimonials__quote {
-			font-size: var(--type--1);
 		}
 	}
 

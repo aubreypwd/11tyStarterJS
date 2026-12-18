@@ -23,7 +23,7 @@ export default class About {
 					<div class="About__photo-container">
 						${ data.partials.Image.render( data, {
 							class: 'About__photo-image',
-							src: 'https://placehold.co/600x600/173d69/f5f9ff?text=Team+Portrait',
+							src: 'https://placehold.co/600x600?text=Team+Portrait',
 							alt: 'Team portrait placeholder',
 							width: 600,
 							height: 600,

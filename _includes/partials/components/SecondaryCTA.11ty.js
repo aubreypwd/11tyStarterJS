@@ -9,7 +9,7 @@ export default class SecondaryCTA {
 			attributes: {
 				href: `tel:${ data.schema.localBusiness.telephone }`,
 				title: `Call ${ phone }`,
-				class: `SecondaryCTA Button Button--alt ${ options.className ?? '' }`.trim(),
+				class: `SecondaryCTA Button ${ options.className ?? '' }`.trim(),
 			},
 			umami: {
 				event: data.events.callButton,

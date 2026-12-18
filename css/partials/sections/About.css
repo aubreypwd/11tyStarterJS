@@ -1,7 +1,5 @@
 .About {
 
-	background-color: var(--color-ice);
-
 	padding: var(--space-6);
 
 	.Section__content {
@@ -48,13 +46,6 @@
 		gap: var(--space-3);
 	}
 
-	.About__eyebrow {
-
-		text-align: left;
-
-		color: var(--color-orange);
-	}
-
 	.About__info-heading {
 		text-align: left;
 	}
@@ -64,21 +55,6 @@
 		align-content: center;
 		flex-direction: column;
 		gap: var(--space-3);
-
-		font-size: var(--type-0);
-		line-height: 1.2;
-	}
-
-	@media(--highres) {
-		.About__info-heading {
-			font-size: var(--type-3);
-		}
-	}
-
-	@media(--lowres), (--tablet) {
-		.About__info-heading {
-			font-size: var(--type-2);
-		}
 	}
 
 	@media(--tablet), (--mobile) {

@@ -17,15 +17,10 @@
 
 		overflow: hidden;
 
-		border: 0;
-		border-radius: 0;
-
 		.ServiceAreas__map {
 
 			height: 100%;
 			width: 100%;
-
-			transition: filter 0.15s ease-in-out;
 		}
 
 	}
@@ -39,20 +34,6 @@
 		gap: var(--space-4);
 
 		text-align: left;
-	}
-
-	.ServiceAreas__eyebrow {
-		color: var(--color-orange);
-	}
-
-	.ServiceAreas__content-heading {
-		font-size: var(--type-3);
-	}
-
-	.ServiceAreas__content-info {
-
-		font-size: var(--type-0);
-		line-height: 1.2;
 	}
 
 	.ServiceAreas__areas {
@@ -77,12 +58,6 @@
 
 		max-width: 329px;
 		width: 50%;
-
-		font-size: calc(var(--type--1) * 1.1);
-		font-weight: 700;
-		text-transform: uppercase;
-
-		color: var(--color-navy);
 
 		padding: var(--space-1) var(--space-1) var(--space-1) 0;
 	}
@@ -111,36 +86,12 @@
 		}
 	}
 
-	@media(--tablet), (--mobile) {
-		.ServiceAreas__google-map .ServiceAreas__map {
-
-			filter: none;
-			transition: none;
-		}
-	}
-
-	@media(--lowres), (--highres) {
-		.ServiceAreas__google-map:hover .ServiceAreas__map,
-		.ServiceAreas__google-map:focus-within .ServiceAreas__map {
-			filter: none;
-		}
-	}
-
 	@media(max-width: 584px) {
 		.ServiceAreas__areas-area {
 
 			max-width: 100%;
 			min-width: 0;
 			width: 100%;
-
-			font-family: var(--font-SansSerif);
-			font-size: var(--type-0);
-		}
-	}
-
-	@media(prefers-reduced-motion: reduce) {
-		.ServiceAreas__google-map .ServiceAreas__map {
-			transition: none;
 		}
 	}
 }

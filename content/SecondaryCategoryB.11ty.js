@@ -27,7 +27,7 @@ export default class SecondaryCategoryB {
 				},
 				items: [
 					{
-						image: 'https://placehold.co/800x600/c4d9f1/102b49?text=Service+Image',
+						image: 'https://placehold.co/800x600?text=Service+Image',
 						alt: '',
 						reverse: true,
 						heading: 'One-to-One Guidance',
@@ -36,7 +36,7 @@ export default class SecondaryCategoryB {
 							Your session ends with a written next step and any information you still need to gather.`,
 					},
 					{
-						image: 'https://placehold.co/800x600/c4d9f1/102b49?text=Service+Image',
+						image: 'https://placehold.co/800x600?text=Service+Image',
 						alt: '',
 						reverse: false,
 						heading: 'Independent Review',
@@ -45,7 +45,7 @@ export default class SecondaryCategoryB {
 							You receive a short list of questions and suggested revisions to consider before proceeding.`,
 					},
 					{
-						image: 'https://placehold.co/800x600/c4d9f1/102b49?text=Service+Image',
+						image: 'https://placehold.co/800x600?text=Service+Image',
 						alt: '',
 						reverse: true,
 						heading: 'Ongoing Support',
@@ -54,7 +54,7 @@ export default class SecondaryCategoryB {
 							The notes carry forward, so each conversation starts with what changed rather than repeating the entire project history.`,
 					},
 					{
-						image: 'https://placehold.co/800x600/c4d9f1/102b49?text=Service+Image',
+						image: 'https://placehold.co/800x600?text=Service+Image',
 						alt: '',
 						reverse: false,
 						heading: 'Project Records',
@@ -63,7 +63,7 @@ export default class SecondaryCategoryB {
 							A simple handover explains what each document covers and which version to refer to.`,
 					},
 					{
-						image: 'https://placehold.co/800x600/c4d9f1/102b49?text=Service+Image',
+						image: 'https://placehold.co/800x600?text=Service+Image',
 						alt: '',
 						reverse: true,
 						heading: 'Next-Step Planning',

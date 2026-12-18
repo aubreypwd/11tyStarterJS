@@ -28,7 +28,7 @@ export default class Index {
 				},
 				items: [
 					{
-						image: 'https://placehold.co/800x600/c4d9f1/102b49?text=Service+Image',
+						image: 'https://placehold.co/800x600?text=Service+Image',
 						alt: '',
 						reverse: true,
 						heading: 'Primary Business Category',
@@ -38,7 +38,7 @@ export default class Index {
 						url: '/primary-business-category/',
 					},
 					{
-						image: 'https://placehold.co/800x600/c4d9f1/102b49?text=Service+Image',
+						image: 'https://placehold.co/800x600?text=Service+Image',
 						alt: '',
 						reverse: false,
 						heading: 'Secondary Category A',
@@ -48,7 +48,7 @@ export default class Index {
 						url: '/secondary-category-a/',
 					},
 					{
-						image: 'https://placehold.co/800x600/c4d9f1/102b49?text=Service+Image',
+						image: 'https://placehold.co/800x600?text=Service+Image',
 						alt: '',
 						reverse: true,
 						heading: 'Secondary Category B',

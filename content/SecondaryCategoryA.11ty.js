@@ -27,7 +27,7 @@ export default class SecondaryCategoryA {
 				},
 				items: [
 					{
-						image: 'https://placehold.co/800x600/c4d9f1/102b49?text=Service+Image',
+						image: 'https://placehold.co/800x600?text=Service+Image',
 						alt: '',
 						reverse: true,
 						heading: 'Scope Check',
@@ -36,7 +36,7 @@ export default class SecondaryCategoryA {
 							You can spot missing decisions, remove work you do not need, and agree which items belong in a later phase.`,
 					},
 					{
-						image: 'https://placehold.co/800x600/c4d9f1/102b49?text=Service+Image',
+						image: 'https://placehold.co/800x600?text=Service+Image',
 						alt: '',
 						reverse: false,
 						heading: 'Options Review',
@@ -45,7 +45,7 @@ export default class SecondaryCategoryA {
 							The review lists the practical differences, questions to ask, and assumptions that could affect the result.`,
 					},
 					{
-						image: 'https://placehold.co/800x600/c4d9f1/102b49?text=Service+Image',
+						image: 'https://placehold.co/800x600?text=Service+Image',
 						alt: '',
 						reverse: true,
 						heading: 'Schedule Planning',
@@ -54,7 +54,7 @@ export default class SecondaryCategoryA {
 							Your schedule leaves review points visible, so you can choose a pace that fits your availability.`,
 					},
 					{
-						image: 'https://placehold.co/800x600/c4d9f1/102b49?text=Service+Image',
+						image: 'https://placehold.co/800x600?text=Service+Image',
 						alt: '',
 						reverse: false,
 						heading: 'Progress Check',
@@ -63,7 +63,7 @@ export default class SecondaryCategoryA {
 							The progress note separates completed items, open questions, and decisions waiting for you. It gives the next conversation a clear starting point.`,
 					},
 					{
-						image: 'https://placehold.co/800x600/c4d9f1/102b49?text=Service+Image',
+						image: 'https://placehold.co/800x600?text=Service+Image',
 						alt: '',
 						reverse: true,
 						heading: 'Final Walkthrough',

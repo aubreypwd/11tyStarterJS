@@ -5,37 +5,4 @@
 	gap: var(--space-3);
 
 	text-align: center;
-
-	.SectionHeader__heading:not(.Eyebrow) {
-
-		font-family: var(--font-SansSerif);
-		font-size: var(--type-4);
-		font-weight: 400;
-		line-height: 1.25;
-
-		color: var(--color-ink);
-	}
-
-	.SectionHeader__eyebrow {
-
-		font-weight: bold;
-
-		color: var(--color-orange);
-	}
-
-	.SectionHeader__description {
-
-		font-size: var(--type-0);
-		line-height: 1.5;
-
-		color: var(--color-slate);
-	}
-
-	@media(--tablet), (--mobile) {
-		.SectionHeader__heading:not(.Eyebrow) {
-
-			font-size: calc(var(--type-2) * 1.2);
-			line-height: 1.2;
-		}
-	}
 }

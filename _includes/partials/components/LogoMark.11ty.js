@@ -16,8 +16,8 @@ export default class LogoMark {
 				${ data.partials.Image.render( data, {
 					class: 'LogoMark__image',
 					src: 'alternate' === options.variation
-						? 'https://placehold.co/320x100/f5f9ff/173d69?text=Northline+%26+Co.'
-						: 'https://placehold.co/320x100/173d69/f5f9ff?text=Northline+%26+Co.',
+						? 'https://placehold.co/320x100?text=Northline+%26+Co.'
+						: 'https://placehold.co/320x100?text=Northline+%26+Co.',
 					alt: data.schema.localBusiness.name,
 					width: 320,
 					height: 100,

@@ -38,7 +38,7 @@ export default class Testimonials {
 						${ data.partials.Link.render( data, {
 							content: data.functions.escHtml( options.actionLabel ),
 							attributes: {
-								class: 'Button Button--variation-orange Button--centered',
+					class: 'Button Button--centered',
 								href: options.actionUrl,
 							},
 							umami: {

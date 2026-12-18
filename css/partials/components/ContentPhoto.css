@@ -27,10 +27,6 @@
 		object-fit: cover;
 		width: 100%;
 
-		background-color: var(--color-sky);
-
-		border: 2px solid var(--color-steel);
-
 		margin: auto;
 	}
 

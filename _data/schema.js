@@ -9,14 +9,14 @@ export default {
 		legalName: 'Northline & Co. LLC',
 		description: 'Northline & Co. offers Primary Business Category, Secondary Category A, and Secondary Category B services in Example City.',
 		url: metadata.url,
-		logo: 'https://placehold.co/320x100/173d69/f5f9ff?text=Northline+%26+Co.',
-		image: 'https://placehold.co/600x600/173d69/f5f9ff?text=Team+Portrait',
+		logo: 'https://placehold.co/320x100?text=Northline+%26+Co.',
+		image: 'https://placehold.co/600x600?text=Team+Portrait',
 		founder: {
 			'@type': 'Person',
 			'@id': `${ metadata.url }/#alex-morgan`,
 			name: 'Alex Morgan',
 			jobTitle: 'Owner and Project Coordinator',
-			image: 'https://placehold.co/600x600/173d69/f5f9ff?text=Team+Portrait',
+			image: 'https://placehold.co/600x600?text=Team+Portrait',
 			worksFor: {
 				'@id': `${ metadata.url }/#local-business`,
 			},

@@ -45,8 +45,8 @@ export default class Services {
 				attributes: {
 					href: service.url ?? '#contact',
 					class: options.textOnly
-						? 'CTALink'
-						: 'Button Button--variation-orange Button--thin',
+						? ''
+						: 'Button Button--thin',
 				},
 			} );
 

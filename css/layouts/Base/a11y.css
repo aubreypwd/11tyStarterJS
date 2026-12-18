@@ -14,11 +14,6 @@
 
 .SkipLink {
 
-	font-size: var(--type--2);
-	text-decoration: none;
-
-	color: var(--color-ink);
-
 	padding: var(--space-1);
 }
 

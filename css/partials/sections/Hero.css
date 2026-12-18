@@ -2,22 +2,11 @@
 
 	min-width: 100%;
 
-	background-color: var(--color-sky);
-	background-image: url('https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=2000&q=80');
-	background-position: center;
-	background-repeat: no-repeat;
-	background-size: cover;
-
 	padding: var(--space-5) var(--space-4);
 
 	.Hero__content {
 
 		width: 100%;
-
-		background-color: var(--color-ink);
-		color: var(--color-ice);
-
-		border-radius: 0;
 
 		padding: var(--space-5);
 
@@ -29,10 +18,6 @@
 				flex-direction: column;
 				gap: var(--space-1);
 			}
-
-			.Hero__location {
-				font-size: var(--type-2);
-			}
 		}
 	}
 
@@ -40,45 +25,14 @@
 		gap: var(--space-2);
 	}
 
-	.Hero__with {
-
-		font-size: var(--type-0);
-		font-weight: normal;
-
-		color: var(--color-ice);
-
-		a {
-			color: var(--color-ice);
-		}
-	}
-
-	.Hero__learn-more-about-alex {
-		text-decoration: none;
-	}
-
 	.Hero__title {
 
 		display: inline;
 
-		font: inherit;
-
 		margin-bottom: var(--space-1);
 	}
 
-	.Hero__heading,
-	.Hero__location {
-
-		font-size: var(--type-0);
-		font-weight: 400;
-
-		color: var(--color-sky);
-	}
-
 	.Hero__headline {
-
-		font-family: var(--font-SansSerif);
-		font-size: var(--type-3);
-		line-height: 1;
 
 		margin-bottom: 4px;
 		margin-left: -2px;
@@ -86,22 +40,11 @@
 
 	.Hero__subheading {
 
-		font-size: var(--type-2);
-		line-height: 1.2;
-
 		margin-top: var(--space-2);
 	}
 
-	.Hero__categories a {
-		color: inherit;
-	}
-
 	.Hero__description {
-
 		gap: var(--space-2);
-
-		font-size: calc(var(--type--1) * 1.2);
-		line-height: 1.25;
 	}
 
 	.Hero__ctas {
@@ -110,50 +53,11 @@
 		gap: var(--space-3);
 
 		padding-top: var(--space-2);
-
-		.Button.PrimaryCTA {
-
-			background-color: var(--color-ice);
-			color: var(--color-ink);
-
-			border-color: var(--color-sky);
-		}
-
-		.Button.SecondaryCTA {
-
-			color: var(--color-ice);
-
-			svg {
-				fill: var(--color-ice);
-			}
-		}
-	}
-
-	/* Responsive changes preserve the heading hierarchy and card spacing at each range. */
-	@media(--highres) {
-		.Hero__headline {
-			font-size: var(--type-5);
-		}
-	}
-
-	@media(--lowres) {
-		.Hero__headline {
-			font-size: var(--type-2);
-		}
-
-		.Hero__subheading {
-			font-size: var(--type-0);
-		}
 	}
 
 	@media(--tablet) {
-
 		.Hero__content {
 			padding: var(--space-5);
-		}
-
-		.Hero__headline {
-			font-size: var(--type-4);
 		}
 	}
 
@@ -161,10 +65,6 @@
 
 		.Hero__content {
 			padding: var(--space-4);
-		}
-
-		.Hero__headline {
-			font-size: var(--type-3);
 		}
 
 		.Hero__ctas {
