@@ -63,7 +63,7 @@
 - Prefer `*.11ty.js` for pages, posts, layouts, includes, and generated documents such as the XML sitemap.
 - Use PascalCase filenames for class-based `*.11ty.js` files so the filename matches the exported class name. Keep any output extension such as `.xml` in the filename when the template needs it.
 - Keep templates readable and template-first: when possible, have `render()` directly return the HTML template literal.
-- Use `data()` in `*.11ty.js` files for template data such as `layout`, `permalink`, and section settings.
+- Use `data()` in `*.11ty.js` files for template data such as `layout` and section settings. Keep permalinks in Markdown front matter when the template loads external Markdown.
 - Follow existing page data names through the layouts. Avoid aliases and wrapper objects for the same values. Use `eleventyComputed` for shared derived data. Base computes `title` directly. Layouts supply plain defaults. Keep pagination on the listing page so individual posts never paginate their own collection.
 - Put repeated formatting, tag, and markdown helpers in `_data/functions.js` only when this project actually uses them.
 - Before adding a helper, check for a real current call site or an immediate near-term need in this project.
@@ -73,7 +73,7 @@
 - When a requested conversion makes support code obsolete, remove that support code within the conversion's scope. Do not prune intentionally retained examples, helpers, or asset-dependent scaffolding merely because they are currently disabled.
 - When converting a Nunjucks file to `*.11ty.js`, remove the old file and any support code that becomes unused.
 - Use `*.11tydata.js` for shared folder-level post metadata such as tags and layout when several posts share it.
-- Put post classes in `content/blog/` and their Markdown bodies in `md/blog/` with YAML front matter. The folder data supplies the Post layout and posts collection.
+- Put post classes in `content/blog/` and their Markdown bodies in `md/blog/` with YAML front matter. Keep each post's permalink, date, and tags in its Markdown file, and keep its `mdContent` path and any code-based settings in JavaScript. The folder data supplies the Post layout and posts collection.
 - When `data.functions.markdown` renders fenced code blocks, wire markdown-it to the syntaxhighlight plugin’s Markdown highlighter so ` ```lang ` fences become Prism HTML automatically.
 - In `*.11ty.js` layouts, add CSS and JS with literal `<style>` and `<script>` blocks in the returned HTML so the bundle plugin can collect them, and emit the collected output with `this.getBundle()` or `this.getBundleFileUrl()`.
 - Use the existing `Schema.11ty.js` component and `UnheadSchema.11ty.js` utility for JSON-LD output.

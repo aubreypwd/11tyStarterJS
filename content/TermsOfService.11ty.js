@@ -5,7 +5,6 @@ export default class TermsOfService extends mdContent {
 		return super.data( {
 
 			layout: 'layouts/Page.11ty.js',
-			permalink: '/terms-of-service/',
 			mdContent: 'md/TermsOfService.md',
 
 			Hero: {

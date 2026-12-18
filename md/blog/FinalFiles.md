@@ -1,6 +1,9 @@
 ---
 title: 'Which file is the final one?'
 description: 'Give the approved copy a permanent home.'
+permalink: '/blog/final-files/'
+date: '2026-03-11'
+tags: [ 'handoff' ]
 ---
 
 Give the approved copy a permanent home.

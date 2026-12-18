@@ -1,6 +1,9 @@
 ---
 title: 'A one-sentence project goal'
 description: 'Try finishing this sentence before you start a list of tasks.'
+permalink: '/blog/one-sentence/'
+date: '2025-02-12'
+tags: [ 'planning' ]
 ---
 
 Try finishing this sentence before you start a list of tasks.

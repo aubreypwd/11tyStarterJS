@@ -1,6 +1,9 @@
 ---
 title: 'Meeting notes people can act on'
 description: 'Give each open question a name and a date.'
+permalink: '/blog/meeting-notes/'
+date: '2025-07-09'
+tags: [ 'communication' ]
 ---
 
 Give each open question a name and a date.

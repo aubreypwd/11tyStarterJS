@@ -1,6 +1,9 @@
 ---
 title: 'What can wait until January?'
 description: 'Look for tasks that will block somebody else while you are away.'
+permalink: '/blog/year-end/'
+date: '2025-12-10'
+tags: [ 'planning' ]
 ---
 
 Look for tasks that will block somebody else while you are away.

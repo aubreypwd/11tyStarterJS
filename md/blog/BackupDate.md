@@ -1,6 +1,9 @@
 ---
 title: 'When to use the backup date'
 description: 'Decide in advance what would make you move a delivery.'
+permalink: '/blog/backup-date/'
+date: '2025-08-13'
+tags: [ 'scheduling' ]
 ---
 
 Decide in advance what would make you move a delivery.

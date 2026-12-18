@@ -1,6 +1,9 @@
 ---
 title: 'Who can approve the final proof?'
 description: 'A proof can sit in an inbox for days when everyone thinks someone else is reviewing it.'
+permalink: '/blog/approval/'
+date: '2025-09-10'
+tags: [ 'decisions' ]
 ---
 
 A proof can sit in an inbox for days when everyone thinks someone else is reviewing it.

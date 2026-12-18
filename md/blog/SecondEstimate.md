@@ -1,6 +1,9 @@
 ---
 title: 'Reading two estimates side by side'
 description: 'Start by finding one line that appears on only one estimate.'
+permalink: '/blog/second-estimate/'
+date: '2025-05-07'
+tags: [ 'decisions' ]
 ---
 
 Start by finding one line that appears on only one estimate.

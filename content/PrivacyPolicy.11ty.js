@@ -5,7 +5,6 @@ export default class PrivacyPolicy extends mdContent {
 		return super.data( {
 
 			layout: 'layouts/Page.11ty.js',
-			permalink: '/privacy-policy/',
 			mdContent: 'md/PrivacyPolicy.md',
 
 			Hero: {

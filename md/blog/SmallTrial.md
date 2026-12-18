@@ -1,6 +1,9 @@
 ---
 title: 'Try the new process for one shift'
 description: 'Choose a quiet morning to test a change to the way you take orders.'
+permalink: '/blog/small-trial/'
+date: '2025-06-11'
+tags: [ 'decisions' ]
 ---
 
 Choose a quiet morning to test a change to the way you take orders.

@@ -1,6 +1,9 @@
 ---
 title: 'Let someone else lead the walkthrough'
 description: 'Hand the instructions to a teammate who has never used them.'
+permalink: '/blog/walkthrough/'
+date: '2026-02-11'
+tags: [ 'handoff' ]
 ---
 
 Hand the instructions to a teammate who has never used them.

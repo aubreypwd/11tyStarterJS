@@ -4,7 +4,6 @@ export default class ThankYouContact extends mdContent {
 		return super.data( {
 
 			layout: 'layouts/Page.11ty.js',
-			permalink: '/thank-you-for-contacting-us/',
 			mdContent: 'md/ThankYouContact.md',
 			robots: 'noindex, nofollow',
 

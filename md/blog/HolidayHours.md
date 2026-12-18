@@ -1,6 +1,9 @@
 ---
 title: 'Planning around holiday hours'
 description: 'Check the hours of the people you depend on before promising a pickup date.'
+permalink: '/blog/holiday-hours/'
+date: '2025-11-12'
+tags: [ 'scheduling' ]
 ---
 
 Check the hours of the people you depend on before promising a pickup date.

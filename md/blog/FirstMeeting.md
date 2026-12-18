@@ -1,6 +1,9 @@
 ---
 title: 'What to bring to a first meeting'
 description: 'Bring one example of the problem you want to solve.'
+permalink: '/blog/first-meeting/'
+date: '2025-01-08'
+tags: [ 'planning' ]
 ---
 
 Bring one example of the problem you want to solve.

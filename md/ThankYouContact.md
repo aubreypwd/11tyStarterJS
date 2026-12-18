@@ -1,6 +1,7 @@
 ---
 title: 'Thank You'
 description: 'Thanks for contacting Northline & Co. Alex will be in touch shortly to hear what you’d like to discuss and answer your questions.'
+permalink: '/thank-you-for-contacting-us/'
 
 Hero:
   heading: 'Thank You'

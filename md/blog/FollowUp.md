@@ -1,6 +1,9 @@
 ---
 title: 'One question for the week after handoff'
 description: 'Ask what people have had to explain twice since the project ended.'
+permalink: '/blog/follow-up/'
+date: '2026-04-08'
+tags: [ 'handoff' ]
 ---
 
 Ask what people have had to explain twice since the project ended.

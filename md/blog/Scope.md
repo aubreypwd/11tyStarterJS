@@ -1,6 +1,9 @@
 ---
 title: 'Where does the work stop?'
 description: 'A short list of exclusions can save a long conversation at the end of a project.'
+permalink: '/blog/scope/'
+date: '2025-04-16'
+tags: [ 'planning' ]
 ---
 
 A short list of exclusions can save a long conversation at the end of a project.

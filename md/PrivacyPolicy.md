@@ -1,6 +1,7 @@
 ---
 title: 'Privacy Policy'
 description: 'Learn how Northline & Co. uses information you provide when you contact us.'
+permalink: '/privacy-policy/'
 
 Hero:
   heading: 'Privacy Policy'

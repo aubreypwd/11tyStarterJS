@@ -1,6 +1,7 @@
 ---
 title: 'Terms of Service'
 description: 'Read the terms for using the Northline & Co. website and sending a project inquiry.'
+permalink: '/terms-of-service/'
 
 Hero:
   heading: 'Terms of Service'
