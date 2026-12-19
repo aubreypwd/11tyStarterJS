@@ -28,9 +28,10 @@ export default class Contact {
 
 						${ data.partials.SectionHeader.render( data, {
 							sectionName: 'Contact',
-							className: 'Contact__right-header Eyebrow',
+							className: 'Contact__right-header',
+							useEyebrowStyle: true,
 							heading: 'Contact Details',
-							headingClassName: 'Contact__right-heading Eyebrow',
+							headingClassName: 'Contact__right-heading',
 							...options.detailsSectionHeader,
 						} ) }
 

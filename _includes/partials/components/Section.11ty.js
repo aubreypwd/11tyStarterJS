@@ -11,8 +11,10 @@ export default class Section {
 			...options,
 		};
 
-		if ( 'string' !== typeof options.sectionName || '' === options.sectionName.trim() ) {
-			throw new TypeError( 'options.sectionName must be a non-empty string.' );
+		const sectionName = data.functions.sanitizeClassName( options.sectionName );
+
+		if ( '' === sectionName ) {
+			throw new TypeError( 'options.sectionName must contain a valid class name.' );
 		}
 
 		if ( 'string' !== typeof options.content ) {
@@ -21,15 +23,15 @@ export default class Section {
 
 		return /* html */ `
 
-			<${ options.sectionElement?.tag ?? 'section' } id="${ data.functions.sanitizeToDashes( options.sectionName ) }"
+			<${ options.sectionElement?.tag ?? 'section' } id="${ data.functions.sanitizeToDashes( sectionName ) }"
 				class="
 					Section
-					${ options.sectionName }
-					${ options.className ?? '' }
+					${ sectionName }
+					${ data.functions.sanitizeClassName( options.className ) }
 				">
 					<${ options.contentElement?.tag ?? 'div' } class="
 						Section__content
-						${ options.contentElement?.className ?? '' }
+						${ data.functions.sanitizeClassName( options.contentElement?.className ) }
 					">
 						${ options.content }
 					</${ options.contentElement?.tag ?? 'div' }>

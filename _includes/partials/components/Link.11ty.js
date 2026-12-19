@@ -20,7 +20,7 @@ export default class Link {
 
 		return data.functions.createElement(
 			'a',
-			options.content,
+			data.functions.sanitizeString( options.content ),
 			attributes,
 			options,
 		);

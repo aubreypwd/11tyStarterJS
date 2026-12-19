@@ -29,7 +29,7 @@ export default class Testimonials {
 						...options.sectionHeader,
 					} ) }
 
-					<p class="Testimonials__sample-note">${ options.sampleNote }</p>
+					<p class="Testimonials__sample-note">${ data.functions.sanitizeString( options.sampleNote ) }</p>
 					<ul class="Testimonials__list">
 						${ this.renderTestimonials( data, options.items ?? data.testimonials ) }
 					</ul>
@@ -80,7 +80,7 @@ export default class Testimonials {
 					</span>
 
 					<blockquote class="Testimonials__quote">
-						${ data.functions.markdown( testimonial.quote ) }
+						${ data.functions.sanitizeString( testimonial.quote, { markdown: 'outer' } ) }
 					</blockquote>
 
 					<figcaption class="Testimonials__caption">

@@ -60,7 +60,7 @@ export default class Services {
 
 			// Text-only services use the same Markdown without a photo wrapper.
 			if ( 'undefined' === typeof service.image ) {
-				markup += data.functions.markdown( content );
+				markup += data.functions.sanitizeString( content, { markdown: 'outer' } );
 				continue;
 			}
 

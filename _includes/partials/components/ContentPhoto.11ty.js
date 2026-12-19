@@ -28,7 +28,7 @@ export default class ContentPhoto {
 
 				<!-- Content -->
 				<div class="Content__photo-block">
-					${ data.functions.markdown( options.content ?? '' ) }
+					${ data.functions.sanitizeString( options.content ?? '', { markdown: 'outer' } ) }
 				</div>
 			</div>
 		`;

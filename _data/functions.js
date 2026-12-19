@@ -39,24 +39,51 @@ export default {
 
 	sanitizeString( content, options = {} ) {
 
+		content = String( content ?? '' );
+
 		options = {
 			entities: true, // Convert entities by default.
-			markdown: true, // true: Allow markup to bubble.
-			html: true, // true: html allowed.
+			html: true, // Keep HTML in rendered content.
 			attribute: false, // Assume not for an attribute.
 			...options,
 		};
 
-		if ( true === options.attribute ) {
+		// Without HTML, leave Markdown literal unless the caller asks to strip it.
+		if ( 'undefined' === typeof options.markdown ) {
 
-			// Sanitize for an attribute.
-			content = this.sanitizeAttribute( content );
+			options.markdown = ( false === options.html )
+				? true
+				: 'inner';
+		}
+
+		if ( false === [ 'inner', 'outer', true, false ].includes( options.markdown ) ) {
+			throw new TypeError( "options.markdown must be 'inner', 'outer', true or false." );
 		}
 
 		if ( false === options.html ) {
 
-			// HTML is not allowed if it's false.
+			if ( 'inner' === options.markdown || 'outer' === options.markdown ) {
+				throw new TypeError( 'Markdown conversion requires HTML. Set markdown to true to keep the source or false to strip formatting.' );
+			}
+
+			// Strip tags while keeping the text inside them.
 			content = this.sanitizeHTML( content );
+		}
+
+		if ( 'inner' === options.markdown ) {
+
+			// Convert inline Markdown to HTML.
+			content = this.markdown( content, { inline: true } );
+
+		} else if ( 'outer' === options.markdown ) {
+
+			// Keep paragraphs, headings and lists in full content blocks.
+			content = this.markdown( content );
+
+		} else if ( false === options.markdown ) {
+
+			// Remove Markdown formatting.
+			content = this.unmarkdown( content );
 		}
 
 		if ( true === options.entities ) {
@@ -65,13 +92,32 @@ export default {
 			content = this.sanitizeEntities( content );
 		}
 
-		if ( false === options.markdown ) {
+		if ( true === options.attribute ) {
 
-			// Markdown is not allowed if it's false.
-			content = this.unmarkdown( content );
+			// Content is meant for an attribute, fix quotes.
+			content = this.sanitizeAttribute( content );
 		}
 
 		return content;
+	},
+
+	sanitizeClassName( name ) {
+
+		if ( 'string' !== typeof name ) {
+			return '';
+		}
+
+		return this.sanitizeString( name, {
+			entities: false,
+			markdown: false,
+			html: false,
+		} )
+
+			// Replace each run of spaces or other characters outside A-Z, a-z, 0-9, underscores and dashes with one dash.
+			.replace( /[^a-zA-Z0-9_-]+/g, '-' )
+
+			// Remove leading and trailing dashes, keeping internal dashes like those in Button--thin.
+			.replace( /^-+|-+$/g, '' );
 	},
 
 	sanitizeHTML( content ) {
@@ -80,8 +126,9 @@ export default {
 
 		container.innerHTML = String( content ?? '' );
 
-		while ( container.firstElementChild ) {
-			container.firstElementChild.remove();
+		// Keep script and stylesheet source out of the visible text.
+		for ( const element of container.querySelectorAll( 'script, style' ) ) {
+			element.remove();
 		}
 
 		return container.textContent;
@@ -89,12 +136,14 @@ export default {
 
 	sanitizeAttribute( content, base = '"' ) {
 
+		content = String( content ?? '' );
+
 		if ( '"' === base ) {
-			return this.sanitizeEntities( content.replace( /"/g, '&quot;' ) );
+			return content.replace( /"/g, '&quot;' );
 		}
 
 		if ( "'" === base ) {
-			return this.sanitizeEntities( content.replace( /'/g, '&#39;' ) );
+			return content.replace( /'/g, '&#39;' );
 		}
 
 		throw new TypeError( 'Attribute base must be a single or double quote.' );
@@ -236,6 +285,10 @@ export default {
 
 	markdown( content, options = {} ) {
 
+		if ( true === options.inline ) {
+			return markdownLibrary.renderInline( String( content ?? '' ) );
+		}
+
 		if ( false === options.tabbedIn ) {
 			return markdownLibrary.render( String( content ?? '' ) );
 		}
@@ -282,6 +335,7 @@ export default {
 			}
 		}
 
+		// Convert text entities while keeping intentional element markup.
 		el.innerHTML = content;
 
 		return el.outerHTML;

@@ -42,7 +42,7 @@ export default class ServiceAreas {
 							...options.sectionHeader,
 						} ) }
 
-						<p class="ServiceAreas__content-info">${ options.description }</p>
+						<p class="ServiceAreas__content-info">${ data.functions.sanitizeString( options.description ) }</p>
 
 						<ul class="ServiceAreas__areas">
 							${ this.renderAreas( data ) }
@@ -62,7 +62,7 @@ export default class ServiceAreas {
 			markup += /* html */ `
 				<li class="ServiceAreas__areas-area">
 					<span aria-hidden="true">•</span>
-					<span class="ServiceAreas__areas-area-text">${ area }</span>
+					<span class="ServiceAreas__areas-area-text">${ data.functions.sanitizeString( area ) }</span>
 				</li>
 			`;
 		}

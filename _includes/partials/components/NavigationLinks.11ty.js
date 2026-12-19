@@ -14,11 +14,11 @@ export default class NavigationLinks {
 
 		for ( const [ label, href ] of Object.entries( links ) ) {
 			markup += /* html */ `
-				<li class="NavigationItem ${ options.itemClassName ?? '' }">
+				<li class="NavigationItem ${ data.functions.sanitizeClassName( options.itemClassName ) }">
 					${ data.partials.Link.render( data, {
 						content: label,
 						attributes: {
-							class: `NavigationItem__link ${ options.linkClassName ?? '' }`,
+							class: `NavigationItem__link ${ data.functions.sanitizeClassName( options.linkClassName ) }`,
 							href,
 						},
 						umami: {

@@ -16,7 +16,7 @@ export default class Button {
 
 		return data.functions.createElement(
 			'button',
-			options.content,
+			data.functions.sanitizeString( options.content ),
 			attributes,
 			options,
 		);

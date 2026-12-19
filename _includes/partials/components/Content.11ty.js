@@ -14,23 +14,27 @@ export default class Content {
 			...options,
 		};
 
+		const variation = data.functions.sanitizeClassName( options.contentVariation ) || 'default';
+
 		return /* html */ `
 
-			<div class="Content ${ options.contentVariation === 'default' ? '' : `Content--variation-${ options.contentVariation }` }
+			<div class="Content ${ variation === 'default' ? '' : `Content--variation-${ variation }` }
 				${ 'string' === typeof options.aside ? 'Content--has-aside' : '' }">
 				<article class="Content__container-content">
 
 					<div class="Content__apply">
-						${ options.renderMarkdown ? data.functions.markdown( options.content ) : options.content }
+						${ options.renderMarkdown
+							? data.functions.sanitizeString( options.content, { markdown: 'outer' } )
+							: options.content }
 					</div>
 
-					${ this.renderAside( options ) }
+					${ this.renderAside( data, options ) }
 				</article>
 			</div>
 		`;
 	}
 
-	renderAside( options ) {
+	renderAside( data, options ) {
 
 		if ( 'string' !== typeof options.aside ) {
 			return ``; // No aside.
@@ -38,7 +42,7 @@ export default class Content {
 
 		return /* html */ `
 			<aside class="Content__aside">
-				${ options.aside }
+				${ data.functions.sanitizeString( options.aside ) }
 			</aside>
 		`;
 	}

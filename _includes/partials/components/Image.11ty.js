@@ -35,7 +35,7 @@ export default class Image {
 				continue;
 			}
 
-			attributes[ name ] = value;
+			attributes[ name ] = 'class' === name ? data.functions.sanitizeClassName( value ) : value;
 		}
 
 		return data.functions.createElement(
