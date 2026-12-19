@@ -32,7 +32,7 @@ export default class Hero {
 					<div class="Hero__content Hero__content--lab">
 						<div class="Hero__content-wrapper">
 							<h1 class="Hero__title">
-								<span class="Hero__heading">${ options.heading }</span>
+								<span class="Hero__heading">${ data.functions.markdown( data.functions.sanitizeString( options.heading ) ) }</span>
 								${ options.showLocation
 									? /* html */ `<span class="Hero__location"> in ${ options.locationLabel }</span>`
 									: '' }

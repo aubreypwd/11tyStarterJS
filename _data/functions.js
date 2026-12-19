@@ -41,8 +41,8 @@ export default {
 
 		options = {
 			entities: true, // Convert entities by default.
-			markdown: true, // Remove any markdown.
-			html: false, // Allow HTML to bubble up.
+			markdown: true, // true: Allow markup to bubble.
+			html: true, // true: html allowed.
 			attribute: false, // Assume not for an attribute.
 			...options,
 		};
@@ -53,15 +53,21 @@ export default {
 			content = this.sanitizeAttribute( content );
 		}
 
-		if ( true === options.html ) {
+		if ( false === options.html ) {
+
+			// HTML is not allowed if it's false.
 			content = this.sanitizeHTML( content );
 		}
 
 		if ( true === options.entities ) {
+
+			// Convert entities.
 			content = this.sanitizeEntities( content );
 		}
 
-		if ( true === options.markdown ) {
+		if ( false === options.markdown ) {
+
+			// Markdown is not allowed if it's false.
 			content = this.unmarkdown( content );
 		}
 

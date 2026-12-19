@@ -90,7 +90,7 @@ export default class Base {
 
 			<html lang="${ data.metadata.language }">
 				<head>
-					<title>${ data.title }</title>
+					<title>${ data.functions.sanitizeString( data.title, { markdown: false, html: true, attribute: true } ) }</title>
 
 					<!-- Meta -->
 					<meta charset="utf-8">
@@ -100,7 +100,7 @@ export default class Base {
 					<link rel="canonical" href="${ new URL( data.page.url, data.metadata.url ).href }">
 
 					<!-- Open Graph -->
-					<meta property="og:title" content="${ data.title }">
+					<meta property="og:title" content="${ data.functions.sanitizeString( data.title, { markdown: false, html: false, attribute: true } ) }">
 					<meta property="og:description" content="${ data.description }">
 					<meta property="og:type" content="${ data.layoutSchema?.Article ? 'article' : 'website' }">
 					<meta property="og:site_name" content="${ data.schema.localBusiness.name }">
