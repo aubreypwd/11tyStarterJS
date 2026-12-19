@@ -27,7 +27,7 @@ function paginateBlog( posts, data ) {
 	addPages( pages, posts.toReversed(), '/blog/' );
 
 	// Eleventy already groups posts by tag. Each category starts at page one.
-	for ( const tag of data.functions.filterTagList( Object.keys( data.collections ) ) ) {
+	for ( const tag of filterTagList( Object.keys( data.collections ) ) ) {
 		addPages( pages, data.collections[ tag ].toReversed(), `/blog/${ this.slugify( tag ) }/`, tag );
 	}
 

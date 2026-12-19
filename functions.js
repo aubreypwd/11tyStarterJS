@@ -67,35 +67,35 @@ export default {
 			}
 
 			// Strip tags while keeping the text inside them.
-			content = this.sanitizeHTML( content );
+			content = sanitizeHTML( content );
 		}
 
 		if ( 'inner' === options.markdown ) {
 
 			// Convert inline Markdown to HTML.
-			content = this.markdown( content, { inline: true } );
+			content = markdown( content, { inline: true } );
 
 		} else if ( 'outer' === options.markdown ) {
 
 			// Keep paragraphs, headings and lists in full content blocks.
-			content = this.markdown( content );
+			content = markdown( content );
 
 		} else if ( false === options.markdown ) {
 
 			// Remove Markdown formatting.
-			content = this.unmarkdown( content );
+			content = unmarkdown( content );
 		}
 
 		if ( true === options.entities ) {
 
 			// Convert entities.
-			content = this.sanitizeEntities( content );
+			content = sanitizeEntities( content );
 		}
 
 		if ( true === options.attribute ) {
 
 			// Content is meant for an attribute, fix quotes.
-			content = this.sanitizeAttribute( content );
+			content = sanitizeAttribute( content );
 		}
 
 		return content;
@@ -107,7 +107,7 @@ export default {
 			return '';
 		}
 
-		return this.sanitizeString( name, {
+		return sanitizeString( name, {
 			entities: false,
 			markdown: false,
 			html: false,

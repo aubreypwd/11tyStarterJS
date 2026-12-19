@@ -65,16 +65,16 @@
 - Keep templates readable and template-first: when possible, have `render()` directly return the HTML template literal.
 - Use `data()` in `*.11ty.js` files for template data such as `layout` and section settings. Keep permalinks in Markdown front matter when the template loads external Markdown.
 - Follow existing page data names through the layouts. Avoid aliases and wrapper objects for the same values. Use `eleventyComputed` for shared derived data. Base computes `title` directly. Layouts supply plain defaults. Keep pagination on the listing page so individual posts never paginate their own collection.
-- Put repeated formatting, tag, and markdown helpers in `_data/functions.js` only when this project actually uses them.
+- Put repeated formatting, tag, and Markdown helpers in root `functions.js` only when this project actually uses them. Eleventy registers its exports as global functions.
 - Before adding a helper, check for a real current call site or an immediate near-term need in this project.
 - Do not add more helpers from other projects without a current need. Preserve the helpers already ported with the reference implementation unless their removal is part of the requested work.
 - Source the site origin and canonical URL from `_data/metadata.js` instead of hardcoding the same base URL in config or templates.
-- Prefer `_data/functions.js` for simple reusable build helpers like `currentBuildDate` instead of adding config shortcodes.
+- Prefer `functions.js` for simple reusable build helpers instead of adding config shortcodes.
 - When a requested conversion makes support code obsolete, remove that support code within the conversion's scope. Do not prune intentionally retained examples, helpers, or asset-dependent scaffolding merely because they are currently disabled.
 - When converting a Nunjucks file to `*.11ty.js`, remove the old file and any support code that becomes unused.
 - Use `*.11tydata.js` for shared folder-level post metadata such as tags and layout when several posts share it.
 - Put post classes in `content/blog/` and their Markdown bodies in `md/blog/` with YAML front matter. Match each class name to its Markdown filename. Keep each post's permalink, date, tags, and optional draft status in its Markdown file, and keep any code-based settings in JavaScript. The folder data supplies the Post layout and posts collection.
-- When `data.functions.markdown` renders fenced code blocks, wire markdown-it to the syntaxhighlight plugin’s Markdown highlighter so ` ```lang ` fences become Prism HTML automatically.
+- When the global `markdown` function renders fenced code blocks, wire markdown-it to the syntaxhighlight plugin’s Markdown highlighter so ` ```lang ` fences become Prism HTML automatically.
 - In `*.11ty.js` layouts, add CSS and JS with literal `<style>` and `<script>` blocks in the returned HTML so the bundle plugin can collect them, and emit the collected output with `this.getBundle()` or `this.getBundleFileUrl()`.
 - Use the existing `Schema.11ty.js` component and `UnheadSchema.11ty.js` utility for JSON-LD output.
 - Base layouts should always emit `WebSite` and `WebPage` schema, and post layouts should add `Article` through `layoutSchema` or `pageSchema` only when the content actually needs it.
@@ -83,12 +83,12 @@
 - Store the base site URL in `_data/metadata.js` without a trailing slash, and add path separators explicitly when composing URLs in templates or helpers.
 - Avoid single-use variables when the expression is clear enough inline inside the template.
 - Avoid precomputing values only used once in `render()`.
-- Do not alias direct Eleventy data lookups like `data.collections.*`, `data.metadata.*`, or `data.functions` just to rename them; inline them unless the value is derived or reused in a meaningful way.
+- Do not alias direct Eleventy data lookups like `data.collections.*` or `data.metadata.*` just to rename them; inline them unless the value is derived or reused in a meaningful way.
 - Do not create helper methods just to rename a simple value, fallback, or ternary.
 - Use helper methods only when they render a meaningful chunk, perform a non-trivial transformation, or handle branching that is too complex to read inline.
 - Do not reduce everything into one large `render()` when named class methods improve readability.
-- When a `*.11ty.js` class has helper methods that reuse `data.functions`, pass `data` to those helpers and use `data.functions` directly; do not assign or use `this.functions`.
-- Add shared escaping helpers to `_data/functions.js` only when multiple templates need them and there is a real call site.
+- In `*.11ty.js` classes, call shared helpers by their global name. Do not pass `data` just to access helpers.
+- Add shared escaping helpers to `functions.js` only when multiple templates need them and there is a real call site.
 - Do not add declaration docblocks or JSDoc to project source. Keep ordinary comments concise and limited to useful, non-obvious behavior.
 - Prefix returned template literals with an appropriate language comment, such as `/* html */`, `/* css */`, `/* xml */`, or `/* txt */`.
 

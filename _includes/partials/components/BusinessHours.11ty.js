@@ -60,8 +60,8 @@ export default class BusinessHours {
 
 		return /* html */ `
 			<dd class="BusinessHours__value">
-				<time class="BusinessHours__time" datetime="${ data.functions.sanitizeString( hours.opens, { html: false, markdown: false, attribute: true } ) }">${ this.formatBusinessHour( hours.opens ) }</time> &ndash;
-				<time class="BusinessHours__time" datetime="${ data.functions.sanitizeString( hours.closes, { html: false, markdown: false, attribute: true } ) }">${ this.formatBusinessHour( hours.closes ) }</time>
+				<time class="BusinessHours__time" datetime="${ sanitizeString( hours.opens, { html: false, markdown: false, attribute: true } ) }">${ this.formatBusinessHour( hours.opens ) }</time> &ndash;
+				<time class="BusinessHours__time" datetime="${ sanitizeString( hours.closes, { html: false, markdown: false, attribute: true } ) }">${ this.formatBusinessHour( hours.closes ) }</time>
 			</dd>
 		`;
 	}

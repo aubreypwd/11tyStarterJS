@@ -61,7 +61,7 @@ export default class TrustBar {
 
 						<p class="TrustBar__proof-heading">${ proof.heading ?? 'Heading' }</p>
 
-						<div class="TrustBar__proof-subheading">${ data.functions.markdown( proof.subheading ?? 'Subheading' ) }</div>
+						<div class="TrustBar__proof-subheading">${ markdown( proof.subheading ?? 'Subheading' ) }</div>
 					</div>
 				</li>
 			`;

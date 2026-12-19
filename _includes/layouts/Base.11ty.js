@@ -67,7 +67,7 @@ export default class Base {
 							name: faq.question,
 							acceptedAnswer: {
 								'@type': 'Answer',
-								text: data.functions.unmarkdown( faq.answer ),
+								text: unmarkdown( faq.answer ),
 							},
 						} );
 					}
@@ -88,22 +88,22 @@ export default class Base {
 		return /* html */ `
 			<!doctype html>
 
-			<html lang="${ data.functions.sanitizeString( data.metadata.language, { html: false, markdown: false, attribute: true } ) }">
+			<html lang="${ sanitizeString( data.metadata.language, { html: false, markdown: false, attribute: true } ) }">
 				<head>
-					<title>${ data.functions.sanitizeString( data.title, { html: false, markdown: false } ) }</title>
+					<title>${ sanitizeString( data.title, { html: false, markdown: false } ) }</title>
 
 					<!-- Meta -->
 					<meta charset="utf-8">
 					<meta name="viewport" content="width=device-width, initial-scale=1.0">
-					<meta name="description" content="${ data.functions.sanitizeString( data.description, { html: false, markdown: false, attribute: true } ) }">
-					${ data.robots ? /* html */ `<meta name="robots" content="${ data.functions.sanitizeString( data.robots, { html: false, markdown: false, attribute: true } ) }">` : '' }
+					<meta name="description" content="${ sanitizeString( data.description, { html: false, markdown: false, attribute: true } ) }">
+					${ data.robots ? /* html */ `<meta name="robots" content="${ sanitizeString( data.robots, { html: false, markdown: false, attribute: true } ) }">` : '' }
 					<link rel="canonical" href="${ new URL( data.page.url, data.metadata.url ).href }">
 
 					<!-- Open Graph -->
-					<meta property="og:title" content="${ data.functions.sanitizeString( data.title, { html: false, markdown: false, attribute: true } ) }">
-					<meta property="og:description" content="${ data.functions.sanitizeString( data.description, { html: false, markdown: false, attribute: true } ) }">
+					<meta property="og:title" content="${ sanitizeString( data.title, { html: false, markdown: false, attribute: true } ) }">
+					<meta property="og:description" content="${ sanitizeString( data.description, { html: false, markdown: false, attribute: true } ) }">
 					<meta property="og:type" content="${ data.layoutSchema?.Article ? 'article' : 'website' }">
-					<meta property="og:site_name" content="${ data.functions.sanitizeString( data.schema.localBusiness.name, { html: false, markdown: false, attribute: true } ) }">
+					<meta property="og:site_name" content="${ sanitizeString( data.schema.localBusiness.name, { html: false, markdown: false, attribute: true } ) }">
 					<meta property="og:url" content="${ new URL( data.page.url, data.metadata.url ).href }">
 
 					<!--
@@ -117,8 +117,8 @@ export default class Base {
 
 					<!-- Twitter -->
 					<meta name="twitter:card" content="summary_large_image">
-					<meta name="twitter:title" content="${ data.functions.sanitizeString( data.title, { html: false, markdown: false, attribute: true } ) }">
-					<meta name="twitter:description" content="${ data.functions.sanitizeString( data.description, { html: false, markdown: false, attribute: true } ) }">
+					<meta name="twitter:title" content="${ sanitizeString( data.title, { html: false, markdown: false, attribute: true } ) }">
+					<meta name="twitter:description" content="${ sanitizeString( data.description, { html: false, markdown: false, attribute: true } ) }">
 
 					<!--
 						Enable with the Open Graph image tags above.
@@ -131,10 +131,10 @@ export default class Base {
 					<link rel="icon" type="image/svg+xml" href="/favicon.svg">
 					<link rel="shortcut icon" href="/favicon.ico">
 					<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-					<meta name="apple-mobile-web-app-title" content="${ data.functions.sanitizeString( data.schema.localBusiness.name, { html: false, markdown: false, attribute: true } ) }">
+					<meta name="apple-mobile-web-app-title" content="${ sanitizeString( data.schema.localBusiness.name, { html: false, markdown: false, attribute: true } ) }">
 					<link rel="manifest" href="/site.webmanifest">
 
-					<link rel="alternate" href="/feed/feed.xml" type="application/atom+xml" title="${ data.functions.sanitizeString( data.schema.localBusiness.name, { html: false, markdown: false, attribute: true } ) }">
+					<link rel="alternate" href="/feed/feed.xml" type="application/atom+xml" title="${ sanitizeString( data.schema.localBusiness.name, { html: false, markdown: false, attribute: true } ) }">
 
 					<!-- Styles -->
 					<style>${ data.enqueue.styles }</style>

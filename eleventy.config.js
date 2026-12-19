@@ -21,6 +21,34 @@ import registerShortcodes from './shortcodes.js';
 export default async function ( eleventyConfig ) {
 
 	const business = schema.localBusiness;
+	const functionsPath = 'functions.js';
+
+	// Reload the helpers and config whenever the global function file changes.
+	eleventyConfig.addWatchTarget( functionsPath, { resetConfig: true } );
+
+	const functionsUrl = pathToFileURL( functionsPath );
+	functionsUrl.searchParams.set( 'mtime', statSync( functionsPath ).mtimeMs );
+
+	const { default: functions } = await import( functionsUrl );
+
+	for ( const [ name, callback ] of Object.entries( functions ) ) {
+
+		if ( 'function' !== typeof callback ) {
+			throw new TypeError( `functions.js export ${ name } must be a function.` );
+		}
+
+		if ( name in globalThis ) {
+			throw new Error( `functions.js export ${ name } conflicts with an existing global.` );
+		}
+
+		globalThis[ name ] = callback;
+		eleventyConfig.addNunjucksGlobal( name, callback );
+
+		// Release each helper before Eleventy reloads the config.
+		eleventyConfig.on( 'eleventy.reset', () => {
+			delete globalThis[ name ];
+		} );
+	}
 
 	// Register classes before Eleventy imports pages that extend them.
 	eleventyConfig.addWatchTarget( '_includes/global/', { resetConfig: true } );

@@ -179,7 +179,7 @@ export default class Contact {
 			throw new TypeError( 'A contact field needs a name.' );
 		}
 
-		const id = field.id ?? data.functions.sanitizeToDashes( `Contact__form-${ field.name }` );
+		const id = field.id ?? sanitizeToDashes( `Contact__form-${ field.name }` );
 
 		return /* html */ `
 			<label class="Contact__form-group" for="${ id }">
@@ -202,9 +202,9 @@ export default class Contact {
 		if ( 'textarea' === field.type ) {
 			delete attributes.type;
 
-			return data.functions.createElement( 'textarea', '', attributes );
+			return createElement( 'textarea', '', attributes );
 		}
 
-		return data.functions.createElement( 'input', '', attributes );
+		return createElement( 'input', '', attributes );
 	}
 }

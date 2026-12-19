@@ -4,7 +4,7 @@ export default class PrimaryCTA {
 		return data.partials.Link.render( data, {
 			content: options.label ?? 'Book Now',
 			attributes: {
-				class: `Button PrimaryCTA ${ data.functions.sanitizeClassName( options.className ) }`.trim(),
+				class: `Button PrimaryCTA ${ sanitizeClassName( options.className ) }`.trim(),
 				href: '#contact',
 			},
 			umami: {

@@ -14,7 +14,7 @@ export default class Content {
 			...options,
 		};
 
-		const variation = data.functions.sanitizeClassName( options.contentVariation ) || 'default';
+		const variation = sanitizeClassName( options.contentVariation ) || 'default';
 
 		return /* html */ `
 
@@ -24,7 +24,7 @@ export default class Content {
 
 					<div class="Content__apply">
 						${ options.renderMarkdown
-							? data.functions.sanitizeString( options.content, { markdown: 'outer' } )
+							? sanitizeString( options.content, { markdown: 'outer' } )
 							: options.content }
 					</div>
 
@@ -42,7 +42,7 @@ export default class Content {
 
 		return /* html */ `
 			<aside class="Content__aside">
-				${ data.functions.sanitizeString( options.aside ) }
+				${ sanitizeString( options.aside ) }
 			</aside>
 		`;
 	}

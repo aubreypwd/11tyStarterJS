@@ -13,7 +13,7 @@ export default class SectionHeader {
 			...options,
 		};
 
-		const sectionName = data.functions.sanitizeClassName( options.sectionName ) || 'SectionHeader';
+		const sectionName = sanitizeClassName( options.sectionName ) || 'SectionHeader';
 		const eyebrowClass = options.useEyebrowStyle ? 'Eyebrow' : '';
 
 		return /* html */ `
@@ -21,7 +21,7 @@ export default class SectionHeader {
 			<header class="
 				SectionHeader
 				${ sectionName }__header
-				${ data.functions.sanitizeClassName( options.className ) } ${ eyebrowClass }">
+				${ sanitizeClassName( options.className ) } ${ eyebrowClass }">
 
 					${ data.partials.Eyebrow.render( data, {
 						text: options.eyebrow,
@@ -33,8 +33,8 @@ export default class SectionHeader {
 					<${ options.headingTag ?? 'h2' } class="
 						SectionHeader__heading
 						${ sectionName }__heading
-						${ data.functions.sanitizeClassName( options.headingClassName ) } ${ eyebrowClass }">
-							${ data.functions.sanitizeString( options.heading ) }
+						${ sanitizeClassName( options.headingClassName ) } ${ eyebrowClass }">
+							${ sanitizeString( options.heading ) }
 					</${ options.headingTag ?? 'h2' }>
 
 					${ this.maybeRenderDescription( data, options ) }
@@ -50,7 +50,7 @@ export default class SectionHeader {
 
 		return /* html */ `
 			<div class="SectionHeader__description">
-				${ data.functions.sanitizeString( options.description, { markdown: 'outer' } ) }
+				${ sanitizeString( options.description, { markdown: 'outer' } ) }
 			</div>
 		`;
 	}

@@ -44,7 +44,7 @@ export default class About {
 					} ) }
 
 					<div class="About__info-content">
-						${ data.functions.sanitizeString( options.content, { markdown: 'outer' } ) }
+						${ sanitizeString( options.content, { markdown: 'outer' } ) }
 					</div>
 				</div>
 			`,

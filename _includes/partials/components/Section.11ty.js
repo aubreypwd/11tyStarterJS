@@ -11,7 +11,7 @@ export default class Section {
 			...options,
 		};
 
-		const sectionName = data.functions.sanitizeClassName( options.sectionName );
+		const sectionName = sanitizeClassName( options.sectionName );
 
 		if ( '' === sectionName ) {
 			throw new TypeError( 'options.sectionName must contain a valid class name.' );
@@ -23,15 +23,15 @@ export default class Section {
 
 		return /* html */ `
 
-			<${ options.sectionElement?.tag ?? 'section' } id="${ data.functions.sanitizeToDashes( sectionName ) }"
+			<${ options.sectionElement?.tag ?? 'section' } id="${ sanitizeToDashes( sectionName ) }"
 				class="
 					Section
 					${ sectionName }
-					${ data.functions.sanitizeClassName( options.className ) }
+					${ sanitizeClassName( options.className ) }
 				">
 					<${ options.contentElement?.tag ?? 'div' } class="
 						Section__content
-						${ data.functions.sanitizeClassName( options.contentElement?.className ) }
+						${ sanitizeClassName( options.contentElement?.className ) }
 					">
 						${ options.content }
 					</${ options.contentElement?.tag ?? 'div' }>

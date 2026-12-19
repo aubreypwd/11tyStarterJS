@@ -35,10 +35,10 @@ export default class Image {
 				continue;
 			}
 
-			attributes[ name ] = 'class' === name ? data.functions.sanitizeClassName( value ) : value;
+			attributes[ name ] = 'class' === name ? sanitizeClassName( value ) : value;
 		}
 
-		return data.functions.createElement(
+		return createElement(
 			'img',
 			'',
 			attributes,

@@ -46,7 +46,7 @@ export default class Blog {
 			markup += /* html */ `
 				<article class="Blog__post">
 					<h2>
-						<a href="${ post.url }">${ data.functions.sanitizeString( post.data.Hero.heading ) }</a>
+						<a href="${ post.url }">${ sanitizeString( post.data.Hero.heading ) }</a>
 					</h2>
 
 					${ data.partials.PostDate.render( data, { date: post.date } ) }

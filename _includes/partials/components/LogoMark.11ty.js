@@ -12,7 +12,7 @@ export default class LogoMark {
 		};
 
 		return /* html */ `
-			<a href="/" title="Home" class="LogoMark" aria-label="${ data.functions.sanitizeString( `${ data.schema.localBusiness.name } home`, { html: false, markdown: false, attribute: true } ) }">
+			<a href="/" title="Home" class="LogoMark" aria-label="${ sanitizeString( `${ data.schema.localBusiness.name } home`, { html: false, markdown: false, attribute: true } ) }">
 				${ data.partials.Image.render( data, {
 					class: 'LogoMark__image',
 					src: 'alternate' === options.variation

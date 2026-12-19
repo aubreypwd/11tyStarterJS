@@ -14,9 +14,9 @@ export default class Button {
 			options = { ...options, umami: { ...options.umami, event: 'Button' } };
 		}
 
-		return data.functions.createElement(
+		return createElement(
 			'button',
-			data.functions.sanitizeString( options.content ),
+			sanitizeString( options.content ),
 			attributes,
 			options,
 		);

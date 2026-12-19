@@ -18,9 +18,9 @@ export default class Link {
 			options = { ...options, umami: { ...options.umami, event: 'Link' } };
 		}
 
-		return data.functions.createElement(
+		return createElement(
 			'a',
-			data.functions.sanitizeString( options.content ),
+			sanitizeString( options.content ),
 			attributes,
 			options,
 		);

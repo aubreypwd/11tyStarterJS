@@ -79,7 +79,7 @@ Eleventy passes that output to the layout as `data.content`. Leave `content` out
 Markdown files can use Nunjucks expressions, conditionals, and [shortcodes](shortcodes.js). For example, [ThankYouContact.md](md/ThankYouContact.md) renders a Link partial. Use the partial’s exact class name and put block partials on their own lines with blank lines around them.
 
 ```njk
-Call {{ functions.formatPhone( schema.localBusiness.telephone ) }}.
+Call {{ formatPhone( schema.localBusiness.telephone ) }}.
 
 {% partial "Link", { content: "Okay", attributes: { class: "Button", href: "/" } } %}
 ```
@@ -94,7 +94,7 @@ Home and Category pass `Services` to the shared [Services partial](_includes/par
 
 Partials use a consistent `render( data, options )` call when they need caller options; partials without options use `render( data )`. Put rendered child HTML in the named `content` option. The Section wrapper uses it for its child markup, while Content uses its own `content`, `renderMarkdown`, `contentVariation`, and optional `aside` settings.
 
-Layouts receive child output through `data.content`. Shared Markdown, escaping, date, and element helpers live in [_data/functions.js](_data/functions.js). The title separator lives in [_data/settings.js](_data/settings.js).
+Layouts receive child output through `data.content`. Shared Markdown, escaping, date, and element helpers live in [functions.js](functions.js) and are called directly. The title separator lives in [_data/settings.js](_data/settings.js).
 
 ## Current visual direction
 
