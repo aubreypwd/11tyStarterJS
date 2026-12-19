@@ -44,6 +44,7 @@ export default {
 			markdown: true, // Remove any markdown.
 			html: false, // Allow HTML to bubble up.
 			attribute: false, // Assume not for an attribute.
+			...options,
 		};
 
 		if ( true === options.attribute ) {
@@ -68,7 +69,16 @@ export default {
 	},
 
 	sanitizeHTML( content ) {
-		return content;
+
+		const container = templateDocument.createElement( 'div' );
+
+		container.innerHTML = String( content ?? '' );
+
+		while ( container.firstElementChild ) {
+			container.firstElementChild.remove();
+		}
+
+		return container.textContent;
 	},
 
 	sanitizeAttribute( content, base = '"' ) {
