@@ -37,14 +37,48 @@ export default {
 		return 'production' === process.env.CONTEXT;
 	},
 
+	sanitizeString( content, options = {} ) {
+
+		options = {
+			entities: true, // Convert entities by default.
+			markdown: true, // Remove any markdown.
+			html: false, // Allow HTML to bubble up.
+			attribute: false, // Assume not for an attribute.
+		};
+
+		if ( true === options.attribute ) {
+
+			// Sanitize for an attribute.
+			content = this.sanitizeAttribute( content );
+		}
+
+		if ( true === options.html ) {
+			content = this.sanitizeHTML( content );
+		}
+
+		if ( true === options.entities ) {
+			content = this.sanitizeEntities( content );
+		}
+
+		if ( true === options.markdown ) {
+			content = this.unmarkdown( content );
+		}
+
+		return content;
+	},
+
+	sanitizeHTML( content ) {
+		return content;
+	},
+
 	sanitizeAttribute( content, base = '"' ) {
 
 		if ( '"' === base ) {
-			return content.replace( /"/g, '&quot;' );
+			return this.sanitizeEntities( content.replace( /"/g, '&quot;' ) );
 		}
 
 		if ( "'" === base ) {
-			return content.replace( /'/g, '&#39;' );
+			return this.sanitizeEntities( content.replace( /'/g, '&#39;' ) );
 		}
 
 		throw new TypeError( 'Attribute base must be a single or double quote.' );
