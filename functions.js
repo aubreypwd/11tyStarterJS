@@ -28,8 +28,8 @@ export default {
 		return data.partials[ name ].render( data, options );
 	},
 
-	deepMerge( ...objects ) {
-		return Merge( {}, ...objects );
+	deepMerge( objectA, objectB ) {
+		return Merge( objectA, objectB );
 	},
 
 	dateToFormat( date, format ) {
