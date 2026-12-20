@@ -10,11 +10,20 @@ export default class About {
 			return '';
 		}
 
-		options = {
-			content: this.getAboutCopy(),
-			sectionHeader: {},
-			...options,
-		};
+		options = deepMerge(
+			{
+				content: this.getAboutCopy(),
+				sectionHeader: {
+					sectionName: 'About',
+					eyebrow: 'About Alex',
+					eyebrowTag: 'h2',
+					headingTag: 'span',
+					heading: 'Meet the Person Behind the Plan',
+					headingClassName: 'About__info-heading',
+				},
+			},
+			options
+		);
 
 		return renderPartial( data, 'Section', {
 			sectionName: 'About',
@@ -33,15 +42,7 @@ export default class About {
 
 				<div class="About__info">
 
-					${ renderPartial( data, 'SectionHeader', {
-						sectionName: 'About',
-						eyebrow: 'About Alex',
-						eyebrowTag: 'h2',
-						headingTag: 'span',
-						heading: 'Meet the Person Behind the Plan',
-						headingClassName: 'About__info-heading',
-						...options.sectionHeader,
-					} ) }
+					${ renderPartial( data, 'SectionHeader', options.sectionHeader ) }
 
 					<div class="About__info-content">
 						${ sanitizeString( options.content, { markdown: 'outer' } ) }

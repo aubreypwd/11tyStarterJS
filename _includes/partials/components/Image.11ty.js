@@ -11,11 +11,13 @@ export default class Image {
 			throw new TypeError( `Image ${ options.src } requires alt text. Use an empty string for decorative images.` );
 		}
 
-		options = {
-			loading: 'lazy',
-			decoding: 'async',
-			...options,
-		};
+		options = deepMerge(
+			{
+				loading: 'lazy',
+				decoding: 'async',
+			},
+			options
+		);
 
 		const attributes = {
 			src: options.src,

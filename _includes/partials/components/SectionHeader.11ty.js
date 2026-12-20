@@ -6,12 +6,14 @@ export default class SectionHeader {
 
 	render( data, options = {} ) {
 
-		options = {
-			sectionName: 'SectionHeader',
-			description: false,
-			eyebrow: false,
-			...options,
-		};
+		options = deepMerge(
+			{
+				sectionName: 'SectionHeader',
+				description: false,
+				eyebrow: false,
+			},
+			options
+		);
 
 		const sectionName = sanitizeClassName( options.sectionName ) || 'SectionHeader';
 		const eyebrowClass = options.useEyebrowStyle ? 'Eyebrow' : '';

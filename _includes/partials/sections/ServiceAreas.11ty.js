@@ -10,11 +10,18 @@ export default class ServiceAreas {
 			return '';
 		}
 
-		options = {
-			sectionHeader: {},
-			description: 'Northline & Co. serves the communities below. The map shows Central Park in New York as a sample location, not the business address.',
-			...options,
-		};
+		options = deepMerge(
+			{
+				sectionHeader: {
+					sectionName: 'ServiceAreas',
+					eyebrow: 'Nearby Neighborhoods & Communities',
+					heading: 'Serving Example City and Its Neighbors',
+					headingClassName: 'ServiceAreas__content-heading',
+				},
+				description: 'Northline & Co. serves the communities below. The map shows Central Park in New York as a sample location, not the business address.',
+			},
+			options
+		);
 
 		return renderPartial( data, 'Section',
 			{
@@ -34,13 +41,7 @@ export default class ServiceAreas {
 					</div>
 
 					<div class="ServiceAreas__content">
-						${ renderPartial( data, 'SectionHeader', {
-							sectionName: 'ServiceAreas',
-							eyebrow: 'Nearby Neighborhoods & Communities',
-							heading: 'Serving Example City and Its Neighbors',
-							headingClassName: 'ServiceAreas__content-heading',
-							...options.sectionHeader,
-						} ) }
+						${ renderPartial( data, 'SectionHeader', options.sectionHeader ) }
 
 						<p class="ServiceAreas__content-info">${ sanitizeString( options.description ) }</p>
 

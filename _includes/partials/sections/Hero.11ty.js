@@ -10,11 +10,13 @@ export default class Hero {
 			return '';
 		}
 
-		options = {
-			showCallsToAction: true,
-			locationLabel: `${ data.schema.localBusiness.address.addressLocality }, ${ data.schema.localBusiness.address.addressRegion }`,
-			...options,
-		};
+		options = deepMerge(
+			{
+				showCallsToAction: true,
+				locationLabel: `${ data.schema.localBusiness.address.addressLocality }, ${ data.schema.localBusiness.address.addressRegion }`,
+			},
+			options
+		);
 
 		if ( 'string' !== typeof options.heading || ! options.heading.trim() ) {
 			throw new TypeError( 'Hero requires a heading.' );

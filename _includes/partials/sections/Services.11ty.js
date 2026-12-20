@@ -20,10 +20,12 @@ export default class Services {
 
 		return /* html */ `
 
-			${ renderPartial( data, 'SectionHeader', {
-				sectionName: 'Category',
-				...options.sectionHeader,
-			} ) }
+			${ renderPartial( data, 'SectionHeader', deepMerge(
+				{
+					sectionName: 'Category',
+				},
+				options.sectionHeader
+			) ) }
 
 			${ this.renderServices( data, options ) }
 		`;

@@ -14,8 +14,13 @@ export default class Link {
 			attributes[ 'aria-current' ] = 'page';
 		}
 
-		if ( options.umami && ! options.umami.event ) {
-			options = { ...options, umami: { ...options.umami, event: 'Link' } };
+		if ( options.umami ) {
+			options = deepMerge(
+				{
+					umami: { event: 'Link' },
+				},
+				options
+			);
 		}
 
 		return createElement(

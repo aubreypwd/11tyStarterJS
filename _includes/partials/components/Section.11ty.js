@@ -6,10 +6,12 @@ export default class Section {
 
 	render( data, options = {} ) {
 
-		options = {
-			content: '',
-			...options,
-		};
+		options = deepMerge(
+			{
+				content: '',
+			},
+			options
+		);
 
 		const sectionName = sanitizeClassName( options.sectionName );
 

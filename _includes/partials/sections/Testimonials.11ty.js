@@ -10,24 +10,25 @@ export default class Testimonials {
 			return '';
 		}
 
-		options = {
-			sectionHeader: {},
-			sampleNote: 'These are invented examples, not reviews from real customers.',
-			actionLabel: 'Explore the Sample Stories',
-			actionUrl: '#',
-			...options,
-		};
+		options = deepMerge(
+			{
+				sectionHeader: {
+					sectionName: 'Testimonials',
+					heading: 'Sample Customer Stories',
+				},
+				sampleNote: 'These are invented examples, not reviews from real customers.',
+				actionLabel: 'Explore the Sample Stories',
+				actionUrl: '#',
+			},
+			options
+		);
 
 		return renderPartial( data, 'Section',
 			{
 				sectionName: 'Testimonials',
 				content: /* html */ `
 
-					${ renderPartial( data, 'SectionHeader', {
-						sectionName: 'Testimonials',
-						heading: 'Sample Customer Stories',
-						...options.sectionHeader,
-					} ) }
+					${ renderPartial( data, 'SectionHeader', options.sectionHeader ) }
 
 					<p class="Testimonials__sample-note">${ sanitizeString( options.sampleNote ) }</p>
 					<ul class="Testimonials__list">

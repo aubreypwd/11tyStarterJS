@@ -1,4 +1,4 @@
-import { Merge } from '@11ty/eleventy-utils';
+import { isPlainObject } from '@11ty/eleventy-utils';
 import { DateTime } from 'luxon';
 import markdownIt from 'markdown-it';
 import markdownItAnchor from 'markdown-it-anchor';
@@ -28,8 +28,32 @@ export default {
 		return data.partials[ name ].render( data, options );
 	},
 
-	deepMerge( objectA, objectB ) {
-		return Merge( objectA, objectB );
+	deepMerge( defaults, overrides ) {
+
+		// A list replaces the whole value, even when the new list is empty.
+		if ( Array.isArray( overrides ) ) {
+			return overrides.slice();
+		}
+
+		if ( Array.isArray( defaults ) ) {
+			return undefined === overrides
+				? defaults.slice()
+				: { ...overrides };
+		}
+
+		const merged = { ...defaults, ...overrides };
+
+		// Only nested plain objects merge. Arrays and explicit values like false replace defaults.
+		for ( const key of Object.keys( overrides ?? {} ) ) {
+			if ( isPlainObject( defaults[ key ] ) && isPlainObject( overrides[ key ] ) ) {
+				merged[ key ] = deepMerge(
+					defaults[ key ],
+					overrides[ key ]
+				);
+			}
+		}
+
+		return merged;
 	},
 
 	dateToFormat( date, format ) {
@@ -50,12 +74,14 @@ export default {
 
 		content = String( content ?? '' );
 
-		options = {
-			entities: true, // Convert entities by default.
-			html: true, // Keep HTML in rendered content.
-			attribute: false, // Assume not for an attribute.
-			...options,
-		};
+		options = deepMerge(
+			{
+				entities: true, // Convert entities by default.
+				html: true, // Keep HTML in rendered content.
+				attribute: false, // Assume not for an attribute.
+			},
+			options
+		);
 
 		// Without HTML, leave Markdown literal unless the caller asks to strip it.
 		if ( 'undefined' === typeof options.markdown ) {
@@ -160,43 +186,45 @@ export default {
 
 	sanitizeEntities( content, otherEntities = {} ) {
 
-		const entities = {
-			'\u00a0': '&nbsp;',
-			'\u00a1': '&iexcl;',
-			'\u00a2': '&cent;',
-			'\u00a3': '&pound;',
-			'\u00a4': '&curren;',
-			'\u00a5': '&yen;',
-			'\u00a7': '&sect;',
-			'\u00a9': '&copy;',
-			'\u00ab': '&laquo;',
-			'\u00ae': '&reg;',
-			'\u00b0': '&deg;',
-			'\u00b1': '&plusmn;',
-			'\u00b2': '&sup2;',
-			'\u00b3': '&sup3;',
-			'\u00b5': '&micro;',
-			'\u00b6': '&para;',
-			'\u00b7': '&middot;',
-			'\u00bb': '&raquo;',
-			'\u00bc': '&frac14;',
-			'\u00bd': '&frac12;',
-			'\u00be': '&frac34;',
-			'\u00bf': '&iquest;',
-			'\u00d7': '&times;',
-			'\u00f7': '&divide;',
-			'\u2013': '&ndash;',
-			'\u2014': '&mdash;',
-			'\u2018': '&lsquo;',
-			'\u2019': '&rsquo;',
-			'\u201c': '&ldquo;',
-			'\u201d': '&rdquo;',
-			'\u2022': '&bull;',
-			'\u2026': '&hellip;',
-			'\u20ac': '&euro;',
-			'\u2122': '&trade;',
-			...otherEntities,
-		};
+		const entities = deepMerge(
+			{
+				'\u00a0': '&nbsp;',
+				'\u00a1': '&iexcl;',
+				'\u00a2': '&cent;',
+				'\u00a3': '&pound;',
+				'\u00a4': '&curren;',
+				'\u00a5': '&yen;',
+				'\u00a7': '&sect;',
+				'\u00a9': '&copy;',
+				'\u00ab': '&laquo;',
+				'\u00ae': '&reg;',
+				'\u00b0': '&deg;',
+				'\u00b1': '&plusmn;',
+				'\u00b2': '&sup2;',
+				'\u00b3': '&sup3;',
+				'\u00b5': '&micro;',
+				'\u00b6': '&para;',
+				'\u00b7': '&middot;',
+				'\u00bb': '&raquo;',
+				'\u00bc': '&frac14;',
+				'\u00bd': '&frac12;',
+				'\u00be': '&frac34;',
+				'\u00bf': '&iquest;',
+				'\u00d7': '&times;',
+				'\u00f7': '&divide;',
+				'\u2013': '&ndash;',
+				'\u2014': '&mdash;',
+				'\u2018': '&lsquo;',
+				'\u2019': '&rsquo;',
+				'\u201c': '&ldquo;',
+				'\u201d': '&rdquo;',
+				'\u2022': '&bull;',
+				'\u2026': '&hellip;',
+				'\u20ac': '&euro;',
+				'\u2122': '&trade;',
+			},
+			otherEntities
+		);
 
 		// Keep existing entities and common ampersand operators intact.
 		return String( content ?? '' ).replace(

@@ -13,13 +13,15 @@ export default class Blog {
 	render( data ) {
 
 		return /* html */ `
-			${ renderPartial( data, 'Hero', {
-				heading: data.archive.tag
-					? `Blog ${ data.settings.titleSeparator } ${ data.archive.tag }`
-					: 'Blog',
-				showCallsToAction: false,
-				...data.Hero,
-			} ) }
+			${ renderPartial( data, 'Hero', deepMerge(
+				{
+					heading: data.archive.tag
+						? `Blog ${ data.settings.titleSeparator } ${ data.archive.tag }`
+						: 'Blog',
+					showCallsToAction: false,
+				},
+				data.Hero
+			) ) }
 
 			${ renderPartial( data, 'Section', {
 				sectionName: 'Blog',

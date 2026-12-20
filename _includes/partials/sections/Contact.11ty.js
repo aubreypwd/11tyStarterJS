@@ -10,11 +10,24 @@ export default class Contact {
 			return '';
 		}
 
-		options = {
-			detailsSectionHeader: {},
-			formSectionHeader: {},
-			...options,
-		};
+		options = deepMerge(
+			{
+				detailsSectionHeader: {
+					sectionName: 'Contact',
+					className: 'Contact__right-header',
+					useEyebrowStyle: true,
+					heading: 'Contact Details',
+					headingClassName: 'Contact__right-heading',
+				},
+				formSectionHeader: {
+					sectionName: 'Contact',
+					className: 'Contact__left-header',
+					heading: 'Contact Us',
+					headingClassName: 'Contact__left-heading',
+				},
+			},
+			options
+		);
 
 		return renderPartial( data, 'Section', {
 			sectionName: 'Contact',
@@ -26,14 +39,7 @@ export default class Contact {
 
 					<div class="Contact__right">
 
-						${ renderPartial( data, 'SectionHeader', {
-							sectionName: 'Contact',
-							className: 'Contact__right-header',
-							useEyebrowStyle: true,
-							heading: 'Contact Details',
-							headingClassName: 'Contact__right-heading',
-							...options.detailsSectionHeader,
-						} ) }
+						${ renderPartial( data, 'SectionHeader', options.detailsSectionHeader ) }
 
 						<div class="Contact__right-buttons">
 
@@ -112,13 +118,7 @@ export default class Contact {
 
 		return /* html */ `
 
-			${ renderPartial( data, 'SectionHeader', {
-				sectionName: 'Contact',
-				className: 'Contact__left-header',
-				heading: 'Contact Us',
-				headingClassName: 'Contact__left-heading',
-				...options.formSectionHeader,
-			} ) }
+			${ renderPartial( data, 'SectionHeader', options.formSectionHeader ) }
 
 			<form netlify name="Contact Alex" method="post" class="Contact__form" action="/thank-you-for-contacting-us/" aria-label="Contact Alex">
 
@@ -191,7 +191,12 @@ export default class Contact {
 
 	renderInput( data, field, id ) {
 
-		const attributes = { id, ...field };
+		const attributes = deepMerge(
+			{
+				id,
+			},
+			field
+		);
 
 		if ( true === field.required ) {
 			attributes.required = '';

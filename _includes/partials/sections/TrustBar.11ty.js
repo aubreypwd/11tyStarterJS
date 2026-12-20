@@ -6,10 +6,12 @@ export default class TrustBar {
 
 	render( data, options = {} ) {
 
-		options = {
-			render: true,
-			...options,
-		};
+		options = deepMerge(
+			{
+				render: true,
+			},
+			options
+		);
 
 		if ( false === options.render ) {
 			return '';

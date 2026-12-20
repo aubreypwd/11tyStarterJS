@@ -13,10 +13,12 @@ export default class Category {
 		}
 
 		return /* html */ `
-			${ renderPartial( data, 'Hero', {
-				variation: 'lab',
-				...data.Hero,
-			} ) }
+			${ renderPartial( data, 'Hero', deepMerge(
+				{
+					variation: 'lab',
+				},
+				data.Hero
+			) ) }
 
 			${ false === data.Hero?.render
 				? ''

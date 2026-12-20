@@ -14,10 +14,12 @@ export default class Header {
 			return '';
 		}
 
-		options = {
-			showPrimaryCTA: true,
-			...options,
-		};
+		options = deepMerge(
+			{
+				showPrimaryCTA: true,
+			},
+			options
+		);
 
 		const analyticsLocation = 'Header';
 

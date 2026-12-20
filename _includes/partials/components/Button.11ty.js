@@ -10,8 +10,13 @@ export default class Button {
 		const attributes = { ...options.attributes };
 		attributes.class = `Button ${ attributes.class ?? '' }`.trim();
 
-		if ( options.umami && ! options.umami.event ) {
-			options = { ...options, umami: { ...options.umami, event: 'Button' } };
+		if ( options.umami ) {
+			options = deepMerge(
+				{
+					umami: { event: 'Button' },
+				},
+				options
+			);
 		}
 
 		return createElement(

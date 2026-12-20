@@ -6,10 +6,12 @@ export default class ContentPhoto {
 
 	render( data, options = {} ) {
 
-		options = {
-			reverse: false,
-			...options,
-		};
+		options = deepMerge(
+			{
+				reverse: false,
+			},
+			options
+		);
 
 		return /* html */ `
 

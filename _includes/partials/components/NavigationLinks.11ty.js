@@ -2,13 +2,15 @@ export default class NavigationLinks {
 
 	render( data, options = {} ) {
 
-		const links = {
-			Home: '/',
-			'About Alex': '#about',
-			Services: '/#services',
-			Blog: '/blog/',
-			...options.additionalLinks,
-		};
+		const links = deepMerge(
+			{
+				Home: '/',
+				'About Alex': '#about',
+				Services: '/#services',
+				Blog: '/blog/',
+			},
+			options.additionalLinks
+		);
 
 		let markup = '';
 

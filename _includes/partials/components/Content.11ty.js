@@ -6,13 +6,15 @@ export default class Content {
 
 	render( data, options = {} ) {
 
-		options = {
-			content: '',
-			aside: false,
-			renderMarkdown: true,
-			contentVariation: 'default',
-			...options,
-		};
+		options = deepMerge(
+			{
+				content: '',
+				aside: false,
+				renderMarkdown: true,
+				contentVariation: 'default',
+			},
+			options
+		);
 
 		const variation = sanitizeClassName( options.contentVariation ) || 'default';
 

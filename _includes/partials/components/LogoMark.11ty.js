@@ -6,10 +6,12 @@ export default class LogoMark {
 
 	render( data, options = {} ) {
 
-		options = {
-			variation: 'default',
-			...options,
-		};
+		options = deepMerge(
+			{
+				variation: 'default',
+			},
+			options
+		);
 
 		return /* html */ `
 			<a href="/" title="Home" class="LogoMark" aria-label="${ sanitizeString( `${ data.schema.localBusiness.name } home`, { html: false, markdown: false, attribute: true } ) }">

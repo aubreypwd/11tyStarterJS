@@ -6,13 +6,18 @@ export default class PageContent {
 			return '';
 		}
 
+		options = deepMerge(
+			{
+				renderMarkdown: false,
+			},
+			options
+		);
+
+		options.content = data.content;
+
 		return renderPartial( data, 'Section', {
 			sectionName: options.sectionName ?? 'Page__content',
-			content: renderPartial( data, 'Content', {
-				renderMarkdown: false,
-				...options,
-				content: data.content,
-			} ),
+			content: renderPartial( data, 'Content', options ),
 		} );
 	}
 }

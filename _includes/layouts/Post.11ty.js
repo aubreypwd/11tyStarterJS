@@ -16,13 +16,15 @@ export default class Post {
 					// Base has already appended the business name to the browser title.
 					const suffix = ` ${ data.settings.titleSeparator } ${ data.schema.localBusiness.name }`;
 
-					return {
-						heading: data.title.endsWith( suffix )
-							? data.title.slice( 0, -suffix.length )
-							: data.title,
-						description: data.description,
-						...data.Hero,
-					};
+					return deepMerge(
+						{
+							heading: data.title.endsWith( suffix )
+								? data.title.slice( 0, -suffix.length )
+								: data.title,
+							description: data.description,
+						},
+						data.Hero
+					);
 				},
 
 				layoutSchema( data ) {
@@ -47,15 +49,17 @@ export default class Post {
 	render( data ) {
 
 		return /* html */ `
-			${ renderPartial( data, 'Hero', {
-				variation: 'blog',
-				date: data.page.date,
-				categories: renderPartial( data, 'TagLinks', {
-					tags: data.tags,
-					slugify: this.slugify,
-				} ),
-				...data.Hero,
-			} ) }
+			${ renderPartial( data, 'Hero', deepMerge(
+				{
+					variation: 'blog',
+					date: data.page.date,
+					categories: renderPartial( data, 'TagLinks', {
+						tags: data.tags,
+						slugify: this.slugify,
+					} ),
+				},
+				data.Hero
+			) ) }
 
 			${ renderPartial( data, 'Section', {
 				sectionName: 'Post',
