@@ -6,9 +6,9 @@ export default class Services {
 			return '';
 		}
 
-		return data.partials.Section.render( data, {
+		return renderPartial( data, 'Section', {
 			sectionName: options.sectionName ?? 'Category__section',
-			content: data.partials.Content.render( data, {
+			content: renderPartial( data, 'Content', {
 				contentVariation: options.contentVariation ?? 'category',
 				renderMarkdown: options.renderMarkdown ?? false,
 				content: this.renderServicesContent( data, options ),
@@ -20,7 +20,7 @@ export default class Services {
 
 		return /* html */ `
 
-			${ data.partials.SectionHeader.render( data, {
+			${ renderPartial( data, 'SectionHeader', {
 				sectionName: 'Category',
 				...options.sectionHeader,
 			} ) }
@@ -35,7 +35,7 @@ export default class Services {
 
 		for ( const service of options.items ?? [] ) {
 
-			const cta = data.partials.Link.render( data, {
+			const cta = renderPartial( data, 'Link', {
 				content: 'Learn More',
 				umami: {
 					event: data.events.bookNowCTA,
@@ -64,7 +64,7 @@ export default class Services {
 				continue;
 			}
 
-			markup += data.partials.ContentPhoto.render( data, {
+			markup += renderPartial( data, 'ContentPhoto', {
 				image: service.image,
 				alt: service.alt,
 				reverse: service.reverse,

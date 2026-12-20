@@ -13,7 +13,7 @@ export default class LogoMark {
 
 		return /* html */ `
 			<a href="/" title="Home" class="LogoMark" aria-label="${ sanitizeString( `${ data.schema.localBusiness.name } home`, { html: false, markdown: false, attribute: true } ) }">
-				${ data.partials.Image.render( data, {
+				${ renderPartial( data, 'Image', {
 					class: 'LogoMark__image',
 					src: 'alternate' === options.variation
 						? 'https://placehold.co/320x100?text=Northline+%26+Co.'

@@ -33,7 +33,7 @@ export default class TrustBar {
 			},
 		];
 
-		return data.partials.Section.render( data, {
+		return renderPartial( data, 'Section', {
 			sectionName: 'TrustBar',
 			content: /* html */ `
 				<ul class="TrustBar__proofs">

@@ -81,7 +81,7 @@ Markdown files can use Nunjucks expressions, conditionals, and [shortcodes](shor
 ```njk
 Call {{ formatPhone( schema.localBusiness.telephone ) }}.
 
-{% partial "Link", { content: "Okay", attributes: { class: "Button", href: "/" } } %}
+{% renderPartial "Link", { content: "Okay", attributes: { class: "Button", href: "/" } } %}
 ```
 
 Home, Category, and Page display the optional body after TrustBar. Blog displays it above the posts on each archive page.
@@ -92,7 +92,7 @@ Only `Hero.heading` is required for the default variation. LAB also requires `He
 
 Home and Category pass `Services` to the shared [Services partial](_includes/partials/sections/Services.11ty.js). Edit `Services.sectionHeader` and `Services.items` on each page.
 
-Partials use a consistent `render( data, options )` call when they need caller options; partials without options use `render( data )`. Put rendered child HTML in the named `content` option. The Section wrapper uses it for its child markup, while Content uses its own `content`, `renderMarkdown`, `contentVariation`, and optional `aside` settings.
+In JavaScript, call `renderPartial( data, 'Services', data.Services )` or omit the options with `renderPartial( data, 'Address' )`. The Markdown shortcode supplies the current page data automatically. Put rendered child HTML in the named `content` option. The Section wrapper uses it for its child markup, while Content uses its own `content`, `renderMarkdown`, `contentVariation`, and optional `aside` settings.
 
 Layouts receive child output through `data.content`. Shared Markdown, escaping, date, and element helpers live in [functions.js](functions.js) and are called directly. The title separator lives in [_data/settings.js](_data/settings.js).
 

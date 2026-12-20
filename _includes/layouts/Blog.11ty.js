@@ -13,7 +13,7 @@ export default class Blog {
 	render( data ) {
 
 		return /* html */ `
-			${ data.partials.Hero.render( data, {
+			${ renderPartial( data, 'Hero', {
 				heading: data.archive.tag
 					? `Blog ${ data.settings.titleSeparator } ${ data.archive.tag }`
 					: 'Blog',
@@ -21,16 +21,16 @@ export default class Blog {
 				...data.Hero,
 			} ) }
 
-			${ data.partials.Section.render( data, {
+			${ renderPartial( data, 'Section', {
 				sectionName: 'Blog',
-				content: data.partials.Content.render( data, {
+				content: renderPartial( data, 'Content', {
 					renderMarkdown: false,
 					content: data.content + this.renderPosts( data ),
 				} ),
 			} ) }
 
-			${ data.partials.About.render( data ) }
-			${ data.partials.Contact.render( data ) }
+			${ renderPartial( data, 'About' ) }
+			${ renderPartial( data, 'Contact' ) }
 		`;
 	}
 
@@ -49,14 +49,14 @@ export default class Blog {
 						<a href="${ post.url }">${ sanitizeString( post.data.Hero.heading ) }</a>
 					</h2>
 
-					${ data.partials.PostDate.render( data, { date: post.date } ) }
+					${ renderPartial( data, 'PostDate', { date: post.date } ) }
 
 					${ post.content }
 				</article>
 			`;
 		}
 
-		return markup + data.partials.PostNavigation.render( data, {
+		return markup + renderPartial( data, 'PostNavigation', {
 			previous: data.archive.previous,
 			next: data.archive.next,
 			label: 'page',

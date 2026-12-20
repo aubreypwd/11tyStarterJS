@@ -1,7 +1,7 @@
 export default class PrimaryCTA {
 
 	render( data, options = {} ) {
-		return data.partials.Link.render( data, {
+		return renderPartial( data, 'Link', {
 			content: options.label ?? 'Book Now',
 			attributes: {
 				class: `Button PrimaryCTA ${ sanitizeClassName( options.className ) }`.trim(),

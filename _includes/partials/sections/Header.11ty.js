@@ -21,7 +21,7 @@ export default class Header {
 
 		const analyticsLocation = 'Header';
 
-		return data.partials.Section.render( data,
+		return renderPartial( data, 'Section',
 			{
 				sectionName: 'Header',
 				sectionElement: {
@@ -30,10 +30,11 @@ export default class Header {
 				content: /* html */ `
 
 					<div class="Header__logo-menu">
-						${ data.partials.LogoMark.render( data ) }
+						${ renderPartial( data, 'LogoMark' ) }
 
-						${ data.partials.Button.render(
+						${ renderPartial(
 							data,
+							'Button',
 							{
 								content: '<svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--!Font Awesome Free v5.15.4 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2026 Fonticons, Inc.--><path d="M16 132h416c8.837 0 16-7.163 16-16V76c0-8.837-7.163-16-16-16H16C7.163 60 0 67.163 0 76v40c0 8.837 7.163 16 16 16zm0 160h416c8.837 0 16-7.163 16-16v-40c0-8.837-7.163-16-16-16H16c-8.837 0-16 7.163-16 16v40c0 8.837 7.163 16 16 16zm0 160h416c8.837 0 16-7.163 16-16v-40c0-8.837-7.163-16-16-16H16c-8.837 0-16 7.163-16 16v40c0 8.837 7.163 16 16 16z"/></svg>',
 								attributes: {
@@ -53,7 +54,7 @@ export default class Header {
 
 						<ul class="Header__navigation-list">
 
-							${ data.partials.NavigationLinks.render( data, {
+							${ renderPartial( data, 'NavigationLinks', {
 								analyticsLocation: analyticsLocation,
 								itemClassName: 'Header__item',
 								linkClassName: 'Header__link',
@@ -63,12 +64,12 @@ export default class Header {
 
 					<div class="Header__buttons">
 
-						${ data.partials.SecondaryCTA.render( data, {
+						${ renderPartial( data, 'SecondaryCTA', {
 							analyticsLocation: analyticsLocation,
 							className: 'Header__button-call',
 						} ) }
 
-						${ options.showPrimaryCTA ? data.partials.PrimaryCTA.render( data, {
+						${ options.showPrimaryCTA ? renderPartial( data, 'PrimaryCTA', {
 							analyticsLocation: analyticsLocation,
 							className: 'Header__button-schedule',
 							label: 'Book Now',

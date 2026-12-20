@@ -17,7 +17,7 @@ export default class ContentPhoto {
 
 				<!-- Image -->
 				<div class="Content__photo-block">
-					${ data.partials.Image.render( data, {
+					${ renderPartial( data, 'Image', {
 						class: 'Content__photo-placeholder',
 						src: options.image,
 						alt: options.alt,

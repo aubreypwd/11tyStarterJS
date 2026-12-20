@@ -9,19 +9,19 @@ export default class Home {
 	render( data ) {
 
 		return /* html */ `
-			${ data.partials.Hero.render( data, data.Hero ) }
+			${ renderPartial( data, 'Hero', data.Hero ) }
 
 			${ false === data.Hero?.render
 				? ''
-				: data.partials.TrustBar.render( data, data.TrustBar ) }
+				: renderPartial( data, 'TrustBar', data.TrustBar ) }
 
-			${ data.partials.PageContent.render( data, data.PageContent ) }
+			${ renderPartial( data, 'PageContent', data.PageContent ) }
 
-			${ data.partials.About.render( data, data.About ) }
-			${ data.partials.Testimonials.render( data, data.Testimonials ) }
-			${ data.partials.Services.render( data, data.Services ) }
-			${ data.partials.Contact.render( data, data.Contact ) }
-			${ data.partials.ServiceAreas.render( data, data.ServiceAreas ) }
+			${ renderPartial( data, 'About', data.About ) }
+			${ renderPartial( data, 'Testimonials', data.Testimonials ) }
+			${ renderPartial( data, 'Services', data.Services ) }
+			${ renderPartial( data, 'Contact', data.Contact ) }
+			${ renderPartial( data, 'ServiceAreas', data.ServiceAreas ) }
 		`;
 	}
 }

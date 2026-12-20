@@ -19,6 +19,15 @@ const templateDocument = new JSDOM().window.document;
 
 export default {
 
+	renderPartial( data, name, options = {} ) {
+
+		if ( false === Object.hasOwn( data.partials, name ) ) {
+			throw new Error( `Unknown partial called: ${ name }` );
+		}
+
+		return data.partials[ name ].render( data, options );
+	},
+
 	deepMerge( ...objects ) {
 		return Merge( {}, ...objects );
 	},

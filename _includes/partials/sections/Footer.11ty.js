@@ -13,7 +13,7 @@ export default class Footer {
 		return /* html */ `
 			<footer class="Footer">
 				<div class="Footer__content">
-					${ data.partials.Section.render( data,
+					${ renderPartial( data, 'Section',
 						{
 							sectionName: 'Footer',
 							sectionElement: {
@@ -43,7 +43,7 @@ export default class Footer {
 				<span class="Footer__column-heading">Contact</span>
 
 				<div class="Footer__column-content">
-					${ data.partials.Address.render( data ) }
+					${ renderPartial( data, 'Address' ) }
 				</div>
 			</div>
 
@@ -53,7 +53,7 @@ export default class Footer {
 
 				<div class="Footer__column-content">
 					<ul class="Footer__column-links">
-						${ data.partials.NavigationLinks.render( data, {
+						${ renderPartial( data, 'NavigationLinks', {
 							analyticsLocation: 'Footer',
 							itemClassName: 'Footer__column-links-link',
 							additionalLinks: {
@@ -70,7 +70,7 @@ export default class Footer {
 				<span class="Footer__column-heading">Hours</span>
 
 				<div class="Footer__column-content">
-					${ data.partials.BusinessHours.render( data ) }
+					${ renderPartial( data, 'BusinessHours' ) }
 				</div>
 			</div>
 
@@ -79,7 +79,7 @@ export default class Footer {
 
 					<div class="Footer__column-mark">
 
-						${ data.partials.LogoMark.render( data, {
+						${ renderPartial( data, 'LogoMark', {
 							variation: 'alternate',
 						} ) }
 

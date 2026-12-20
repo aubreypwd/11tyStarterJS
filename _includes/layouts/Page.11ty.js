@@ -9,17 +9,17 @@ export default class Page {
 	render( data ) {
 
 		return /* html */ `
-			${ data.partials.Hero.render( data, data.Hero ) }
+			${ renderPartial( data, 'Hero', data.Hero ) }
 
 			${ false === data.Hero?.render
 				? ''
-				: data.partials.TrustBar.render( data, data.TrustBar ) }
+				: renderPartial( data, 'TrustBar', data.TrustBar ) }
 
-			${ data.partials.PageContent.render( data, data.PageContent ) }
+			${ renderPartial( data, 'PageContent', data.PageContent ) }
 
-			${ data.partials.About.render( data, data.About ) }
-			${ data.partials.Testimonials.render( data, data.Testimonials ) }
-			${ data.partials.Contact.render( data, data.Contact ) }
+			${ renderPartial( data, 'About', data.About ) }
+			${ renderPartial( data, 'Testimonials', data.Testimonials ) }
+			${ renderPartial( data, 'Contact', data.Contact ) }
 		`;
 	}
 }

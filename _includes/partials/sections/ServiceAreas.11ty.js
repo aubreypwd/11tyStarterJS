@@ -16,7 +16,7 @@ export default class ServiceAreas {
 			...options,
 		};
 
-		return data.partials.Section.render( data,
+		return renderPartial( data, 'Section',
 			{
 				sectionName: 'ServiceAreas',
 				content: /* html */ `
@@ -34,7 +34,7 @@ export default class ServiceAreas {
 					</div>
 
 					<div class="ServiceAreas__content">
-						${ data.partials.SectionHeader.render( data, {
+						${ renderPartial( data, 'SectionHeader', {
 							sectionName: 'ServiceAreas',
 							eyebrow: 'Nearby Neighborhoods & Communities',
 							heading: 'Serving Example City and Its Neighbors',

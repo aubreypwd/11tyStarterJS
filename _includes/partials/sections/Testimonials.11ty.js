@@ -18,12 +18,12 @@ export default class Testimonials {
 			...options,
 		};
 
-		return data.partials.Section.render( data,
+		return renderPartial( data, 'Section',
 			{
 				sectionName: 'Testimonials',
 				content: /* html */ `
 
-					${ data.partials.SectionHeader.render( data, {
+					${ renderPartial( data, 'SectionHeader', {
 						sectionName: 'Testimonials',
 						heading: 'Sample Customer Stories',
 						...options.sectionHeader,
@@ -35,7 +35,7 @@ export default class Testimonials {
 					</ul>
 
 					<div class="Testimonials__actions">
-						${ data.partials.Link.render( data, {
+						${ renderPartial( data, 'Link', {
 							content: options.actionLabel,
 							attributes: {
 					class: 'Button Button--centered',
@@ -84,7 +84,7 @@ export default class Testimonials {
 					</blockquote>
 
 					<figcaption class="Testimonials__caption">
-						${ data.partials.Link.render( data, {
+						${ renderPartial( data, 'Link', {
 							content: testimonial.name,
 							attributes: {
 								href: testimonial.reviewUrl,

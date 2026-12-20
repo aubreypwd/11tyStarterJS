@@ -16,12 +16,12 @@ export default class About {
 			...options,
 		};
 
-		return data.partials.Section.render( data, {
+		return renderPartial( data, 'Section', {
 			sectionName: 'About',
 			content: /* html */ `
 				<div class="About__photo">
 					<div class="About__photo-container">
-						${ data.partials.Image.render( data, {
+						${ renderPartial( data, 'Image', {
 							class: 'About__photo-image',
 							src: 'https://placehold.co/600x600?text=Team+Portrait',
 							alt: 'Team portrait placeholder',
@@ -33,7 +33,7 @@ export default class About {
 
 				<div class="About__info">
 
-					${ data.partials.SectionHeader.render( data, {
+					${ renderPartial( data, 'SectionHeader', {
 						sectionName: 'About',
 						eyebrow: 'About Alex',
 						eyebrowTag: 'h2',

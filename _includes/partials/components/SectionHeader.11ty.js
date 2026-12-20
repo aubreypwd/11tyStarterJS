@@ -23,7 +23,7 @@ export default class SectionHeader {
 				${ sectionName }__header
 				${ sanitizeClassName( options.className ) } ${ eyebrowClass }">
 
-					${ data.partials.Eyebrow.render( data, {
+					${ renderPartial( data, 'Eyebrow', {
 						text: options.eyebrow,
 						tag: options.eyebrowTag,
 						className: 'SectionHeader__eyebrow',

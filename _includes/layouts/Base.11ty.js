@@ -140,7 +140,7 @@ export default class Base {
 					<style>${ data.enqueue.styles }</style>
 					<style>${ this.getBundle( 'css' ) }</style>
 
-					${ data.partials.Schema.render( data ) }
+					${ renderPartial( data, 'Schema' ) }
 					<!-- Paste your Umami analytics script here. -->
 				</head>
 
@@ -148,14 +148,14 @@ export default class Base {
 					<a href="#main" id="skip-link" class="SkipLink VisuallyHidden Button">Skip to main content</a>
 
 					<!-- Header -->
-					${ data.partials.Header.render( data, data.Header ?? {} ) }
+					${ renderPartial( data, 'Header', data.Header ?? {} ) }
 
 					<main id="main" class="Site__main">
 						${ data.content }
 					</main>
 
 					<!-- Footer -->
-					${ data.partials.Footer.render( data, data.Footer ?? {} ) }
+					${ renderPartial( data, 'Footer', data.Footer ?? {} ) }
 
 					<!-- Scripts -->
 					<script type="module">

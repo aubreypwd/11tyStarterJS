@@ -14,4 +14,4 @@ Alex will review your message and follow up to talk through your project priorit
 
 You can review our service categories while you wait.
 
-{% partial "Link", { content: "Okay", attributes: { class: "Button", href: "/" } } %}
+{% renderPartial "Link", { content: "Okay", attributes: { class: "Button", href: "/" } } %}

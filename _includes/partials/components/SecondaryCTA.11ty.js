@@ -4,7 +4,7 @@ export default class SecondaryCTA {
 
 		const phone = formatPhone( data.schema.localBusiness.telephone );
 
-		return data.partials.Link.render( data, {
+		return renderPartial( data, 'Link', {
 			content: phone,
 			attributes: {
 				href: `tel:${ data.schema.localBusiness.telephone }`,

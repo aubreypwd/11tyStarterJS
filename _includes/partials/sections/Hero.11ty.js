@@ -26,7 +26,7 @@ export default class Hero {
 				throw new TypeError( 'The LAB Hero requires a headline.' );
 			}
 
-			return data.partials.Section.render( data, {
+			return renderPartial( data, 'Section', {
 				sectionName: 'Hero',
 				content: /* html */ `
 					<div class="Hero__content Hero__content--lab">
@@ -61,7 +61,7 @@ export default class Hero {
 
 		if ( 'blog' === options.variation ) {
 
-			return data.partials.Section.render( data, {
+			return renderPartial( data, 'Section', {
 				sectionName: 'Hero',
 				content: /* html */ `
 					<div class="Hero__content Hero__content--blog">
@@ -70,7 +70,7 @@ export default class Hero {
 								<span class="Hero__headline">${ sanitizeString( options.heading ) }</span>
 							</h1>
 
-							${ data.partials.PostDate.render( data, { date: options.date } ) }
+							${ renderPartial( data, 'PostDate', { date: options.date } ) }
 
 							${ options.description?.length
 								? /* html */ `<div class="Hero__description">${ sanitizeString( options.description, { markdown: 'outer' } ) }</div>`
@@ -83,7 +83,7 @@ export default class Hero {
 			} );
 		}
 
-		return data.partials.Section.render( data, {
+		return renderPartial( data, 'Section', {
 			sectionName: 'Hero',
 			content: /* html */ `
 				<div class="Hero__content Hero__content--default">
@@ -118,11 +118,11 @@ export default class Hero {
 
 		return /* html */ `
 			<div class="Hero__ctas">
-				${ data.partials.PrimaryCTA.render( data, {
+				${ renderPartial( data, 'PrimaryCTA', {
 					analyticsLocation: 'Hero',
 				} ) }
 
-				${ data.partials.SecondaryCTA.render( data, {
+				${ renderPartial( data, 'SecondaryCTA', {
 					analyticsLocation: 'Hero',
 				} ) }
 			</div>

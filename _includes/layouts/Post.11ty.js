@@ -47,19 +47,19 @@ export default class Post {
 	render( data ) {
 
 		return /* html */ `
-			${ data.partials.Hero.render( data, {
+			${ renderPartial( data, 'Hero', {
 				variation: 'blog',
 				date: data.page.date,
-				categories: data.partials.TagLinks.render( data, {
+				categories: renderPartial( data, 'TagLinks', {
 					tags: data.tags,
 					slugify: this.slugify,
 				} ),
 				...data.Hero,
 			} ) }
 
-			${ data.partials.Section.render( data, {
+			${ renderPartial( data, 'Section', {
 				sectionName: 'Post',
-				content: data.partials.Content.render( data, {
+				content: renderPartial( data, 'Content', {
 					renderMarkdown: false,
 					content: /* html */ `
 						${ data.content }
@@ -69,8 +69,8 @@ export default class Post {
 				} ),
 			} ) }
 
-			${ data.partials.About.render( data ) }
-			${ data.partials.Contact.render( data ) }
+			${ renderPartial( data, 'About' ) }
+			${ renderPartial( data, 'Contact' ) }
 		`;
 	}
 
@@ -84,7 +84,7 @@ export default class Post {
 			return '';
 		}
 
-		return data.partials.PostNavigation.render( data, {
+		return renderPartial( data, 'PostNavigation', {
 			previous: posts[ index - 1 ]?.url,
 			next: posts[ index + 1 ]?.url,
 			label: 'post',

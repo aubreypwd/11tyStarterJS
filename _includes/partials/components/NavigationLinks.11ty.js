@@ -15,7 +15,7 @@ export default class NavigationLinks {
 		for ( const [ label, href ] of Object.entries( links ) ) {
 			markup += /* html */ `
 				<li class="NavigationItem ${ sanitizeClassName( options.itemClassName ) }">
-					${ data.partials.Link.render( data, {
+					${ renderPartial( data, 'Link', {
 						content: label,
 						attributes: {
 							class: `NavigationItem__link ${ sanitizeClassName( options.linkClassName ) }`,

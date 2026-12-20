@@ -6,9 +6,9 @@ export default class PageContent {
 			return '';
 		}
 
-		return data.partials.Section.render( data, {
+		return renderPartial( data, 'Section', {
 			sectionName: options.sectionName ?? 'Page__content',
-			content: data.partials.Content.render( data, {
+			content: renderPartial( data, 'Content', {
 				renderMarkdown: false,
 				...options,
 				content: data.content,
