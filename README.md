@@ -13,7 +13,7 @@ Use Node 24 or newer. `.nvmrc` selects Node 24, `package.json` requires Node 24+
 | `npm run serve` | Run Eleventy with the PORT supplied by Portless. |
 | `npm run build` | Clear `_site` and generate the complete site. |
 
-`portless.json` uses the name `11tyStarterJS` and the `serve` script. Eleventy runs directly; it is not wrapped in Node watch mode. Explicit watch targets cover `content/`, `css/`, `js/`, and `md/`, alongside Eleventy's normal watching for includes, data, configuration, dependencies, and passthrough assets.
+`portless.json` uses the name `11tyStarterJS` and the `serve` script. Eleventy runs directly; it is not wrapped in Node watch mode. Explicit watch targets cover `content/`, `css/`, `js/`, `md/`, `global/`, and `enqueue.js`, alongside Eleventy's normal watching for includes, data, configuration, dependencies, and passthrough assets.
 
 The normal build runs output cleanup through npm's prebuild lifecycle. The alternate debug and path-prefix scripts remain in [package.json](package.json); they do not all run that cleanup step.
 
@@ -44,10 +44,12 @@ The published routes and passthrough assets are listed above. Rendered browser a
 | --- | --- |
 | `content/` | Pages, sitemap, and blog posts. |
 | `md/` | Markdown bodies for pages and blog posts. |
+| Root Eleventy modules | `eleventy.config.js` configures the build. `enqueue.js`, `partials.js`, and `shortcodes.js` provide build support. |
+| `global/` | Shared classes and functions registered for templates to use globally. |
 | `_includes/layouts/` | Base document, Home and Category compositions, Page content, Blog and Post layouts. |
 | `_includes/partials/sections/` | Header, Footer, Hero, PageContent, Services, TrustBar, About, Testimonials, Contact, and ServiceAreas. |
 | `_includes/partials/components/` | Section wrappers, content rendering, links, buttons, branding placeholders, navigation, address, hours, schema, eyebrows, and post lists. |
-| `_data/` | Business data, metadata, settings, testimonials, events, helpers, and the style and script queue. |
+| `_data/` | Business data, metadata, settings, testimonials, and events. |
 | `css/layouts/` | Layout styles; Base's supporting styles are grouped under `css/layouts/Base/`. |
 | `css/partials/` and `js/partials/` | Assets grouped by the section or component that owns them. |
 | `static/` | Files copied to the output root, including images and the web manifest. |

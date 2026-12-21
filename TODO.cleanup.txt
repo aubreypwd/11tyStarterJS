@@ -1,6 +1,6 @@
 Cleanup TODO
 
-[ ] Verify that Git records the case-only renames in css/layouts/Base/. Fix any missed renames before committing.
+[x] Verify that Git records the case-only renames in css/layouts/Base/.
     A11y.css → a11y.css
     Colors.css → colors.css
     Forms.css → forms.css

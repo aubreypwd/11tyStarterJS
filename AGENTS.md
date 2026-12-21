@@ -141,7 +141,7 @@
 ## Build pipeline
 
 - Run Eleventy directly in serve mode and preserve Portless's assigned PORT. Do not wrap Eleventy in Node watch mode.
-- Watch content, css, js, and md explicitly; retain normal passthrough watching and Eleventy's built-in dependency watching.
+- Watch content, css, js, md, and global explicitly, along with the root `enqueue.js`; retain normal passthrough watching and Eleventy's built-in dependency watching.
 - Transform bundled JavaScript with esbuild; process completed CSS through PostCSS, PurgeCSS, and esbuild; minify HTML last. Apply in build and serve modes.
 - Preserve preformatted whitespace, CSS variables, runtime selectors, and JSON-LD. Keep `eleventy:ignore` on schema scripts.
 - The normal full build cleans the configured `_site` output first.
