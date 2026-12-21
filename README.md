@@ -47,7 +47,6 @@ The published routes and passthrough assets are listed above. Rendered browser a
 | `_includes/layouts/` | Base document, Home and Category compositions, Page content, Blog and Post layouts. |
 | `_includes/partials/sections/` | Header, Footer, Hero, PageContent, Services, TrustBar, About, Testimonials, Contact, and ServiceAreas. |
 | `_includes/partials/components/` | Section wrappers, content rendering, links, buttons, branding placeholders, navigation, address, hours, schema, eyebrows, and post lists. |
-| `_includes/utils/UnheadSchema.11ty.js` | JSON-LD graph rendering. |
 | `_data/` | Business data, metadata, settings, testimonials, events, helpers, and the style and script queue. |
 | `css/layouts/` | Layout styles; Base's supporting styles are grouped under `css/layouts/Base/`. |
 | `css/partials/` and `js/partials/` | Assets grouped by the section or component that owns them. |
@@ -66,13 +65,13 @@ Set `title` in page data. Base’s `eleventyComputed.title` adds the configured 
 
 ### Writing pages
 
-Pages with external Markdown extend [MarkdownContent](_includes/global/MarkdownContent.js). It loads the same-named Markdown file from `md/` and creates an empty one if it is missing. Blog posts extend [BlogMarkdownContent](_includes/global/BlogMarkdownContent.js), which extends MarkdownContent and loads same-named files from `md/blog/`. Set `mdContent` in `super.data( data )` to use a different file. We usually put configuration in JavaScript and editable copy in Markdown, including the permalink. Other page fields can come from either file. Pages composed entirely of sections can use a plain class.
+Pages with external Markdown extend [MarkdownContent](global/MarkdownContent.js). It loads the same-named Markdown file from `md/` and creates an empty one if it is missing. Blog posts extend [BlogMarkdownContent](global/BlogMarkdownContent.js), which extends MarkdownContent and loads same-named files from `md/blog/`. Set `mdContent` in `super.data( data )` to use a different file. We usually put configuration in JavaScript and editable copy in Markdown, including the permalink. Other page fields can come from either file. Pages composed entirely of sections can use a plain class.
 
 [ThankYouContact.md](md/ThankYouContact.md) holds the title, description, Hero copy and body. [ThankYouContact.11ty.js](content/ThankYouContact.11ty.js) controls the URL, indexing and which sections appear. Indent YAML with spaces. Eleventy’s merge combines nested fields such as `Hero.heading` and `Hero.showCallsToAction`. JavaScript wins for overlapping text and boolean settings. Arrays combine, so keep each list in one file.
 
 `MarkdownContent` passes the body without front matter and the merged page data to Eleventy’s RenderPlugin. Override `render( data )` for custom output. In an async override, use `await super.render( data )` to include the Markdown body.
 
-Eleventy registers each named default class exported by a JavaScript file under `_includes/global/` on `globalThis` before loading templates. Use a unique class name matching the filename. Templates can extend these classes without imports.
+Eleventy registers each named default class exported by a JavaScript file under `global/` on `globalThis` before loading templates. Use a unique class name matching the filename. Templates can extend these classes without imports.
 
 Eleventy passes that output to the layout as `data.content`. Leave `content` out of the page’s `data()` so it cannot overwrite the rendered HTML. Rendering in the page also makes the same body available to post listings and the feed.
 
@@ -94,7 +93,7 @@ Home and Category pass `Services` to the shared [Services partial](_includes/par
 
 In JavaScript, call `renderPartial( data, 'Services', data.Services )` or omit the options with `renderPartial( data, 'Address' )`. The Markdown shortcode supplies the current page data automatically. Put rendered child HTML in the named `content` option. The Section wrapper uses it for its child markup, while Content uses its own `content`, `renderMarkdown`, `contentVariation`, and optional `aside` settings.
 
-Layouts receive child output through `data.content`. Shared Markdown, escaping, date, and element helpers live in [functions.js](functions.js) and are called directly. The title separator lives in [_data/settings.js](_data/settings.js).
+Layouts receive child output through `data.content`. Shared Markdown, escaping, date, and element helpers live in [global/functions.js](global/functions.js) and are called directly. The title separator lives in [_data/settings.js](_data/settings.js).
 
 ## Current visual direction
 

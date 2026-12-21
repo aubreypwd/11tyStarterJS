@@ -1,19 +1,22 @@
-import UnheadSchema
-	from '../../utils/UnheadSchema.11ty.js';
-
 import {
+	createSchemaOrgGraph,
 	defineWebPage,
 	defineWebSite
 } from '@unhead/schema-org';
+
 export default class Schema {
 
 	render( data ) {
 
-		return new UnheadSchema().render( data, {
+		const graph = createSchemaOrgGraph();
+		const path = data.page?.url || '/';
+		const business = data.schema.localBusiness;
+
+		graph.push( Object.values( {
 
 			WebSite: defineWebSite( {
-				name: data.schema.localBusiness.name,
-				description: data.schema.localBusiness.description,
+				name: business.name,
+				description: business.description,
 				inLanguage: data.metadata.language,
 				url: data.metadata.url,
 			} ),
@@ -27,6 +30,22 @@ export default class Schema {
 
 			...( data.layoutSchema || {} ),
 			...( data.pageSchema || {} ),
-		} );
+		} ).filter( Boolean ) );
+
+		return /* html */ `
+			<script type="application/ld+json" eleventy:ignore>
+				${ JSON.stringify( {
+					'@context': 'https://schema.org',
+					'@graph': graph.resolveGraph( {
+						path: path,
+						host: data.metadata.url,
+						inLanguage: data.language || data.metadata.language,
+						title: data.title || business.name,
+						description: data.description || business.description,
+						trailingSlash: path === '/' || path.endsWith( '/' ),
+					} ),
+				} ) }
+			</script>
+		`.trimStart();
 	}
 }

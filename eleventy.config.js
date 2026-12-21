@@ -21,7 +21,7 @@ import registerShortcodes from './shortcodes.js';
 export default async function ( eleventyConfig ) {
 
 	const business = schema.localBusiness;
-	const functionsPath = 'functions.js';
+	const functionsPath = 'global/functions.js';
 
 	// Reload the helpers and config whenever the global function file changes.
 	eleventyConfig.addWatchTarget( functionsPath, { resetConfig: true } );
@@ -34,11 +34,11 @@ export default async function ( eleventyConfig ) {
 	for ( const [ name, callback ] of Object.entries( functions ) ) {
 
 		if ( 'function' !== typeof callback ) {
-			throw new TypeError( `functions.js export ${ name } must be a function.` );
+			throw new TypeError( `${ functionsPath } export ${ name } must be a function.` );
 		}
 
 		if ( name in globalThis ) {
-			throw new Error( `functions.js export ${ name } conflicts with an existing global.` );
+			throw new Error( `${ functionsPath } export ${ name } conflicts with an existing global.` );
 		}
 
 		globalThis[ name ] = callback;
@@ -51,15 +51,15 @@ export default async function ( eleventyConfig ) {
 	}
 
 	// Register classes before Eleventy imports pages that extend them.
-	eleventyConfig.addWatchTarget( '_includes/global/', { resetConfig: true } );
+	eleventyConfig.addWatchTarget( 'global/', { resetConfig: true } );
 
 	// Load MarkdownContent first so BlogMarkdownContent can extend it.
-	const markdownContentPath = '_includes/global/MarkdownContent.js';
+	const markdownContentPath = 'global/MarkdownContent.js';
 	const globalPaths = [ markdownContentPath ];
 
-	for ( const path of globSync( '_includes/global/**/*.js' ).sort() ) {
+	for ( const path of globSync( 'global/**/*.js' ).sort() ) {
 
-		if ( markdownContentPath !== path ) {
+		if ( markdownContentPath !== path && functionsPath !== path ) {
 			globalPaths.push( path );
 		}
 	}
