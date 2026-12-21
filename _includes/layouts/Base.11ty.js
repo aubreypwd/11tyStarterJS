@@ -4,15 +4,15 @@ export default class Base {
 
 	// Global defaults load before components (using 0.x numbering).
 	static styles = {
-		0.1: 'css/layouts/Base/colors.css',
-		0.2: 'css/layouts/Base/breakpoints.css',
-		0.3: 'css/layouts/Base/responsive.css',
-		0.4: 'css/layouts/Base/fonts.css',
-		0.5: 'css/layouts/Base/prismdiff.css',
-		0.6: 'css/layouts/Base.css',
-		0.7: 'css/layouts/Base/forms.css',
-		0.8: 'css/layouts/Base/smoothscrolling.css',
-		0.9: 'css/layouts/Base/a11y.css',
+		9: 'css/layouts/Base/breakpoints.css',
+		9: 'css/layouts/Base/colors.css',
+		9: 'css/layouts/Base/responsive.css',
+		9: 'css/layouts/Base/fonts.css',
+		9: 'css/layouts/Base/prismdiff.css',
+		9: 'css/layouts/Base/forms.css',
+		9: 'css/layouts/Base/smoothscrolling.css',
+		9: 'css/layouts/Base/a11y.css',
+		9: 'css/layouts/Base.css',
 	};
 
 	static scripts = {
@@ -144,13 +144,13 @@ export default class Base {
 					<!-- Paste your Umami analytics script here. -->
 				</head>
 
-				<body class="Site">
+				<body class="Base">
 					<a href="#main" id="skip-link" class="SkipLink VisuallyHidden Button">Skip to main content</a>
 
 					<!-- Header -->
 					${ renderPartial( data, 'Header', data.Header ?? {} ) }
 
-					<main id="main" class="Site__main">
+					<main id="main" class="Base__main">
 						${ data.content }
 					</main>
 
