@@ -2,7 +2,7 @@ export default class PageContent {
 
 	render( data, options = {} ) {
 
-		if ( false === options.render || ! data.content.trim() ) {
+		if ( false === options.render || ! data.content?.trim() ) {
 			return '';
 		}
 

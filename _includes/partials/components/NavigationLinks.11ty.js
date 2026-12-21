@@ -25,7 +25,7 @@ export default class NavigationLinks {
 						},
 						umami: {
 							event: data.events.navigation,
-							location: options.analyticsLocation,
+							location: options.analyticsLocation ?? 'Unknown',
 							context: label,
 						},
 					} ) }

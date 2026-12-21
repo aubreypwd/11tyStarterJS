@@ -23,12 +23,17 @@ export default class Blog {
 function paginateBlog( posts, data ) {
 
 	const pages = [];
+	const newestFirst = posts.toReversed();
 
-	addPages( pages, posts.toReversed(), '/blog/' );
+	addPages( pages, newestFirst, '/blog/' );
 
-	// Eleventy already groups posts by tag. Each category starts at page one.
+	// Pages can share a tag with posts. Only posts belong in a blog archive.
 	for ( const tag of filterTagList( Object.keys( data.collections ) ) ) {
-		addPages( pages, data.collections[ tag ].toReversed(), `/blog/${ this.slugify( tag ) }/`, tag );
+		const taggedPosts = newestFirst.filter( post => post.data.tags.includes( tag ) );
+
+		if ( taggedPosts.length ) {
+			addPages( pages, taggedPosts, `/blog/${ this.slugify( tag ) }/`, tag );
+		}
 	}
 
 	return pages;

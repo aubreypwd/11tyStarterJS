@@ -1,4 +1,4 @@
-import { existsSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { Merge } from '@11ty/eleventy-utils';
 import matter from 'gray-matter';
 
@@ -10,10 +10,11 @@ export default class MarkdownContent {
 
 		if ( ! filePath ) {
 
-			const markdownFolder = this instanceof globalThis.BlogMarkdownContent ? 'blog/' : '';
-			filePath = `md/${ markdownFolder }${ this.constructor.name }.md`;
+			const directory = this instanceof globalThis.BlogMarkdownContent ? 'md/blog' : 'md';
+			filePath = `${ directory }/${ this.constructor.name }.md`;
 
 			if ( false === existsSync( filePath ) ) {
+				mkdirSync( directory, { recursive: true } );
 				writeFileSync( filePath, '' );
 			}
 		}

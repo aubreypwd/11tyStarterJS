@@ -28,6 +28,7 @@ export default {
 		return data.partials[ name ].render( data, options );
 	},
 
+
 	deepMerge( defaults, overrides ) {
 
 		// A list replaces the whole value, even when the new list is empty.
@@ -57,9 +58,17 @@ export default {
 	},
 
 	dateToFormat( date, format ) {
-		return DateTime.fromJSDate( date, { zone: 'utc' } ).toFormat(
-			String( format )
-		);
+
+		// Eleventy supplies dates as Date objects. Markdown shortcodes can pass ISO strings.
+		const value = 'string' === typeof date
+			? DateTime.fromISO( date, { zone: 'utc' } )
+			: DateTime.fromJSDate( date, { zone: 'utc' } );
+
+		if ( false === value.isValid ) {
+			throw new TypeError( `Expected a valid Date or ISO date string. Received: ${ date }` );
+		}
+
+		return value.toFormat( String( format ) );
 	},
 
 	isNetlify() {
@@ -302,11 +311,23 @@ export default {
 			{},
 		);
 
-		// Inline tokens contain the readable text inside headings, paragraphs and list items.
 		for ( const token of tokens ) {
 
+			if ( 'fence' === token.type ) {
+				blocks.push( token.content.trimEnd() );
+				continue;
+			}
+
+			// Inline tokens contain the readable text inside headings, paragraphs and list items.
 			if ( 'inline' !== token.type ) {
 				continue;
+			}
+
+			// markdown-it skips inline code when rendering plain text. Keep the words inside backticks.
+			for ( const child of token.children ) {
+				if ( 'code_inline' === child.type ) {
+					child.type = 'text';
+				}
 			}
 
 			blocks.push( markdownLibrary.renderer.renderInlineAsText(

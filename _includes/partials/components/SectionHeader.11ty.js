@@ -15,6 +15,10 @@ export default class SectionHeader {
 			options
 		);
 
+		if ( ! options.heading && ! options.eyebrow && ! options.description ) {
+			return '';
+		}
+
 		const sectionName = sanitizeClassName( options.sectionName ) || 'SectionHeader';
 		const eyebrowClass = options.useEyebrowStyle ? 'Eyebrow' : '';
 
@@ -32,12 +36,14 @@ export default class SectionHeader {
 						sectionName,
 					} ) }
 
-					<${ options.headingTag ?? 'h2' } class="
-						SectionHeader__heading
-						${ sectionName }__heading
-						${ sanitizeClassName( options.headingClassName ) } ${ eyebrowClass }">
-							${ sanitizeString( options.heading ) }
-					</${ options.headingTag ?? 'h2' }>
+					${ options.heading ? /* html */ `
+						<${ options.headingTag ?? 'h2' } class="
+							SectionHeader__heading
+							${ sectionName }__heading
+							${ sanitizeClassName( options.headingClassName ) } ${ eyebrowClass }">
+								${ sanitizeString( options.heading ) }
+						</${ options.headingTag ?? 'h2' }>
+					` : '' }
 
 					${ this.maybeRenderDescription( data, options ) }
 			</header>
