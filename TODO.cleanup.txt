@@ -1,9 +1,0 @@
-Cleanup TODO
-
-[x] Verify that Git records the case-only renames in css/layouts/Base/.
-    A11y.css → a11y.css
-    Colors.css → colors.css
-    Forms.css → forms.css
-    SmoothScrolling.css → smoothscrolling.css
-[x] Consolidate Prism diff styles in css/layouts/Base/prismdiff.css.
-[x] Show full blog posts, five per page, with previous and next links.

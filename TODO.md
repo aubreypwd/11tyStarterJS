@@ -1,40 +1,18 @@
-# Project status and remaining setup
+# TODO
 
-The fictional Northline & Co. starter is implemented. The tasks below distinguish deferred files from changes needed only when adapting it for a real business.
-
-## Deferred assets
-
-Aubrey will provide these files. The expected links are retained; add the image files under `static/` at the paths below.
-
-- [ ] Add the favicon files to `static/`: `favicon-96x96.png`, `favicon.svg`, `favicon.ico`, and `apple-touch-icon.png`.
-- [ ] Add `web-app-manifest-192x192.png` and `web-app-manifest-512x512.png` to `static/`, matching the manifest's maskable icon entries.
-- [ ] Add `static/img/social.webp`; update its width, height, MIME type, and descriptive alternatives, then uncomment the Open Graph and Twitter image tags in Base. The current 1200×630 values are placeholders.
-
-## When adapting for a real business
-
-- [ ] Replace Northline & Co., Alex Morgan, the literal category names, fictional services, contact details, hours, and service areas.
-- [ ] Set the actual origin and author metadata, business schema, logo/portrait references, coordinates, and business-map URL.
-- [ ] Replace the placehold.co photos and logos, and choose whether to retain or replace the Unsplash Hero image.
-- [ ] Replace the sample Google Maps location with the business location.
-- [ ] Replace `#` review destinations and the invented Facebook/Instagram profiles with official links.
-- [ ] Replace invented testimonial content with authorized real material, and update the fictional-review notice accordingly.
-- [ ] Replace the demonstration privacy and terms pages with the actual operator's policies.
-- [ ] Configure and check the contact form on the chosen host, retaining its single thank-you flow and robots directives.
-- [ ] If analytics is wanted, paste the site's own Umami script into Base's placeholder and add `eleventy:ignore` to the script tag.
-
-## Verification still available
-
-These checks remain to be run after source changes, subject to the repository's build permissions:
-
-- [x] Run a clean build.
-- [ ] Run a local serving check.
-
-- [ ] Check rendered responsive layouts and interactions, including navigation, in a browser after explicit approval for that use.
-- [ ] Exercise rebuild/reload behavior through Portless for each watched source folder.
-- [ ] Check the favicon, sharing-image, and real form behavior after supplying the deferred assets and deployment settings.
-
-## Optional retained features
-
-The partial showcase remains unpublished.
-
-Membership, its second form/thank-you flow, Products navigation, the About signature, building directions, quote decorations, custom fonts, rounded styling, and shadows were deliberately removed. Do not restore them as pending tasks.
+- [ ] Replace Northline & Co./Alex Morgan business information and site copy.
+- [ ] Update `_data/schema.js`, including real `geo` coordinates and `hasMap`.
+- [ ] Set the real site URL and author in `_data/metadata.js`.
+- [ ] Add or update tracked events in `_data/events.js`.
+- [ ] Replace the Central Park map and sample title/description.
+- [ ] Replace the three placeholder categories and services; remove unused pages and links.
+- [ ] Replace sample blog posts, or remove the blog, navigation, archives, and feed.
+- [ ] Replace sample testimonials and review links, or remove the section if none are approved.
+- [ ] Replace the sample Privacy Policy and Terms of Service.
+- [ ] Replace the header and footer LogoMark images.
+- [ ] Replace the About portrait and service photos; write accurate alt text.
+- [ ] Add `static/favicon-96x96.png`, `static/favicon.svg`, `static/favicon.ico`, and `static/apple-touch-icon.png`.
+- [ ] Add `static/web-app-manifest-192x192.png` and `static/web-app-manifest-512x512.png`.
+- [ ] Update `static/site.webmanifest` name and brand colors.
+- [ ] Create `static/img/social.webp`; match its metadata and alt text to the finished image.
+- [ ] Keep or replace the remote Unsplash Hero image.

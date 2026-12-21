@@ -106,25 +106,19 @@ export default class Base {
 					<meta property="og:site_name" content="${ sanitizeString( data.schema.localBusiness.name, { html: false, markdown: false, attribute: true } ) }">
 					<meta property="og:url" content="${ new URL( data.page.url, data.metadata.url ).href }">
 
-					<!--
-						Enable after adding /img/social.webp. Update dimensions and descriptions to match the image.
-						<meta property="og:image" content="${ new URL( '/img/social.webp', data.metadata.url ).href }">
-						<meta property="og:image:width" content="1200">
-						<meta property="og:image:height" content="630">
-						<meta property="og:image:type" content="image/webp">
-						<meta property="og:image:alt" content="Northline &amp; Co. Primary Business Category in Example City, EX.">
-					-->
+					<meta property="og:image" content="${ new URL( '/img/social.webp', data.metadata.url ).href }">
+					<meta property="og:image:width" content="1200">
+					<meta property="og:image:height" content="630">
+					<meta property="og:image:type" content="image/webp">
+					<meta property="og:image:alt" content="Northline &amp; Co. Primary Business Category in Example City, EX.">
+
+					<meta name="twitter:image" content="${ new URL( '/img/social.webp', data.metadata.url ).href }">
+					<meta name="twitter:image:alt" content="Northline &amp; Co. Primary Business Category in Example City, EX.">
 
 					<!-- Twitter -->
 					<meta name="twitter:card" content="summary_large_image">
 					<meta name="twitter:title" content="${ sanitizeString( data.title, { html: false, markdown: false, attribute: true } ) }">
 					<meta name="twitter:description" content="${ sanitizeString( data.description, { html: false, markdown: false, attribute: true } ) }">
-
-					<!--
-						Enable with the Open Graph image tags above.
-						<meta name="twitter:image" content="${ new URL( '/img/social.webp', data.metadata.url ).href }">
-						<meta name="twitter:image:alt" content="Northline &amp; Co. Primary Business Category in Example City, EX.">
-					-->
 
 					<!-- Icons -->
 					<link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96">
