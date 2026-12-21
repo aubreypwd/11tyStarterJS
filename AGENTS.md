@@ -46,7 +46,7 @@
 - Mirror partial ownership under `css/partials/` and `js/partials/`. Group layout-loaded styles under `css/layouts/` and layout-loaded scripts under `js/layouts/`; keep package assets in `node_modules`.
 - Keep the partial registry recursive with keys derived from unique class filenames.
 - Keep shared render methods or partials for repeated markup such as form fields. Define each field once and keep its label, ID, and required state in sync. Prefer one place to change a pattern even when inline HTML takes fewer lines.
-- Register CSS and JavaScript in the owning partial or layout using `static styles` and `static scripts`. Use numeric priorities and project-relative paths. Keep `_data/enqueue.js` independent of specific filenames and read each asset once per build.
+- Register CSS and JavaScript in the owning partial or layout using `static styles` and `static scripts`. Use numeric priorities and project-relative paths. Keep `enqueue.js` independent of specific filenames and read each asset once per build.
 - Use `renderPartial( data, 'PartialName', options )` in JavaScript. The `renderPartial` shortcode supplies page data automatically. Options are optional.
 - Header and Footer default to rendering. Base passes their page-level options.
 - Section receives HTML through options.content. Content renders options.content as Markdown unless renderMarkdown is false.

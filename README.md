@@ -54,11 +54,11 @@ The published routes and passthrough assets are listed above. Rendered browser a
 | `static/` | Files copied to the output root, including images and the web manifest. |
 | `_site/` | Generated output, recreated by the normal full build. |
 
-The [partial registry](_includes/utils/partials.js) makes components and sections available through `data.partials` by filename. Layouts are special partials that Eleventy renders directly. The enqueue function reads their asset registrations without adding them to `data.partials`.
+The [partial registry](partials.js) makes components and sections available through `data.partials` by filename. Layouts are special partials that Eleventy renders directly. The enqueue function reads their asset registrations without adding them to `data.partials`.
 
 Declare `static styles` and `static scripts` on the partial or layout that owns the files. Each numeric key sets the loading priority for one path relative to the project root. Lower numbers load first. See [Header](_includes/partials/sections/Header.11ty.js) for both kinds of asset and [Base](_includes/layouts/Base.11ty.js) for global defaults.
 
-[The enqueue function](_data/enqueue.js) reads each distinct path once per build, even when multiple classes register it. The lowest priority wins. Equal priorities follow path order within partials, then layouts. Base passes `data.enqueue.styles` and `data.enqueue.scripts` to Eleventy’s bundle plugin, and PurgeCSS filters styles for each page.
+[The enqueue function](enqueue.js) reads each distinct path once per build, even when multiple classes register it. The lowest priority wins. Equal priorities follow path order within partials, then layouts. Base passes `data.enqueue.styles` and `data.enqueue.scripts` to Eleventy’s bundle plugin, and PurgeCSS filters styles for each page.
 
 Edit shared navigation in [NavigationLinks.11ty.js](_includes/partials/components/NavigationLinks.11ty.js). Footer adds its legal links through `additionalLinks`, using each label as the key and its destination as the value.
 

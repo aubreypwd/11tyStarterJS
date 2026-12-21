@@ -1,6 +1,6 @@
 import { globSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { loadPartial } from '../_includes/utils/partials.js';
+import { loadPartial } from './partials.js';
 
 // Eleventy calls this once per build. Reuse the partials already loaded by the config.
 export default async function enqueue( data ) {

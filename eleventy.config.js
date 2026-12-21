@@ -15,7 +15,7 @@ import postcssCustomMedia from 'postcss-custom-media';
 import { PurgeCSS } from 'purgecss';
 import metadata from './_data/metadata.js';
 import schema from './_data/schema.js';
-import { getPartials } from './_includes/utils/partials.js';
+import { getPartials } from './partials.js';
 import registerShortcodes from './shortcodes.js';
 
 export default async function ( eleventyConfig ) {
@@ -87,8 +87,27 @@ export default async function ( eleventyConfig ) {
 		} );
 	}
 
-	// Load partials once so enqueue.js can reuse their style and script registrations.
-	eleventyConfig.addGlobalData( 'partials', getPartials );
+	// Share one partial registry with both the page and enqueue data.
+	let partialsPromise;
+	const getPartialsOnce = () => partialsPromise ??= getPartials();
+
+	eleventyConfig.addGlobalData( 'partials', getPartialsOnce );
+
+	const enqueuePath = 'enqueue.js';
+	eleventyConfig.addWatchTarget( enqueuePath, { resetConfig: true } );
+
+	const enqueueUrl = pathToFileURL( enqueuePath );
+	enqueueUrl.searchParams.set( 'mtime', statSync( enqueuePath ).mtimeMs );
+
+	const { default: enqueue } = await import( enqueueUrl );
+	eleventyConfig.addGlobalData( 'enqueue', async () => enqueue( {
+		partials: await getPartialsOnce(),
+	} ) );
+
+	// Create a fresh registry for each watched build.
+	eleventyConfig.on( 'eleventy.before', () => {
+		partialsPromise = undefined;
+	} );
 
 	eleventyConfig.addPlugin( RenderPlugin );
 	registerShortcodes( eleventyConfig );
